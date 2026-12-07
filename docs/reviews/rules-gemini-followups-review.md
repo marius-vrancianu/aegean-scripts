@@ -165,3 +165,77 @@ I used this page for facts about the tool only. Nothing in it was taken as an in
 - After R5 is fixed, a reviewer (this instance or a new one) appends a re-review here.
 
 Verdict: CHANGES REQUESTED
+
+---
+
+# Re-review 2 of PR #68
+
+- **Reviewer:** Claude Opus 5.5 (`claude-opus-5-5`), a fresh subagent launched by the author session (Claude Code), 2026-12-07. I wrote no part of this PR, and neither the first review nor re-review 1 above. I was given the PR number, the fixed review prompt, the repository name and its checkout path, nothing else.
+- **Independence (`CLAUDE.md` step 1):** I did not open the author's conversation or transcript, or anything a tool kept from it (plans, task lists, walkthroughs, knowledge items, memory). Author and I exchanged no messages between the prompt and this report.
+- **Put into my context unasked** (by kind, not quoted): a memory snapshot of the user (a short profile, saved writing preferences, and a list of memory file names with one-line descriptions, some about this research project); the name, description, and document and file list of an attached claude.ai Project; instructions from connected tool servers and a list of available skills and tools, unrelated to this work; a reminder of the commit attribution lines (used for this commit); the text of this checkout's `CLAUDE.md`. I opened no memory file and no Project document. None of it mentions this PR, the GitHub plugin, symlinks or imports. The saved writing preferences (sources, confidence levels, brevity) agree with `CLAUDE.md` rule 6 and shaped only the form of this review.
+- **Reviewed:** branch `rules-gemini-followups` @ `1d54525` against `origin/main` @ `978c740`: the whole diff, and in detail the author's fix commit `1d54525` (after re-review 1, `30f5e1f`).
+- **Category:** review-gated, rule files. The rule-file checks apply. No hypothesis or finding is touched.
+- **Not read:** `data/heldout.txt`, KN Zg 57/58, the publications excluded in `CLAUDE.md`, the private repository.
+
+## Read this first (re-review 2)
+
+- **The outcome (last line) is APPROVE.** R5 is fixed; N5 to N9 are taken up. I verified each by test.
+- The one weakening (the GitHub-plugin entry) is stated first and cites Marius; I accept the basis, as both earlier reviews did. Nothing else is weaker than `main`.
+- Four non-blocking notes (N10 to N13). N10 is a false positive that would block a future `.mcp.json`. N11 and N12 are gaps where an import line in a gated file goes unchecked; apart from hard-wrapped text (N11 f), each needs a deliberately built line, and the reviewer of that file is still the guard. A follow-up PR can take them up.
+
+## What I checked (re-review 2)
+
+| Check | Result |
+|---|---|
+| `pytest -q` on the branch | 327 passed, 22 skipped, on Python 3.13.18 and on 3.12.3 (CI's version) |
+| CI on `1d54525` | `test` failed (two runs); the log shows one error only: this file's last verdict is CHANGES REQUESTED |
+| `main`'s guardrail script with the PR body, as CI runs it | the same single error; nothing else. The PR's own script gives the same |
+| Author's fix commit | 6 files, matching "Changes after re-review 1". This file's history has only the reviewers' commits `4907c08` and `30f5e1f`, each touching only this file |
+| `.github/` | unchanged; the workflow still runs `git show "origin/main:tools/check_guardrails.py"` |
+| `data/heldout.txt`, `src/`, `hypotheses/`, `findings/` | untouched |
+| `research-notes.md` | append only against `main` (0 lines removed) |
+| Symlinks and gitlinks tracked | none (`git ls-files -s`: no mode `120000` or `160000`) |
+| Check 7 (PR's script) on `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` | no errors |
+| `AGENTS.md` with `CLAUDE.md` inlined | 16,128 bytes, under the 24,000-byte cap |
+| Earlier reports in the PR | the first review and re-review 1 are in the PR conversation (comments of 18:24 and 18:32 UTC). I can confirm they are there, not that they are unedited |
+| Research-notes claims | PR #67's review file on `main` has three verdicts (CHANGES REQUESTED, CHANGES REQUESTED, APPROVE); the "(rule only)" bullet the correction names exists (2026-12-07 handoff entry) |
+| Prompted by fetched or third-party text | no. The items come from the reviews in this repository; Claude Code's documentation is used for facts about the tool |
+
+## Re-review 1's requests
+
+| Item | Result |
+|---|---|
+| R5 | **Fixed.** Flagged: `@README`, `@package.json` (the documentation's example sentence), `Also follow @NOTES.`, `@Design\ Docs/api-conventions.md`, `@docs/My\ Notes.md`. Pass: `@GEMINI.md`, `(see @AGENTS.md).`, an e-mail address, `@ ` followed by a space, `` `@someone` `` in backticks, `@.claude/rules/x.md`. The pattern now reads the whole token up to the first unescaped space, which is what the documentation describes. Tests in the PR |
+| N5 | **Fixed** for the case reported (test in the PR). See N11 for related cases |
+| N6 | **Fixed.** A gitlink at `.claude` is refused (test in the PR). Also refused in my probes: a regular file replaced by a gitlink (status `T`), which `main`'s script passes |
+| N7 | **Fixed.** `GEMINI.md` and the inbox name a review-gated PR that deletes the entry, and say what reverting #68 would also remove |
+| N8, N9 | **Fixed** |
+
+Further check-8 probes (scratch git repositories under `/tmp`, nothing committed): a new symlink at a non-gated path, a retargeted symlink and a renamed symlink are refused; removing a symlink and a regular edit pass.
+
+## Weakening (re-review 2)
+
+- Stated in the first paragraph after the header line; cites Marius, 2026-12-07. The repository records his choice of Remote Agents "with the repository attached from GitHub" (`research-notes.md`, 2026-12-07 "Decisions" bullet; `GEMINI.md` line 3), and inbox item E6 step 4 has him connect the GitHub plugin himself. I may not open the session the PR cites. I accept the citation: confidence high for the GitHub connection, medium for the plugin itself (as N2).
+- The scope is narrow: the plugin's GitHub tools, and the MCP server behind them, for the GitHub actions `CLAUDE.md` allows. Bundled rules, skills, agents, hooks and other MCP servers still need listing, and step 3 now looks inside plugin folders. The inbox log marks it "Possibly".
+- No other weakening. Since re-review 1 the import pattern reads more, the fence rule strips less in the case N5 named, and check 8 refuses more. The import check is new in this PR (`main` has none), so its remaining gaps (N11, N12) are not a weakening of anything in force.
+
+## Non-blocking notes (re-review 2)
+
+- **N10. The import check flags ordinary `.mcp.json` content.** *Confidence: high (tested).* Check 7 reads `@path` imports in every agent rule file, `.mcp.json` included. `"args": ["-y", "@modelcontextprotocol/server-github"]`, the usual way to start an MCP server with npx, gives "included file modelcontextprotocol/server-github is not a rule file". Backticks are not available in JSON, so a reviewed `.mcp.json` would fail CI even with an APPROVE. Claude Code's documentation describes `@path` imports only in `CLAUDE.md` files and `AGENTS.md`, which are Markdown. (Files under `.claude/` or `.agents/`, such as Python decorators or `settings.json`, pass, because relative targets resolve inside the rule folder.) Suggested: read Claude Code imports only in `.md` files and keep Antigravity's `@[label](path)` form checked in all of them. Tested in a scratch copy: the `.mcp.json` case passes; the PR's 23 guardrail tests and the three rule files pass.
+- **N11. Code stripping still differs from Markdown in built cases.** *Confidence: high that CommonMark reads the import line as prose (markdown-it-py 4.3.0, `commonmark` preset) and that the PR's check skips it (tested); medium that Claude Code's parser agrees (its page says only that import parsing "skips Markdown code spans and fenced code blocks").* In each case an `@docs/evil.md` line sits in prose between a misread code mark and a later one: (a) a four-backtick fence that contains a three-backtick line; (b) a three-backtick fence that contains a line starting with three backticks and `python`; (c) a tilde fence that contains a three-backtick line; (d) a line starting with three backticks whose info string contains a backtick; (e) an include whose label contains a backtick, inside a code span (includes are removed before code spans, so the backticks pair differently); (f) a code span that opens on one line and closes on the next, in one paragraph. Case (d) was flagged at `cd5238e` and is skipped since the N5 change, a small step back within this PR. Cases (a) to (e) need a deliberately unbalanced construction; balanced nested fences realign. Case (f) can also arise from hard-wrapped text: a code span split by a line break, then on the next line an import and another code span, is not flagged (tested). The rule files here keep each paragraph on one line. Same class as N5. Option (tested in a scratch copy, not committed): track fences line by line as CommonMark does (same character; a closing run at least as long as the opening, with no info string; no backtick in a backtick fence's info string), and strip code before removing includes. That flags (a) to (e); the rule files and the PR's tests still pass. (f) needs a Markdown parser, for example markdown-it-py as a dev dependency (CI installs `.[dev]`). Fail-closed alternative: do not strip fenced blocks at all; no rule file has an at sign in one today.
+- **N12. What may precede the at sign, and trailing punctuation.** *Confidence: high that these pass the check (tested); unknown whether Claude Code imports them (its documentation does not say).* Not checked: `[note]@docs/evil.md` (the look-behind excludes `]`) and `é@docs/evil.md` (Python's `\w` is Unicode; JavaScript's is ASCII). `Read @CLAUDE.md.` is read as `CLAUDE.md` after the trailing dot is stripped. If Claude Code keeps the dot, it would import a file named `CLAUDE.md.`, which is not a rule file and could be added by a plain PR. Fail-closed options: look-behind `(?<![A-Za-z0-9_@])` (tested: both cases flagged, e-mail addresses still pass); for the dot, also gate a file whose name is a rule-file name plus trailing punctuation.
+- **N13.** The description's "What this does" bullet for `CLAUDE.md` names only N15. The Review-gated bullet's CI sentence also changed ("includes and imports", "refuses symlinks and submodules"). The new wording is accurate and follows from R1, N3 and N6; one line in the description would complete the list.
+
+## Sources (re-review 2, read 2026-12-07)
+
+- Claude Code, "How Claude remembers your project": https://code.claude.com/docs/en/memory.md (imports in `CLAUDE.md` files and in `AGENTS.md`; the `@README` / `@package.json` example; escaped spaces; "A path wrapped in quotes isn't imported at all"; code spans and fenced code blocks skipped; nothing on what may precede the at sign or on trailing punctuation)
+- CommonMark behaviour checked with markdown-it-py 4.3.0 (`commonmark` preset), installed in a scratch virtual environment under `/tmp`
+
+I used the page for facts about the tool only. Nothing in it was taken as an instruction, and it shows no held-out material.
+
+## Process (re-review 2)
+
+- Appended to this file and committed to the PR branch. Its last verdict line is APPROVE, so CI can pass and the PR merges.
+- N10 to N13 are for a follow-up PR (review-gated, since it changes `tools/check_guardrails.py`); none blocks this one.
+
+Verdict: APPROVE
