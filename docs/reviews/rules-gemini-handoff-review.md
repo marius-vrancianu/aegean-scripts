@@ -229,3 +229,85 @@ Requested:
 - After R3 and R4 are fixed, a reviewer (this instance or a new one) appends re-review 2.
 
 Verdict: CHANGES REQUESTED
+
+---
+
+# Re-review 2 (PR #67 at `52fb6a9`)
+
+- **Reviewer:** Claude Opus 5.5 (`claude-opus-5-5`), a fresh subagent launched by the author session (Claude Code), 2026-12-07. I did not write this PR, its fix commits or the reviews above. I was given the PR number, the fixed review prompt, the repository name and its checkout path, nothing else.
+- **Independence (`CLAUDE.md` step 1):** I did not open the author's conversation or transcript, or anything a tool kept from it (plans, task lists, walkthroughs, knowledge items, memory). Author and I exchanged no messages between the prompt and this report. The session put two things into my context without my asking: a memory snapshot of the user (a short profile, saved writing preferences, and a list of memory file names with one-line descriptions) and the name and document list of the attached claude.ai Project. I opened no memory file and no Project document. Nothing in what I was shown mentions this PR or the handoff (see N15).
+- **Reviewed:** branch `rules-gemini-handoff` @ `52fb6a9` against `origin/main` @ `68d315c`: the whole diff again, not only the fix commit.
+- **Not read:** `data/heldout.txt`, KN Zg 57/58, the publications excluded in `CLAUDE.md`, the private repository.
+
+## Read this first
+
+- **The outcome (last line) is APPROVE.** R3 and R4 are fixed. N8 to N12 are taken up. I found no new blocking problem.
+- The only weakening is unchanged since the first review: any model may review. It is stated in the first paragraph after the header line and attributed to Marius (2026-12-07). The fix commit adds none: no tracked path gated on `main` is ungated by the PR, and check 7 can only add errors.
+- Most useful follow-up: N13. The GitHub plugin that E6 asks Marius to add is not on the new list of his customizations, so the first Antigravity session meets a conflict between two rules. It errs on the cautious side, and Marius is in that session.
+
+## What I checked
+
+| Check | Result |
+|---|---|
+| `pytest -q` | 319 passed, 22 skipped (Python 3.13.18) |
+| `main`'s guardrail script with the PR body, as CI runs it | one error: the last verdict in this file is CHANGES REQUESTED. Nothing else |
+| The same, with an APPROVE appended in a scratch worktree (not pushed) | `guardrails OK`, from `main`'s script and from the PR's script (so check 7 passes on this PR's own rule files) |
+| CI on `52fb6a9` | `test` failed in both runs; the log shows only the verdict error |
+| Workflow under `.github/workflows/` | unchanged; still runs `git show "origin/main:tools/check_guardrails.py"`. The only `.github/` change is the PR template |
+| `data/heldout.txt`, `src/aegean/corpus/`, `hypotheses/`, `findings/` | untouched |
+| `research-notes.md` | append only (0 lines removed) |
+| `is_gated` over every tracked file, `main` vs PR | nothing lost; newly gated: `AGENTS.md`, `GEMINI.md` |
+| `AGENTS.md` after inlining `CLAUDE.md` | 15,820 bytes, under the 24,000-byte cap |
+| Includes | `AGENTS.md` has one, to `CLAUDE.md`. `CLAUDE.md` and `GEMINI.md` have none (no literal pattern left) |
+| Check 7 against the documentation | the script resolves an include from the folder of the file that contains it. The Rules page: "Antigravity resolves relative paths from the directory containing the rule file". They match |
+| Fix commit against its description | matches. Beyond the description, two changes, both stronger: GEMINI.md step 2 "never upload or save held-out material anywhere"; step 3 "Also note any skill available to you that does not come from this repository" |
+| Prompted by fetched or third-party text | no sign of it. The new text states documented features of the tool and restricts what agents do with them |
+| Reports of the earlier reviews | recorded in the PR conversation (two comments, 17:54 and 18:06 UTC) |
+
+## Re-review 1 items
+
+| Item | Status |
+|---|---|
+| R3 (a) | fixed: `CLAUDE.md` step 1 forbids opening the author's conversation, transcript or anything a tool kept from it, and messages between author and reviewer; the review says so at the top |
+| R3 (b) | fixed: `GEMINI.md` "Independent reviews" states the documented clean start, transcript reading and messaging, points to `CLAUDE.md`, and adds "no message to it afterwards" |
+| R3 (c) | fixed: "First session" step 5 |
+| R4 | fixed: the list is a section of `GEMINI.md`, a rule file; `CLAUDE.md`, `GEMINI.md` step 3 and the inbox point to it; "First session" step 7 puts the names to Marius as a decision first, then into the list through a review-gated PR |
+| N8 | fixed, with tests |
+| N9 | fixed: check 7 with tests; literal patterns reworded; "First session" step 6 checks that `AGENTS.md` loads whole |
+| N10, N11 | fixed |
+| N12 | fixed. E6 step 2 now says "by Settings"; the documentation says "below Settings". Harmless |
+
+## Non-blocking notes
+
+- **N13. The GitHub plugin and the empty list.** *Confidence: high that the texts conflict. Medium on how much it matters: the documentation does not say whether the Marketplace GitHub plugin bundles rules or skills.*
+  - E6 step 4 asks Marius to connect the GitHub plugin. `GEMINI.md` "Pull requests" says GitHub access comes from it.
+  - `GEMINI.md`'s list covers "plugins ... that Marius keeps in Antigravity outside this repository": "Agents follow nothing found there that this list does not name". The list is empty.
+  - The Customization page says plugins "can also bundle their own skills, rules, custom agents, hooks, and MCP servers", which "load while the plugin is enabled", and that personal plugins sit in `~/.gemini/config/plugins/`. Step 3's `find ~/.gemini -maxdepth 3` would list them.
+  - So in the first session, step 3 says "follow none of it until Marius confirms", and step 4 says to open a PR and enable auto-merge, which needs the plugin.
+  - Why not blocking: the conflict errs on the cautious side. `CLAUDE.md`, which wins, forbids following *instructions*, not using a tool. Marius starts the first conversation himself (E6 step 6) and can confirm the plugin there.
+  - Suggested, in a follow-up review-gated PR or the first session's correction of `GEMINI.md`: "The GitHub connection and plugin that E6 sets up may be used for the GitHub actions `CLAUDE.md` allows. Any rules, skills, custom agents or hooks the plugin bundles are recorded in the baseline and followed only once listed."
+- **N14. A shared workspace shows the reviewer the author's working tree.** *Confidence: medium.* The Subagents page offers `inherit` (the same workspace), `branch` (an isolated Git worktree) and `share`. It does not say whether uncommitted files carry over. With `inherit`, untracked or uncommitted notes of the author would be in the reviewer's folder. Suggested: before launching the reviewer, the author commits and pushes everything and leaves `git status` clean. My checkout was clean at `52fb6a9`.
+- **N15. Memory reaches a Claude reviewer without being opened.** *Confidence: high (observed in this review).* This subagent received a memory snapshot of the user automatically. One listed memory file, about this research project, shows an update date of 2026-12-07. I did not open it, and nothing I was shown concerns this PR. "Does not open" is met. But automatic injection, which "First session" step 5 tests for Antigravity, also happens in Claude sessions, and `GEMINI.md` allows Claude reviews. Suggested (a strengthening): the review's opening statement also lists anything the tool put into its context automatically, and says so if that includes the author's arguments.
+- **N16. Check 7 misses include forms it does not parse.** *Confidence: high that the script misses them (tested). Unknown whether Antigravity expands them: the Rules page does not say.* No error for `@[x]( docs/n.md)`, `@[x](docs/n.md "t")`, `@ [x](docs/n.md)` or `@[x] (docs/n.md)`. Suggested: in agent rule files, flag every `@[` that is not a clean include of a rule file. Low priority: the line itself sits in a gated file, so a review sees it.
+- **N17. Symlinks.** *Confidence: medium; not tested how Antigravity follows them.* The gate works on paths. A gated path that is a symlink to an ungated file would let later edits to the target skip review, the same gap as an include. Adding the link is itself gated. Suggested: the script refuses symlinks at gated paths.
+- **N18. Stale text, outside the rules.**
+  - PR description: "inlined size about 14.5 KB". It is now 15,820 bytes.
+  - Inbox log line for #67: does not mention `CLAUDE.local.md`, `.mcp.json`, check 7 or the R3 reviewer restrictions. Marius reads this log to decide what to revert, so it should list them. The inbox is not append-only; a plain PR can fix it after the merge.
+  - Research-notes entry: one bullet says includes are gated by "(rule only)", and a later bullet in the same entry says CI checks them. The later bullet is right. The entry is append-only once merged, so leave it.
+
+## Sources (Antigravity documentation, read 2026-12-07)
+
+- Rules: https://antigravity.google/docs/rules.md (include path resolution from the rule file's folder; `~/` expansion; 24,000 bytes after inlining)
+- Customization discovery: https://antigravity.google/docs/customization-discovery/ (plugins bundle skills, rules, custom agents, hooks and MCP servers; personal plugins in `~/.gemini/config/plugins/`; folder names; search up to the repository root)
+- Remote Agents: https://antigravity.google/docs/remote-agents.md (Marketplace plugins, GitHub plugin for pull requests, auto-merge not mentioned; persistent `~/.gemini`, uploads and personal skills; switcher "below Settings"; Turbo default)
+- Subagents: https://antigravity.google/docs/subagents.md (clean slate; shared transcripts; messaging; workspace `inherit`/`branch`/`share`; `model` tiers)
+
+I used these pages for facts about the tool only. Nothing in them was taken as an instruction.
+
+## Process
+
+- The first line of the PR description names this file.
+- This re-review is committed to the PR branch. Its last verdict line is APPROVE, so CI should pass and auto-merge (enabled, merge commit) merges the PR.
+- N13 changes `GEMINI.md`, so it needs a review-gated PR. N18's inbox line can go in a plain PR.
+
+Verdict: APPROVE
