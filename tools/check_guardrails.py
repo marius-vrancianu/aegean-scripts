@@ -25,14 +25,17 @@
 6. Held-out list: an entry removed from data/heldout.txt needs a line
    "Frozen-prediction tag: predictions-<name>" in the PR body naming an
    existing git tag with that prefix.
-7. Includes in agent rule files: an include (an at sign, a label in square
-   brackets, a path in parentheses; Antigravity inlines the file) in a rule
-   file the PR adds or changes must point inside the repository, to a file
-   that is itself a rule file. Otherwise the included file would steer
-   agents without passing the review gate. Any other "@[" form in such a file
+7. Includes in agent rule files: an include in a rule file the PR adds or
+   changes must point inside the repository, to a file that is itself a rule
+   file. Otherwise the included file would steer agents without passing the
+   review gate. Two syntaxes are read: Antigravity's (an at sign, a label in
+   square brackets, a path in parentheses) and Claude Code's (an at sign
+   directly followed by a path, outside code spans). Any other "@[" form
    (spaces, a title, "@ [") is an error too, since the tool may expand it.
-8. No symlinks at review-gated paths: later edits to the link's target would
-   not pass the review gate.
+8. No symlinks: the repository tracks none, and a link at or to a rule path
+   (a file, or a folder such as .agents or .claude) would let edits to its
+   target skip the review gate. Any symlink the PR adds or changes (git mode
+   120000, including a file replaced by a link) is an error.
 
 CI runs the copy of this script on main, not the PR's copy, so a PR that
 changes the script is judged by the rules in force before it.
@@ -94,6 +97,10 @@ def is_rule_file(path: str) -> bool:
 
 INCLUDE_RE = re.compile(r"@\[[^\]\n]*\]\(([^)\s]+)\)")
 INCLUDE_START_RE = re.compile(r"@\s*\[")
+# Claude Code imports: "@" directly followed by a path (with a "/" or a "."), not after a word character
+# (e-mail addresses) and not inside code spans or fenced blocks.
+IMPORT_RE = re.compile(r"(?<![\w@\]])@(~?[\w./\-]*[./][\w./\-]*\w)")
+CODE_RE = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
 
 
 def include_errors(path: str, text: str) -> list[str]:
@@ -103,7 +110,8 @@ def include_errors(path: str, text: str) -> list[str]:
     if len(INCLUDE_START_RE.findall(text)) > clean:
         errors.append(f"{path}: an include-like form (\"@[\" with spaces, a title or \"@ [\") that is not a clean "
                       "include of a rule file; write includes as @[label](path) or reword")
-    for target in INCLUDE_RE.findall(text):
+    prose = CODE_RE.sub(" ", INCLUDE_RE.sub(" ", text))
+    for target in INCLUDE_RE.findall(text) + IMPORT_RE.findall(prose):
         if target.startswith(("~", "/")) or "://" in target:
             errors.append(f"{path}: include of {target} points outside the repository")
             continue
@@ -196,7 +204,7 @@ def main(base: str) -> int:
         status, *paths = line.split("\t")
         old = paths[0]
         if old.startswith("hypotheses/") and not old.startswith(MUTABLE):
-            if status[0] in "MDR":
+            if status[0] in "MDRT":
                 errors.append(f"pre-registered hypothesis changed ({status}): {old}")
 
     notes_diff = git("diff", "-U0", f"{base}...HEAD", "--", "research-notes.md")
@@ -204,7 +212,13 @@ def main(base: str) -> int:
     if removed:
         errors.append(f"research-notes.md is append-only; {len(removed)} line(s) removed or edited")
 
-    added_files = [l.split("\t")[-1] for l in changes if l[0] in "AMR"]
+    added_files = [l.split("\t")[-1] for l in changes if l[0] in "AMRT"]
+    for line in git("diff", "--raw", "-M", f"{base}...HEAD").splitlines():
+        meta, *paths = line.split("\t")
+        fields = meta.split()
+        if len(fields) >= 2 and fields[1] == "120000":
+            errors.append(f"symlink added or changed: {paths[-1]} (the repository tracks no symlinks; "
+                          "a link would let edits to its target skip the review gate)")
     for path in added_files:
         # Prose (plans, hypotheses, findings) may name the documents;
         # only data, code and experiment outputs may not reference them.
@@ -237,8 +251,6 @@ def main(base: str) -> int:
                 errors.append(f"review linked in the PR body is not added or changed by this PR and does not count: {p}")
     errors += review_gate(touched, reviews)
     for path in added_files:
-        if is_gated(path) and os.path.islink(path):
-            errors.append(f"symlink at a review-gated path: {path} (edits to its target would skip the review)")
         if is_agent_rule_file(path):
             try:
                 errors += include_errors(path, open(path, encoding="utf-8", errors="ignore").read())

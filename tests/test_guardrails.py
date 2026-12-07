@@ -150,22 +150,61 @@ def test_unparsed_include_forms_are_errors():
     assert cg.include_errors("AGENTS.md", "@[CLAUDE.md](CLAUDE.md)") == []
 
 
-def test_symlink_at_a_gated_path_is_an_error(tmp_path, monkeypatch):
-    import os
+def _repo(tmp_path):
     import subprocess
 
     def git(*a):
         subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false",
                         *a], cwd=tmp_path, check=True, capture_output=True)
-    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/other").mkdir(parents=True)
     (tmp_path / "docs/notes.md").write_text("notes\n", encoding="utf-8")
+    (tmp_path / "docs/other/r.md").write_text("rules\n", encoding="utf-8")
+    (tmp_path / "GEMINI.md").write_text("rules\n", encoding="utf-8")
     (tmp_path / "research-notes.md").write_text("notes\n", encoding="utf-8")
     git("init", "-q", "-b", "main"); git("add", "."); git("commit", "-q", "-m", "base")
     git("checkout", "-q", "-b", "pr")
-    os.symlink("docs/notes.md", tmp_path / "GEMINI.md")
+    return git
+
+
+def test_rule_file_replaced_by_a_symlink_is_an_error(tmp_path, monkeypatch, capsys):
+    import os
+    git = _repo(tmp_path)
+    (tmp_path / "GEMINI.md").unlink()
+    os.symlink("docs/notes.md", tmp_path / "GEMINI.md")  # git status T (type change)
     (tmp_path / "docs/reviews").mkdir()
     (tmp_path / "docs/reviews/r-review.md").write_text(APPROVE, encoding="utf-8")
-    git("add", "."); git("commit", "-q", "-m", "link")
+    git("add", "-A"); git("commit", "-q", "-m", "link")
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("PR_BODY", "**Review-gated: docs/reviews/r-review.md**")
     assert cg.main("main") == 1
+    assert "symlink added or changed: GEMINI.md" in capsys.readouterr().err
+
+
+def test_symlinked_rule_folder_is_an_error(tmp_path, monkeypatch, capsys):
+    import os
+    git = _repo(tmp_path)
+    os.symlink("docs/other", tmp_path / ".claude")
+    git("add", "-A"); git("commit", "-q", "-m", "link folder")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PR_BODY", "plain PR")
+    assert cg.main("main") == 1
+    assert "symlink added or changed: .claude" in capsys.readouterr().err
+
+
+def test_regular_files_pass_the_symlink_check(tmp_path, monkeypatch, capsys):
+    git = _repo(tmp_path)
+    (tmp_path / "docs/notes.md").write_text("more notes\n", encoding="utf-8")
+    git("add", "-A"); git("commit", "-q", "-m", "edit")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PR_BODY", "plain PR")
+    assert cg.main("main") == 0
+    assert "symlink" not in capsys.readouterr().err
+
+
+def test_claude_code_imports_are_checked_too():
+    assert cg.include_errors("CLAUDE.md", "See @docs/notes.md for more")
+    assert cg.include_errors("AGENTS.md", "@~/.claude/my.md")
+    assert cg.include_errors("CLAUDE.md", "Read @GEMINI.md first") == []
+    assert cg.include_errors("CLAUDE.md", "write to noreply@anthropic.com") == []
+    assert cg.include_errors("CLAUDE.md", "cite `corpus-v1.0 @ abc1234` and `@docs/x.md` in code") == []
+    assert cg.include_errors("CLAUDE.md", "```\n@docs/x.md\n```") == []

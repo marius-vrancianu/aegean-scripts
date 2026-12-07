@@ -1084,5 +1084,6 @@ The review (`docs/reviews/H-A5-09-outcome-review.md`, recorded unedited on PR #6
   - N14: the author commits and pushes everything before launching a reviewer.
   - N15: a review lists what the tool put into its context unasked (a Claude reviewer receives the memory snapshot automatically).
   - N16: check 7 also flags include-like forms it cannot parse.
-  - N17: check 8 refuses symlinks at review-gated paths.
+  - N17: check 8 refuses symlinks.
 - N18 (stale text) is fixed in the inbox log; the PR #67 description is corrected.
+- The first review of that PR (`docs/reviews/rules-gemini-followups-review.md`) requested four changes, all made before merge: check 8 now refuses any added or changed symlink, including a rule file replaced by a link (git status `T`) and a symlinked folder such as `.claude` (R1; the folder case was a gap older than #68); the start-of-conversation check lists what each plugin bundles (R2); the inbox names the plugin entry (R3); reviews list injected context by kind and never quote it, since the repository is public (R4). Notes taken up: N1 (the plugin's MCP server for its GitHub tools is covered), N3 (check 7 also reads Claude Code's `@path` imports), N4.
