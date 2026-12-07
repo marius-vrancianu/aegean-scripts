@@ -1051,3 +1051,22 @@ Run once each after the merge of PR #63 (`fbde909`), on unchanged code. Layer L1
 
 The review (`docs/reviews/H-A5-09-outcome-review.md`, recorded unedited on PR #65) reran all six commands byte for byte, recomputed every figure in exact fractions and confirmed all six outcomes A. It requested one change (R1). The PR said M1 × Turkish came nearer to passing Test 1 than any pair before it, and that is false: M1 × English passed Test 1 under H-A5-01's null (p1 = 0.009; H-A5-02). Corrected in the outcome file, the heading of the entry above, and the inbox: Turkish is the nearest *outcome-A run*. The merged H-A5-05 outcome said Turkish was "the nearest any pair has come to passing". That is true of Test 2 and the pair p but not of Test 1, so it gets a dated clarifying note. The 2026-11-18 entry's "Turkish came closest" refers to the three H-A5-03 runs and is correct as written (re-review 1 of PR #65, R3). Notes taken up: N1 (English is in the calibration reading's middle band, which is what makes it inconclusive), N2 (two stability bounds), N3 ("42% of draws", not "even odds"; "both inputs measured", not "any input"), N4 (why the null is narrower is not tested), N5 (the copying estimate was low confidence), N7 (a repeated label).
 - Re-review 1 of PR #65 also found eight figures in the outcome files off by one in the third decimal against the generated reports (R2): hand-rounding of four-decimal values. They are corrected; none feeds a decision.
+
+## 2026-12-07 — Handoff: development moves to Gemini in Google Antigravity
+
+- **Decisions (Marius, 2026-12-07, in a Claude session):** further development runs in Google Antigravity with Gemini, as **Remote Agents** (a Google-managed cloud sandbox with the repository attached from GitHub), not on his PC; **any model** may write the independent review of a review-gated PR; the handoff goes in as one review-gated PR.
+- **What changed (PR "rules: handoff to Gemini in Antigravity"):**
+  - `CLAUDE.md` is agent-neutral. It keeps its name, because hypotheses, code and reviews cite it as `CLAUDE.md`.
+  - New `AGENTS.md`: points to `CLAUDE.md` and inlines it for Antigravity (`@[CLAUDE.md](CLAUDE.md)`).
+  - New `GEMINI.md`: Antigravity notes (setup in a fresh sandbox, the private repository, reviews by subagent, permissions, untrusted content) and a one-time first-session check.
+  - `AGENTS.md`, `GEMINI.md`, `.agents/` and `.agent/` are rule files, in `CLAUDE.md` and in `tools/check_guardrails.py`; the script change takes effect once merged.
+  - `docs/guardrails.md` and `README.md` say "the agent, whatever the model"; the inbox has the setup steps (E6).
+- **State at handoff:** `main` at `68d315c` (PR #66, 2026-11-19), corpus-v1.0. A5.17 Tier 1: 14 registered pairs under three protocols, every cited outcome A (entry "H-A5-09 to H-A5-14 outcomes" above; `docs/benchmark.md`); its plan checkbox is still open. Waiting on Marius: D1 (gold-set grades, blocks A8.2, A8.3, A8.8), D2 (resampling granularity), E1 (DAMOS, blocks Stage 2), E2 (blinded read, blocks V10), E3 (gold-set literature check), E5 (optional), E6 (Antigravity setup).
+- **Next:** the first-session check in `GEMINI.md`. Then plan §0.6, Stage 1. Items not blocked by an inbox item: the rest of A5.17 Tier 1, A9.1–A9.2 (claims audit), A8.4–A8.5. Marius has not chosen among them since 2026-11-19; ask him.
+- **Not tested, from Antigravity's documentation only (read 2026-12-07; medium confidence that it works without changes):**
+  - whether the Remote Agents sandbox reaches the hosts the fetch scripts need;
+  - whether the GitHub plugin can open a PR and enable auto-merge;
+  - whether `@[...](...)` inlining applies in Remote Agents (the documentation says `AGENTS.md` and `GEMINI.md` load there, not whether inlining does), so `AGENTS.md` also tells the agent to read `CLAUDE.md`;
+  - whether a subagent starts without the parent's conversation in Remote Agents, and whether it can push its review.
+  The first-session check tests these.
+- **Not carried over, and not needed:** Claude's chat memory and the claude.ai Project. The Project's documents are dated copies of files already here (project brief, literature survey, Finding 001). The methodological guardrails kept in Claude's memory are those in `docs/guardrails.md`; the working-environment rule is in `CLAUDE.md`.

@@ -7,7 +7,8 @@ The aim is **falsifiable, reproducible results**, not decipherment: arithmetic c
 ## Layout
 | Path | Contents |
 |---|---|
-| `CLAUDE.md` | Rules for every contributor, human or agent. Read first. |
+| `CLAUDE.md` | Rules for every contributor, human or agent, whatever the model. Read first. |
+| `AGENTS.md`, `GEMINI.md` | Entry points for agent tools: `AGENTS.md` points to `CLAUDE.md`; `GEMINI.md` has the notes for Google Antigravity, where development runs since 2026-12-07 |
 | `plans/` | Working plan with task IDs (A1–A9) |
 | `hypotheses/` | One pre-registered file per hypothesis; immutable once merged |
 | `findings/` | Results, positive and negative |

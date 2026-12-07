@@ -43,7 +43,8 @@ def test_review_gate_bold_verdict_and_no_verdict():
 
 
 def test_rule_files_are_review_gated():
-    for path in ("CLAUDE.md", "tools/check_guardrails.py", ".github/workflows/ci.yml", "data/heldout.txt"):
+    for path in ("CLAUDE.md", "AGENTS.md", "GEMINI.md", ".agents/rules/x.md", ".agents/environment.json",
+                 ".agent/workflows/y.md", "tools/check_guardrails.py", ".github/workflows/ci.yml", "data/heldout.txt"):
         assert cg.is_gated(path), path
         assert cg.review_gate([path], {})
         assert cg.review_gate([path], {"docs/reviews/r.md": APPROVE}) == []
@@ -51,6 +52,7 @@ def test_rule_files_are_review_gated():
     for path in ("src/aegean/corpus/load.py", "src/aegean/corpus/heldout.py", "src/aegean/corpus/split.py"):
         assert cg.is_gated(path), path  # the code that enforces the held-out lock
     assert not cg.is_gated("docs/heldout-split.md") and not cg.is_gated("src/aegean/corpus/baseline.py")
+    assert not cg.is_gated("docs/agents.md") and not cg.is_gated("src/aegean/agent.py")
 
 
 def test_only_reviews_the_pr_adds_or_changes_count():

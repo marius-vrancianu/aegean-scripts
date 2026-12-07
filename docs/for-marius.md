@@ -2,7 +2,7 @@
 
 Your inbox. Two lists: decisions that are yours, and work that cannot be done from a session. Agents add and remove items in the PR that raises or settles them (CLAUDE.md → Marius's part). Everything here can be handled in the GitHub web interface or in a chat session; nothing asks you to run code.
 
-Last updated: 2026-11-14.
+Last updated: 2026-12-07.
 
 ## Decisions for you
 
@@ -19,6 +19,16 @@ Last updated: 2026-11-14.
 | E2 | 2026-11-11 | **V10: blinded read of the Greek Reporter page** (https://greekreporter.com/2026/01/15/reconstruct-linear-a-crack-language/). Wanted: author; any publication it cites; the method in one sentence; the corpus used; whether it reports any quantitative validation. The page shows a photograph of the held-out sceptre, so please do not paste its text into a session: answer the five points only. | The fetch needs an approval in the session, and the page shows held-out material. | Closing V10; nothing else. |
 | E3 | 2026-11-11 | **Gold set: check the literature rows against their publications** (`data/gold-input/literature-items.tsv`), and identify the *Minos* article behind six attestations (link in the file). | No primary source could be read from a session. | Freezing the gold set (with D1). |
 | E5 | 2026-11-10 | **A1.15 (optional): message to the lineara.xyz maintainer** about the probable errors and the licence question. An agent drafts it when you ask. | Only you write to other people. | A1.3 (licence). |
+| E6 | 2026-12-07 | **Set up Google Antigravity for this repository** (Remote Agents). Steps below the table. | Accounts, sign-ins and connections are yours. | All further work by Gemini. |
+
+**E6 steps** (web only; Antigravity's documentation as of 2026-12-07, not yet tried with this repository):
+1. Open https://antigravity.google.com and sign in with your personal Google account. Remote Agents need Google AI Pro or Ultra; they are not offered on AI Plus or on Workspace accounts.
+2. In the instance switcher (left sidebar, above Settings), choose **Remote Conversations**, then **Create Project** next to Projects.
+3. **Add Resource → GitHub → Connect GitHub**, authorise, and select both `marius-vrancianu/aegean-scripts` and `marius-vrancianu/aegean-scripts-private`. Both are yours, so they can share one project (a project's private repositories must all have the same owner). **Next**, name the project (e.g. `aegean-scripts`), **Create**.
+4. In Customizations → Marketplace, connect the **GitHub** plugin. It lets the agent open pull requests and enable auto-merge; plugins apply to conversations started after you add them.
+5. Permissions (Settings → General → Permissions → Remote): Remote Agents start with "Always proceed (Turbo)", which runs commands without asking. Keep it if you want sessions to run unattended; "Request review" makes them ask before every command.
+6. Start the first conversation in the project with: *Read AGENTS.md and GEMINI.md, then do "First session in Antigravity".*
+
 
 ## Settings only you can change
 
@@ -32,8 +42,11 @@ To undo one: open the PR → **Revert** → the revert PR merges under the same 
 |---|---|---|---|
 | #38 | 2026-11-12 | No manual merges; rule files review-gated; guardrail script run from `main`; held-out lock in CI; held-out code added to the rule files | **Yes**: rule changes no longer need your merge (your instruction, 2026-11-12). Also stronger in four places: review gate no longer accepts an approval from another PR; removed held-out lines need a `predictions-` tag; the guardrail script cannot approve its own change; `load.py`, `heldout.py`, `split.py` are now rule files. |
 | #52 | 2026-11-18 | The corpus loader's Type-line check: only an unambiguous `confirmatory` (one Type line; no "/ exploratory", no second line) releases the held-out split | No: stronger. Accepts nothing the old pattern refused (tested). |
+| #PRNUM | 2026-12-07 | Handoff to Gemini in Antigravity: `CLAUDE.md` and `docs/guardrails.md` made agent-neutral; new `AGENTS.md` and `GEMINI.md`; `AGENTS.md`, `GEMINI.md`, `.agents/` and `.agent/` made rule files (in `CLAUDE.md` and the guardrail script) | **Possibly**: the independent reviewer no longer has to be a Claude instance; any model may review (your instruction, 2026-12-07). Otherwise stronger: four more paths are review-gated. |
 
 ## Settled recently
+
+- **Handoff to Gemini, 2026-12-07.** You moved development to Google Antigravity (Gemini, Remote Agents) and allowed any model to write independent reviews. The rules stay in `CLAUDE.md` (agent-neutral now); `AGENTS.md` and `GEMINI.md` point agents to it, and `GEMINI.md` has the Antigravity notes and a one-time first-session check. Your part: E6 above.
 
 - **Third protocol run, 2026-11-19 (for your information, no action needed).** With the position-aware null you chose, all six pairs are A. Whether letter co-occurrence explains the Greek-word advantage stays open (inconclusive); M1 × Turkish came closest on the first test among the runs that came out A (p = 0.052; English had passed the first test under the first null) and the second test found nothing. Table: `docs/benchmark.md`.
 - **Second method run, 2026-11-18 (for your information, no action needed).** M2, a generic sound-class matcher, gives outcome A for Hebrew, English and Turkish (H-A5-06 to H-A5-08). Table: `docs/benchmark.md`.

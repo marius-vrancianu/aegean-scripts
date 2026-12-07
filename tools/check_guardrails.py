@@ -10,9 +10,11 @@
    texts (KN Zg 57 / 58). A crude tripwire, not a guarantee. Lift it for a
    document only in the PR that adds it after predictions are frozen.
 4. Review gate (CLAUDE.md -> Merging): a PR that changes anything under
-   hypotheses/ or findings/, or a rule file (CLAUDE.md, this script,
-   .github/, data/heldout.txt, and the held-out code in src/aegean/corpus/:
-   load.py, heldout.py, split.py), must contain a
+   hypotheses/ or findings/, or a rule file (CLAUDE.md, AGENTS.md,
+   GEMINI.md, .agents/ and .agent/ (Antigravity's rules, workflows, agents,
+   skills and environment setup), this script, .github/, data/heldout.txt,
+   and the held-out code in src/aegean/corpus/: load.py, heldout.py,
+   split.py), must contain a
    review file docs/reviews/*.md whose last "Verdict:" line is
    "Verdict: APPROVE". Only a review file that the PR itself adds or changes
    counts; a linked, unchanged review (an approval given to another PR) is an
@@ -53,11 +55,12 @@ DATA_PATHS = ("data/", "src/", "experiments/", "tests/", "notebooks/")
 HELDOUT_RE = re.compile(r"KN\s*Zg\s*0?5[78]", re.IGNORECASE)
 
 GATED_PREFIXES = ("hypotheses/", "findings/")
-RULE_FILES = ("CLAUDE.md", "tools/check_guardrails.py", "data/heldout.txt",
+RULE_FILES = ("CLAUDE.md", "AGENTS.md", "GEMINI.md", "tools/check_guardrails.py", "data/heldout.txt",
               # the code that enforces the held-out lock
               "src/aegean/corpus/load.py", "src/aegean/corpus/heldout.py", "src/aegean/corpus/split.py")
 FROZEN_TAG_PREFIX = "predictions-"
-RULE_PREFIXES = (".github/",)
+# .agents/ and .agent/ (legacy): where Antigravity loads rules, workflows, agents, skills and environment setup
+RULE_PREFIXES = (".github/", ".agents/", ".agent/")
 REVIEW_DIR = "docs/reviews/"
 REVIEW_LINK_RE = re.compile(r"docs/reviews/[\w.\-]+\.md")
 VERDICT_RE = re.compile(r"^\s*\**\s*Verdict:\s*\**\s*(APPROVE|CHANGES REQUESTED)\b", re.MULTILINE)
