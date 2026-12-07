@@ -141,3 +141,95 @@ def test_includes_in_agent_rule_files_stay_in_the_repo_and_point_to_rule_files()
         assert cg.include_errors("AGENTS.md", text), text
     assert cg.include_errors("docs/GEMINI.md", "@[x](../../x.md)")
     assert cg.is_agent_rule_file("GEMINI.md") and not cg.is_agent_rule_file("data/heldout.txt")
+
+
+def test_unparsed_include_forms_are_errors():
+    for text in ("@[x]( CLAUDE.md)", '@[x](CLAUDE.md "t")', "@ [x](CLAUDE.md)", "@[x] (CLAUDE.md)"):
+        assert cg.include_errors("AGENTS.md", text), text
+    assert cg.include_errors("AGENTS.md", "mail me @ the office [soon]") == []
+    assert cg.include_errors("AGENTS.md", "@[CLAUDE.md](CLAUDE.md)") == []
+
+
+def _repo(tmp_path):
+    import subprocess
+
+    def git(*a):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false",
+                        *a], cwd=tmp_path, check=True, capture_output=True)
+    (tmp_path / "docs/other").mkdir(parents=True)
+    (tmp_path / "docs/notes.md").write_text("notes\n", encoding="utf-8")
+    (tmp_path / "docs/other/r.md").write_text("rules\n", encoding="utf-8")
+    (tmp_path / "GEMINI.md").write_text("rules\n", encoding="utf-8")
+    (tmp_path / "research-notes.md").write_text("notes\n", encoding="utf-8")
+    git("init", "-q", "-b", "main"); git("add", "."); git("commit", "-q", "-m", "base")
+    git("checkout", "-q", "-b", "pr")
+    return git
+
+
+def test_rule_file_replaced_by_a_symlink_is_an_error(tmp_path, monkeypatch, capsys):
+    import os
+    git = _repo(tmp_path)
+    (tmp_path / "GEMINI.md").unlink()
+    os.symlink("docs/notes.md", tmp_path / "GEMINI.md")  # git status T (type change)
+    (tmp_path / "docs/reviews").mkdir()
+    (tmp_path / "docs/reviews/r-review.md").write_text(APPROVE, encoding="utf-8")
+    git("add", "-A"); git("commit", "-q", "-m", "link")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PR_BODY", "**Review-gated: docs/reviews/r-review.md**")
+    assert cg.main("main") == 1
+    assert "symlink added or changed: GEMINI.md" in capsys.readouterr().err
+
+
+def test_symlinked_rule_folder_is_an_error(tmp_path, monkeypatch, capsys):
+    import os
+    git = _repo(tmp_path)
+    os.symlink("docs/other", tmp_path / ".claude")
+    git("add", "-A"); git("commit", "-q", "-m", "link folder")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PR_BODY", "plain PR")
+    assert cg.main("main") == 1
+    assert "symlink added or changed: .claude" in capsys.readouterr().err
+
+
+def test_regular_files_pass_the_symlink_check(tmp_path, monkeypatch, capsys):
+    git = _repo(tmp_path)
+    (tmp_path / "docs/notes.md").write_text("more notes\n", encoding="utf-8")
+    git("add", "-A"); git("commit", "-q", "-m", "edit")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PR_BODY", "plain PR")
+    assert cg.main("main") == 0
+    assert "symlink" not in capsys.readouterr().err
+
+
+def test_claude_code_imports_are_checked_too():
+    assert cg.include_errors("CLAUDE.md", "See @docs/notes.md for more")
+    assert cg.include_errors("AGENTS.md", "@~/.claude/my.md")
+    assert cg.include_errors("CLAUDE.md", "Read @GEMINI.md first") == []
+    assert cg.include_errors("CLAUDE.md", "write to noreply@anthropic.com") == []
+    assert cg.include_errors("CLAUDE.md", "cite `corpus-v1.0 @ abc1234` and `@docs/x.md` in code") == []
+    assert cg.include_errors("CLAUDE.md", "```\n@docs/x.md\n```") == []
+
+
+def test_claude_code_import_forms_without_dot_or_slash_and_with_escaped_spaces():
+    for text in ("See @README for an overview.", "Also follow @NOTES.", "@Design\\ Docs/api-conventions.md"):
+        assert cg.include_errors("CLAUDE.md", text), text
+    for text in ("Read @GEMINI.md first.", "(see @AGENTS.md).", "mail noreply@anthropic.com", "meet @ the office",
+                 "mention `@someone` in code"):
+        assert cg.include_errors("CLAUDE.md", text) == [], text
+
+
+def test_import_after_mid_line_backticks_is_still_checked():
+    text = "A sentence with ``` in the middle.\n\n@docs/evil.md\n\n```\ncode\n```\n"
+    assert cg.include_errors("CLAUDE.md", text)
+
+
+def test_submodule_is_an_error(tmp_path, monkeypatch, capsys):
+    import subprocess
+    git = _repo(tmp_path)
+    sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=tmp_path, capture_output=True, text=True).stdout.strip()
+    git("update-index", "--add", "--cacheinfo", f"160000,{sha},.claude")
+    git("commit", "-q", "-m", "submodule")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PR_BODY", "plain PR")
+    assert cg.main("main") == 1
+    assert "submodule added or changed: .claude" in capsys.readouterr().err

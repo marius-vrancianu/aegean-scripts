@@ -25,11 +25,21 @@
 6. Held-out list: an entry removed from data/heldout.txt needs a line
    "Frozen-prediction tag: predictions-<name>" in the PR body naming an
    existing git tag with that prefix.
-7. Includes in agent rule files: an include (an at sign, a label in square
-   brackets, a path in parentheses; Antigravity inlines the file) in a rule
-   file the PR adds or changes must point inside the repository, to a file
-   that is itself a rule file. Otherwise the included file would steer
-   agents without passing the review gate.
+7. Includes in agent rule files: an include in a rule file the PR adds or
+   changes must point inside the repository, to a file that is itself a rule
+   file. Otherwise the included file would steer agents without passing the
+   review gate. Two syntaxes are read: Antigravity's (an at sign, a label in
+   square brackets, a path in parentheses) and Claude Code's (an at sign
+   directly followed by a path, with or without "." or "/", escaped spaces
+   allowed, outside code spans and fenced blocks). A bare "@name" in an agent
+   rule file is therefore an error unless it is a rule file; put mentions in
+   backticks. Any other "@[" form
+   (spaces, a title, "@ [") is an error too, since the tool may expand it.
+8. No symlinks or submodules: the repository tracks none, and a link or a
+   submodule at or to a rule path (a file, or a folder such as .agents or
+   .claude) would let edits to its target skip the review gate. Any symlink
+   (git mode 120000, including a file replaced by a link) or submodule (mode
+   160000) the PR adds or changes is an error.
 
 CI runs the copy of this script on main, not the PR's copy, so a PR that
 changes the script is judged by the rules in force before it.
@@ -90,12 +100,24 @@ def is_rule_file(path: str) -> bool:
 
 
 INCLUDE_RE = re.compile(r"@\[[^\]\n]*\]\(([^)\s]+)\)")
+INCLUDE_START_RE = re.compile(r"@\s*\[")
+# Claude Code imports: "@" directly followed by a path (any non-space characters, "\ " for an escaped space),
+# not after a word character (e-mail addresses) and not inside code spans or fenced blocks (fences only at
+# the start of a line, as in Markdown).
+IMPORT_RE = re.compile(r"(?<![\w@\]])@((?:[^\s\\`]|\\ )+)")
+CODE_RE = re.compile(r"^ {0,3}```.*?^ {0,3}```|`[^`\n]*`", re.DOTALL | re.MULTILINE)
 
 
 def include_errors(path: str, text: str) -> list[str]:
     """Includes in an agent rule file must stay in the repository and point to a rule file."""
     errors = []
-    for target in INCLUDE_RE.findall(text):
+    clean = len(INCLUDE_RE.findall(text))
+    if len(INCLUDE_START_RE.findall(text)) > clean:
+        errors.append(f"{path}: an include-like form (\"@[\" with spaces, a title or \"@ [\") that is not a clean "
+                      "include of a rule file; write includes as @[label](path) or reword")
+    prose = CODE_RE.sub(" ", INCLUDE_RE.sub(" ", text))
+    imports = [t.replace("\\ ", " ").rstrip(".,;:!?)]}'\"") for t in IMPORT_RE.findall(prose)]
+    for target in INCLUDE_RE.findall(text) + [t for t in imports if t]:
         if target.startswith(("~", "/")) or "://" in target:
             errors.append(f"{path}: include of {target} points outside the repository")
             continue
@@ -188,7 +210,7 @@ def main(base: str) -> int:
         status, *paths = line.split("\t")
         old = paths[0]
         if old.startswith("hypotheses/") and not old.startswith(MUTABLE):
-            if status[0] in "MDR":
+            if status[0] in "MDRT":
                 errors.append(f"pre-registered hypothesis changed ({status}): {old}")
 
     notes_diff = git("diff", "-U0", f"{base}...HEAD", "--", "research-notes.md")
@@ -196,7 +218,16 @@ def main(base: str) -> int:
     if removed:
         errors.append(f"research-notes.md is append-only; {len(removed)} line(s) removed or edited")
 
-    added_files = [l.split("\t")[-1] for l in changes if l[0] in "AMR"]
+    added_files = [l.split("\t")[-1] for l in changes if l[0] in "AMRT"]
+    for line in git("diff", "--raw", "-M", f"{base}...HEAD").splitlines():
+        meta, *paths = line.split("\t")
+        fields = meta.split()
+        if len(fields) >= 2 and fields[1] == "120000":
+            errors.append(f"symlink added or changed: {paths[-1]} (the repository tracks no symlinks; "
+                          "a link would let edits to its target skip the review gate)")
+        elif len(fields) >= 2 and fields[1] == "160000":
+            errors.append(f"submodule added or changed: {paths[-1]} (the repository tracks no submodules; "
+                          "its contents would skip the review gate)")
     for path in added_files:
         # Prose (plans, hypotheses, findings) may name the documents;
         # only data, code and experiment outputs may not reference them.
