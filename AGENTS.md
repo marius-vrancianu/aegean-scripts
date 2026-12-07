@@ -6,5 +6,5 @@ Agents in Google Antigravity: also read [`GEMINI.md`](GEMINI.md). Where it and `
 
 This file is a rule file: changing it is review-gated (`CLAUDE.md` → Merging).
 
-<!-- The next line makes Antigravity inline CLAUDE.md into this rule file, so the rules are in every turn's context (antigravity.google/docs/rules, "@[label](path)"). Other tools see a link. -->
+<!-- The next line uses Antigravity's include syntax (an at sign, a label in square brackets, a path in parentheses; antigravity.google/docs/rules): Antigravity inlines CLAUDE.md here, so the rules are in every turn's context. Other tools see a link. An include must point to a rule file inside the repository (CI checks this). -->
 @[CLAUDE.md](CLAUDE.md)

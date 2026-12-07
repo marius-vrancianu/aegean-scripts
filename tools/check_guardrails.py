@@ -25,6 +25,11 @@
 6. Held-out list: an entry removed from data/heldout.txt needs a line
    "Frozen-prediction tag: predictions-<name>" in the PR body naming an
    existing git tag with that prefix.
+7. Includes in agent rule files: an include (an at sign, a label in square
+   brackets, a path in parentheses; Antigravity inlines the file) in a rule
+   file the PR adds or changes must point inside the repository, to a file
+   that is itself a rule file. Otherwise the included file would steer
+   agents without passing the review gate.
 
 CI runs the copy of this script on main, not the PR's copy, so a PR that
 changes the script is judged by the rules in force before it.
@@ -39,6 +44,7 @@ Usage: python tools/check_guardrails.py <base-ref>
        (PR_BODY env var: the pull request description, set by CI)
 """
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -62,7 +68,8 @@ RULE_FILES = ("CLAUDE.md", "tools/check_guardrails.py", "data/heldout.txt",
 FROZEN_TAG_PREFIX = "predictions-"
 RULE_PREFIXES = (".github/",)
 # Agent instruction files, at any depth (tools load them from subfolders too).
-AGENT_RULE_NAMES = {"CLAUDE.md", "AGENTS.md", "GEMINI.md"}
+# CLAUDE.local.md and .mcp.json: Claude Code also reads them.
+AGENT_RULE_NAMES = {"CLAUDE.md", "AGENTS.md", "GEMINI.md", "CLAUDE.local.md", ".mcp.json"}
 # Folders agent tools load rules, skills, custom agents, hooks, MCP and settings from:
 # Antigravity .agents/ (also .agent/, _agents/, _agent/), .gemini/ (config.json can redirect
 # customizations to another folder), Claude Code .claude/. Matched as a path component at any depth.
@@ -72,10 +79,32 @@ REVIEW_LINK_RE = re.compile(r"docs/reviews/[\w.\-]+\.md")
 VERDICT_RE = re.compile(r"^\s*\**\s*Verdict:\s*\**\s*(APPROVE|CHANGES REQUESTED)\b", re.MULTILINE)
 
 
-def is_rule_file(path: str) -> bool:
+def is_agent_rule_file(path: str) -> bool:
+    """A file agent tools load instructions from (CLAUDE.md -> Merging, rule files)."""
     parts = path.split("/")
-    return (path in RULE_FILES or path.startswith(RULE_PREFIXES)
-            or parts[-1] in AGENT_RULE_NAMES or any(d in AGENT_RULE_DIRS for d in parts[:-1]))
+    return parts[-1] in AGENT_RULE_NAMES or any(d in AGENT_RULE_DIRS for d in parts[:-1])
+
+
+def is_rule_file(path: str) -> bool:
+    return path in RULE_FILES or path.startswith(RULE_PREFIXES) or is_agent_rule_file(path)
+
+
+INCLUDE_RE = re.compile(r"@\[[^\]\n]*\]\(([^)\s]+)\)")
+
+
+def include_errors(path: str, text: str) -> list[str]:
+    """Includes in an agent rule file must stay in the repository and point to a rule file."""
+    errors = []
+    for target in INCLUDE_RE.findall(text):
+        if target.startswith(("~", "/")) or "://" in target:
+            errors.append(f"{path}: include of {target} points outside the repository")
+            continue
+        resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), target))
+        if resolved == ".." or resolved.startswith("../"):
+            errors.append(f"{path}: include of {target} points outside the repository")
+        elif not is_rule_file(resolved):
+            errors.append(f"{path}: included file {resolved} is not a rule file, so its changes would not be reviewed")
+    return errors
 
 
 def last_verdict(text: str) -> str | None:
@@ -199,6 +228,12 @@ def main(base: str) -> int:
             if any(is_gated(t) for t in touched):
                 errors.append(f"review linked in the PR body is not added or changed by this PR and does not count: {p}")
     errors += review_gate(touched, reviews)
+    for path in added_files:
+        if is_agent_rule_file(path):
+            try:
+                errors += include_errors(path, open(path, encoding="utf-8", errors="ignore").read())
+            except (FileNotFoundError, IsADirectoryError):
+                pass
     if body is not None:
         errors += header_errors(touched, body)
     if "data/heldout.txt" in touched:

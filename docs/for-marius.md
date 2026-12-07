@@ -23,7 +23,7 @@ Last updated: 2026-12-07.
 
 **E6 steps** (web only; Antigravity's documentation as of 2026-12-07, not yet tried with this repository):
 1. Open https://antigravity.google.com and sign in with your personal Google account. Remote Agents need Google AI Pro or Ultra; they are not offered on AI Plus or on Workspace accounts.
-2. In the instance switcher (left sidebar, next to Settings; top bar on a phone), choose **Remote Conversations**, then **Create Project** next to Projects.
+2. In the instance switcher (left sidebar, by Settings; top bar on a phone), choose **Remote Conversations**, then **Create Project** next to Projects.
 3. **Add Resource → GitHub → Connect GitHub**, authorise, and select both `marius-vrancianu/aegean-scripts` and `marius-vrancianu/aegean-scripts-private`. Both are yours, so they can share one project (a project's private repositories must all have the same owner). **Next**, name the project (e.g. `aegean-scripts`), **Create**.
 4. In Customizations → Marketplace, connect the **GitHub** plugin, so the agent can open pull requests. Whether it can also enable auto-merge is tested in the first session. Plugins apply to conversations started after you add them.
 5. Permissions (web: Settings → Permissions; app: Settings → General → Permissions; the Remote section): Remote Agents start with "Always proceed (Turbo)", which runs every command and web visit without asking you. Sessions then run unattended, but nothing asks you before an agent opens a web page, so the only barrier against pages that show held-out material is the written rule (in Claude sessions a fetch needed your approval). "Default" asks before sensitive operations; "Request review" asks before every command. Your choice; tell the next session which you chose.
@@ -32,9 +32,9 @@ Last updated: 2026-12-07.
 
 ## Agent customizations that are yours (outside the repository)
 
-Agents follow instructions only from this repository's rule files and never write rules, skills, agents, hooks, plugins or MCP configuration elsewhere (`CLAUDE.md`). Anything of that kind that you keep in Antigravity (the persistent `~/.gemini/` of Remote Agents, the private repository, uploads) is listed here, so that agents can tell yours from anything else.
+Agents follow instructions only from this repository's rule files and never write rules, skills, agents, hooks, plugins or MCP configuration elsewhere (`CLAUDE.md`). Anything of that kind that you keep in Antigravity (the persistent `~/.gemini/` of Remote Agents, the private repository, uploads, account skills) has to be listed in `GEMINI.md`, "Marius's customizations outside the repository", for agents to follow it. That list is a rule file, so an entry goes in through a review-gated PR after you confirm it in a session.
 
-None recorded yet. The first Antigravity session lists what it finds; confirm it or delete it.
+The list is empty. The first Antigravity session will report here what it finds, for you to confirm or delete.
 
 ## Settings only you can change
 
