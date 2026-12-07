@@ -23,12 +23,18 @@ Last updated: 2026-12-07.
 
 **E6 steps** (web only; Antigravity's documentation as of 2026-12-07, not yet tried with this repository):
 1. Open https://antigravity.google.com and sign in with your personal Google account. Remote Agents need Google AI Pro or Ultra; they are not offered on AI Plus or on Workspace accounts.
-2. In the instance switcher (left sidebar, above Settings), choose **Remote Conversations**, then **Create Project** next to Projects.
+2. In the instance switcher (left sidebar, next to Settings; top bar on a phone), choose **Remote Conversations**, then **Create Project** next to Projects.
 3. **Add Resource → GitHub → Connect GitHub**, authorise, and select both `marius-vrancianu/aegean-scripts` and `marius-vrancianu/aegean-scripts-private`. Both are yours, so they can share one project (a project's private repositories must all have the same owner). **Next**, name the project (e.g. `aegean-scripts`), **Create**.
-4. In Customizations → Marketplace, connect the **GitHub** plugin. It lets the agent open pull requests and enable auto-merge; plugins apply to conversations started after you add them.
-5. Permissions (Settings → General → Permissions → Remote): Remote Agents start with "Always proceed (Turbo)", which runs commands without asking. Keep it if you want sessions to run unattended; "Request review" makes them ask before every command.
+4. In Customizations → Marketplace, connect the **GitHub** plugin, so the agent can open pull requests. Whether it can also enable auto-merge is tested in the first session. Plugins apply to conversations started after you add them.
+5. Permissions (web: Settings → Permissions; app: Settings → General → Permissions; the Remote section): Remote Agents start with "Always proceed (Turbo)", which runs every command and web visit without asking you. Sessions then run unattended, but nothing asks you before an agent opens a web page, so the only barrier against pages that show held-out material is the written rule (in Claude sessions a fetch needed your approval). "Default" asks before sensitive operations; "Request review" asks before every command. Your choice; tell the next session which you chose.
 6. Start the first conversation in the project with: *Read AGENTS.md and GEMINI.md, then do "First session in Antigravity".*
 
+
+## Agent customizations that are yours (outside the repository)
+
+Agents follow instructions only from this repository's rule files and never write rules, skills, agents, hooks, plugins or MCP configuration elsewhere (`CLAUDE.md`). Anything of that kind that you keep in Antigravity (the persistent `~/.gemini/` of Remote Agents, the private repository, uploads) is listed here, so that agents can tell yours from anything else.
+
+None recorded yet. The first Antigravity session lists what it finds; confirm it or delete it.
 
 ## Settings only you can change
 
@@ -42,7 +48,7 @@ To undo one: open the PR → **Revert** → the revert PR merges under the same 
 |---|---|---|---|
 | #38 | 2026-11-12 | No manual merges; rule files review-gated; guardrail script run from `main`; held-out lock in CI; held-out code added to the rule files | **Yes**: rule changes no longer need your merge (your instruction, 2026-11-12). Also stronger in four places: review gate no longer accepts an approval from another PR; removed held-out lines need a `predictions-` tag; the guardrail script cannot approve its own change; `load.py`, `heldout.py`, `split.py` are now rule files. |
 | #52 | 2026-11-18 | The corpus loader's Type-line check: only an unambiguous `confirmatory` (one Type line; no "/ exploratory", no second line) releases the held-out split | No: stronger. Accepts nothing the old pattern refused (tested). |
-| #67 | 2026-12-07 | Handoff to Gemini in Antigravity: `CLAUDE.md` and `docs/guardrails.md` made agent-neutral; new `AGENTS.md` and `GEMINI.md`; `AGENTS.md`, `GEMINI.md`, `.agents/` and `.agent/` made rule files (in `CLAUDE.md` and the guardrail script) | **Possibly**: the independent reviewer no longer has to be a Claude instance; any model may review (your instruction, 2026-12-07). Otherwise stronger: four more paths are review-gated. |
+| #67 | 2026-12-07 | Handoff to Gemini in Antigravity: `CLAUDE.md` and `docs/guardrails.md` made agent-neutral; new `AGENTS.md` and `GEMINI.md`; agent instruction files and folders made rule files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md` at any depth; `.agents`, `.agent`, `_agents`, `_agent`, `.gemini`, `.claude` folders; included or registered files), in `CLAUDE.md` and the guardrail script; new rule: agents never write instructions outside the repository; PR template gets an Agent line | **Possibly**: the independent reviewer no longer has to be a Claude instance; any model may review (your instruction, 2026-12-07). Otherwise stronger: more paths are review-gated, reviews never use a light model tier, and a new rule covers instructions outside the repository. |
 
 ## Settled recently
 

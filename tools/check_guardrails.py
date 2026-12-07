@@ -10,11 +10,12 @@
    texts (KN Zg 57 / 58). A crude tripwire, not a guarantee. Lift it for a
    document only in the PR that adds it after predictions are frozen.
 4. Review gate (CLAUDE.md -> Merging): a PR that changes anything under
-   hypotheses/ or findings/, or a rule file (CLAUDE.md, AGENTS.md,
-   GEMINI.md, .agents/ and .agent/ (Antigravity's rules, workflows, agents,
-   skills and environment setup), this script, .github/, data/heldout.txt,
-   and the held-out code in src/aegean/corpus/: load.py, heldout.py,
-   split.py), must contain a
+   hypotheses/ or findings/, or a rule file (CLAUDE.md, AGENTS.md and
+   GEMINI.md at any depth; anything under a folder named .agents, .agent,
+   _agents, _agent, .gemini or .claude, where agent tools load rules,
+   skills, agents, hooks and settings; this script, .github/,
+   data/heldout.txt, and the held-out code in src/aegean/corpus/: load.py,
+   heldout.py, split.py), must contain a
    review file docs/reviews/*.md whose last "Verdict:" line is
    "Verdict: APPROVE". Only a review file that the PR itself adds or changes
    counts; a linked, unchanged review (an approval given to another PR) is an
@@ -55,19 +56,26 @@ DATA_PATHS = ("data/", "src/", "experiments/", "tests/", "notebooks/")
 HELDOUT_RE = re.compile(r"KN\s*Zg\s*0?5[78]", re.IGNORECASE)
 
 GATED_PREFIXES = ("hypotheses/", "findings/")
-RULE_FILES = ("CLAUDE.md", "AGENTS.md", "GEMINI.md", "tools/check_guardrails.py", "data/heldout.txt",
+RULE_FILES = ("CLAUDE.md", "tools/check_guardrails.py", "data/heldout.txt",
               # the code that enforces the held-out lock
               "src/aegean/corpus/load.py", "src/aegean/corpus/heldout.py", "src/aegean/corpus/split.py")
 FROZEN_TAG_PREFIX = "predictions-"
-# .agents/ and .agent/ (legacy): where Antigravity loads rules, workflows, agents, skills and environment setup
-RULE_PREFIXES = (".github/", ".agents/", ".agent/")
+RULE_PREFIXES = (".github/",)
+# Agent instruction files, at any depth (tools load them from subfolders too).
+AGENT_RULE_NAMES = {"CLAUDE.md", "AGENTS.md", "GEMINI.md"}
+# Folders agent tools load rules, skills, custom agents, hooks, MCP and settings from:
+# Antigravity .agents/ (also .agent/, _agents/, _agent/), .gemini/ (config.json can redirect
+# customizations to another folder), Claude Code .claude/. Matched as a path component at any depth.
+AGENT_RULE_DIRS = {".agents", ".agent", "_agents", "_agent", ".gemini", ".claude"}
 REVIEW_DIR = "docs/reviews/"
 REVIEW_LINK_RE = re.compile(r"docs/reviews/[\w.\-]+\.md")
 VERDICT_RE = re.compile(r"^\s*\**\s*Verdict:\s*\**\s*(APPROVE|CHANGES REQUESTED)\b", re.MULTILINE)
 
 
 def is_rule_file(path: str) -> bool:
-    return path in RULE_FILES or path.startswith(RULE_PREFIXES)
+    parts = path.split("/")
+    return (path in RULE_FILES or path.startswith(RULE_PREFIXES)
+            or parts[-1] in AGENT_RULE_NAMES or any(d in AGENT_RULE_DIRS for d in parts[:-1]))
 
 
 def last_verdict(text: str) -> str | None:
