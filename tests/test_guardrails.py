@@ -43,7 +43,11 @@ def test_review_gate_bold_verdict_and_no_verdict():
 
 
 def test_rule_files_are_review_gated():
-    for path in ("CLAUDE.md", "tools/check_guardrails.py", ".github/workflows/ci.yml", "data/heldout.txt"):
+    for path in ("CLAUDE.md", "AGENTS.md", "GEMINI.md", "src/AGENTS.md", "docs/GEMINI.md", "src/aegean/CLAUDE.md",
+                 ".agents/rules/x.md", ".agents/environment.json", ".agent/workflows/y.md", "_agents/hooks.json",
+                 "_agents/rules/x.md", "_agent/rules/x.md", ".gemini/config.json",
+                 "people/antigravity/.agents/rules/x.md", ".claude/settings.json", ".mcp.json", "CLAUDE.local.md",
+                 "tools/check_guardrails.py", ".github/workflows/ci.yml", "data/heldout.txt"):
         assert cg.is_gated(path), path
         assert cg.review_gate([path], {})
         assert cg.review_gate([path], {"docs/reviews/r.md": APPROVE}) == []
@@ -51,6 +55,8 @@ def test_rule_files_are_review_gated():
     for path in ("src/aegean/corpus/load.py", "src/aegean/corpus/heldout.py", "src/aegean/corpus/split.py"):
         assert cg.is_gated(path), path  # the code that enforces the held-out lock
     assert not cg.is_gated("docs/heldout-split.md") and not cg.is_gated("src/aegean/corpus/baseline.py")
+    for path in ("docs/agents.md", "src/aegean/agent.py", "docs/agents/x.md", "notes/AGENTS.md.bak", "gemini/x.md"):
+        assert not cg.is_gated(path), path
 
 
 def test_only_reviews_the_pr_adds_or_changes_count():
@@ -124,3 +130,14 @@ def test_ci_runs_the_guardrail_script_from_main():
     ci = (Path(__file__).resolve().parents[1] / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     assert 'git show "origin/main:tools/check_guardrails.py"' in ci
     assert "python tools/check_guardrails.py" not in ci
+
+
+def test_includes_in_agent_rule_files_stay_in_the_repo_and_point_to_rule_files():
+    ok = "rules\n@[CLAUDE.md](CLAUDE.md)\n"
+    assert cg.include_errors("AGENTS.md", ok) == []
+    assert cg.include_errors(".agents/rules/r.md", "@[x](../GEMINI.md)") == []
+    for text in ("@[x](~/.gemini/GEMINI.md)", "@[x](/etc/passwd)", "@[x](../outside.md)",
+                 "@[x](https://example.org/r.md)", "@[x](docs/notes.md)", "@[x](src/aegean/x.py)"):
+        assert cg.include_errors("AGENTS.md", text), text
+    assert cg.include_errors("docs/GEMINI.md", "@[x](../../x.md)")
+    assert cg.is_agent_rule_file("GEMINI.md") and not cg.is_agent_rule_file("data/heldout.txt")

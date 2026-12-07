@@ -1,5 +1,7 @@
 **Merge:** merges when CI is green / **Review-gated: `docs/reviews/…`** (touches `hypotheses/`, `findings/` or a rule file; see CLAUDE.md → Merging). A review-gated PR must *start* with the Review-gated line.
 
+**Agent:** model and environment, e.g. Gemini … (Antigravity Remote Agents)
+
 **Task ID:** A?.? — (title)
 
 **What this does:**
