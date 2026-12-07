@@ -42,7 +42,7 @@ To undo one: open the PR → **Revert** → the revert PR merges under the same 
 |---|---|---|---|
 | #38 | 2026-11-12 | No manual merges; rule files review-gated; guardrail script run from `main`; held-out lock in CI; held-out code added to the rule files | **Yes**: rule changes no longer need your merge (your instruction, 2026-11-12). Also stronger in four places: review gate no longer accepts an approval from another PR; removed held-out lines need a `predictions-` tag; the guardrail script cannot approve its own change; `load.py`, `heldout.py`, `split.py` are now rule files. |
 | #52 | 2026-11-18 | The corpus loader's Type-line check: only an unambiguous `confirmatory` (one Type line; no "/ exploratory", no second line) releases the held-out split | No: stronger. Accepts nothing the old pattern refused (tested). |
-| #PRNUM | 2026-12-07 | Handoff to Gemini in Antigravity: `CLAUDE.md` and `docs/guardrails.md` made agent-neutral; new `AGENTS.md` and `GEMINI.md`; `AGENTS.md`, `GEMINI.md`, `.agents/` and `.agent/` made rule files (in `CLAUDE.md` and the guardrail script) | **Possibly**: the independent reviewer no longer has to be a Claude instance; any model may review (your instruction, 2026-12-07). Otherwise stronger: four more paths are review-gated. |
+| #67 | 2026-12-07 | Handoff to Gemini in Antigravity: `CLAUDE.md` and `docs/guardrails.md` made agent-neutral; new `AGENTS.md` and `GEMINI.md`; `AGENTS.md`, `GEMINI.md`, `.agents/` and `.agent/` made rule files (in `CLAUDE.md` and the guardrail script) | **Possibly**: the independent reviewer no longer has to be a Claude instance; any model may review (your instruction, 2026-12-07). Otherwise stronger: four more paths are review-gated. |
 
 ## Settled recently
 
