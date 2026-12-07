@@ -72,4 +72,8 @@ To undo one: open the PR → **Revert** → the revert PR merges under the same 
   - **N8** an approval does not expire when the author pushes again; require that no commit to a gated path is newer than the approving review.
   - **N9** changing one character in an old approving review still opens the gate; require the review to name the PR number.
   - **N10** the held-out lock checks a tag's name, not what it points to; require the tag to be an ancestor of `main`.
+- Three refinements of CI check 7 from the approving review of #68 (`docs/reviews/rules-gemini-followups-review.md`, re-review 2; one review-gated PR; not started):
+  - **N10** check Claude Code imports only in `.md` files: a normal `.mcp.json` (e.g. `"@modelcontextprotocol/server-github"`) would fail CI even when approved;
+  - **N11** find code fences line by line (tilde and nested fences, a backtick in a fence's info string), so that an import line Markdown reads as prose is always checked;
+  - **N12** also check `]@path` and an `@` after a non-ASCII letter.
 - Try a second workflow on `pull_request_target` (GitHub takes it from `main`, not from the PR) that runs the guardrail script, to narrow the gap for PRs that edit the workflow. Untested; review-gated PR.
