@@ -208,3 +208,28 @@ def test_claude_code_imports_are_checked_too():
     assert cg.include_errors("CLAUDE.md", "write to noreply@anthropic.com") == []
     assert cg.include_errors("CLAUDE.md", "cite `corpus-v1.0 @ abc1234` and `@docs/x.md` in code") == []
     assert cg.include_errors("CLAUDE.md", "```\n@docs/x.md\n```") == []
+
+
+def test_claude_code_import_forms_without_dot_or_slash_and_with_escaped_spaces():
+    for text in ("See @README for an overview.", "Also follow @NOTES.", "@Design\\ Docs/api-conventions.md"):
+        assert cg.include_errors("CLAUDE.md", text), text
+    for text in ("Read @GEMINI.md first.", "(see @AGENTS.md).", "mail noreply@anthropic.com", "meet @ the office",
+                 "mention `@someone` in code"):
+        assert cg.include_errors("CLAUDE.md", text) == [], text
+
+
+def test_import_after_mid_line_backticks_is_still_checked():
+    text = "A sentence with ``` in the middle.\n\n@docs/evil.md\n\n```\ncode\n```\n"
+    assert cg.include_errors("CLAUDE.md", text)
+
+
+def test_submodule_is_an_error(tmp_path, monkeypatch, capsys):
+    import subprocess
+    git = _repo(tmp_path)
+    sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=tmp_path, capture_output=True, text=True).stdout.strip()
+    git("update-index", "--add", "--cacheinfo", f"160000,{sha},.claude")
+    git("commit", "-q", "-m", "submodule")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PR_BODY", "plain PR")
+    assert cg.main("main") == 1
+    assert "submodule added or changed: .claude" in capsys.readouterr().err

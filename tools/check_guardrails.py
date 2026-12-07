@@ -30,12 +30,16 @@
    file. Otherwise the included file would steer agents without passing the
    review gate. Two syntaxes are read: Antigravity's (an at sign, a label in
    square brackets, a path in parentheses) and Claude Code's (an at sign
-   directly followed by a path, outside code spans). Any other "@[" form
+   directly followed by a path, with or without "." or "/", escaped spaces
+   allowed, outside code spans and fenced blocks). A bare "@name" in an agent
+   rule file is therefore an error unless it is a rule file; put mentions in
+   backticks. Any other "@[" form
    (spaces, a title, "@ [") is an error too, since the tool may expand it.
-8. No symlinks: the repository tracks none, and a link at or to a rule path
-   (a file, or a folder such as .agents or .claude) would let edits to its
-   target skip the review gate. Any symlink the PR adds or changes (git mode
-   120000, including a file replaced by a link) is an error.
+8. No symlinks or submodules: the repository tracks none, and a link or a
+   submodule at or to a rule path (a file, or a folder such as .agents or
+   .claude) would let edits to its target skip the review gate. Any symlink
+   (git mode 120000, including a file replaced by a link) or submodule (mode
+   160000) the PR adds or changes is an error.
 
 CI runs the copy of this script on main, not the PR's copy, so a PR that
 changes the script is judged by the rules in force before it.
@@ -97,10 +101,11 @@ def is_rule_file(path: str) -> bool:
 
 INCLUDE_RE = re.compile(r"@\[[^\]\n]*\]\(([^)\s]+)\)")
 INCLUDE_START_RE = re.compile(r"@\s*\[")
-# Claude Code imports: "@" directly followed by a path (with a "/" or a "."), not after a word character
-# (e-mail addresses) and not inside code spans or fenced blocks.
-IMPORT_RE = re.compile(r"(?<![\w@\]])@(~?[\w./\-]*[./][\w./\-]*\w)")
-CODE_RE = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
+# Claude Code imports: "@" directly followed by a path (any non-space characters, "\ " for an escaped space),
+# not after a word character (e-mail addresses) and not inside code spans or fenced blocks (fences only at
+# the start of a line, as in Markdown).
+IMPORT_RE = re.compile(r"(?<![\w@\]])@((?:[^\s\\`]|\\ )+)")
+CODE_RE = re.compile(r"^ {0,3}```.*?^ {0,3}```|`[^`\n]*`", re.DOTALL | re.MULTILINE)
 
 
 def include_errors(path: str, text: str) -> list[str]:
@@ -111,7 +116,8 @@ def include_errors(path: str, text: str) -> list[str]:
         errors.append(f"{path}: an include-like form (\"@[\" with spaces, a title or \"@ [\") that is not a clean "
                       "include of a rule file; write includes as @[label](path) or reword")
     prose = CODE_RE.sub(" ", INCLUDE_RE.sub(" ", text))
-    for target in INCLUDE_RE.findall(text) + IMPORT_RE.findall(prose):
+    imports = [t.replace("\\ ", " ").rstrip(".,;:!?)]}'\"") for t in IMPORT_RE.findall(prose)]
+    for target in INCLUDE_RE.findall(text) + [t for t in imports if t]:
         if target.startswith(("~", "/")) or "://" in target:
             errors.append(f"{path}: include of {target} points outside the repository")
             continue
@@ -219,6 +225,9 @@ def main(base: str) -> int:
         if len(fields) >= 2 and fields[1] == "120000":
             errors.append(f"symlink added or changed: {paths[-1]} (the repository tracks no symlinks; "
                           "a link would let edits to its target skip the review gate)")
+        elif len(fields) >= 2 and fields[1] == "160000":
+            errors.append(f"submodule added or changed: {paths[-1]} (the repository tracks no submodules; "
+                          "its contents would skip the review gate)")
     for path in added_files:
         # Prose (plans, hypotheses, findings) may name the documents;
         # only data, code and experiment outputs may not reference them.
