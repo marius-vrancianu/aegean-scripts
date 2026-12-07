@@ -1074,3 +1074,15 @@ The review (`docs/reviews/H-A5-09-outcome-review.md`, recorded unedited on PR #6
   - whether knowledge items from earlier conversations are put into new ones automatically.
   The first-session check tests these.
 - **Not carried over, and not needed:** Claude's chat memory and the claude.ai Project. The Project's documents are dated copies of files already here (project brief, literature survey, Finding 001). The methodological guardrails kept in Claude's memory are those in `docs/guardrails.md`; the working-environment rule is in `CLAUDE.md`.
+
+## 2026-12-07 — PR #67 merged; follow-ups from its approving review
+
+- PR #67 (handoff to Gemini) merged at `978c740` after three reviews: CHANGES REQUESTED, CHANGES REQUESTED, APPROVE (`docs/reviews/rules-gemini-handoff-review.md`; the three reports are recorded unedited in the PR conversation).
+- **Correction to the entry "Handoff: development moves to Gemini" above:** its bullet calling the gating of included or registered files "(rule only)" is out of date. CI check 7 (added in the same PR, after re-review 1) checks includes; registrations (`rules.json` and the like) remain rule only.
+- Follow-ups from the approving review (N13–N17), in the review-gated PR that adds this entry:
+  - N13: `GEMINI.md` lists the GitHub connection and plugin from inbox item E6 as Marius's, as tools only. Without it the first Antigravity session could not use the plugin to open the PR that would list it.
+  - N14: the author commits and pushes everything before launching a reviewer.
+  - N15: a review lists what the tool put into its context unasked (a Claude reviewer receives the memory snapshot automatically).
+  - N16: check 7 also flags include-like forms it cannot parse.
+  - N17: check 8 refuses symlinks at review-gated paths.
+- N18 (stale text) is fixed in the inbox log; the PR #67 description is corrected.

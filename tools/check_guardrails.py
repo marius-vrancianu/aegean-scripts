@@ -29,7 +29,10 @@
    brackets, a path in parentheses; Antigravity inlines the file) in a rule
    file the PR adds or changes must point inside the repository, to a file
    that is itself a rule file. Otherwise the included file would steer
-   agents without passing the review gate.
+   agents without passing the review gate. Any other "@[" form in such a file
+   (spaces, a title, "@ [") is an error too, since the tool may expand it.
+8. No symlinks at review-gated paths: later edits to the link's target would
+   not pass the review gate.
 
 CI runs the copy of this script on main, not the PR's copy, so a PR that
 changes the script is judged by the rules in force before it.
@@ -90,11 +93,16 @@ def is_rule_file(path: str) -> bool:
 
 
 INCLUDE_RE = re.compile(r"@\[[^\]\n]*\]\(([^)\s]+)\)")
+INCLUDE_START_RE = re.compile(r"@\s*\[")
 
 
 def include_errors(path: str, text: str) -> list[str]:
     """Includes in an agent rule file must stay in the repository and point to a rule file."""
     errors = []
+    clean = len(INCLUDE_RE.findall(text))
+    if len(INCLUDE_START_RE.findall(text)) > clean:
+        errors.append(f"{path}: an include-like form (\"@[\" with spaces, a title or \"@ [\") that is not a clean "
+                      "include of a rule file; write includes as @[label](path) or reword")
     for target in INCLUDE_RE.findall(text):
         if target.startswith(("~", "/")) or "://" in target:
             errors.append(f"{path}: include of {target} points outside the repository")
@@ -229,6 +237,8 @@ def main(base: str) -> int:
                 errors.append(f"review linked in the PR body is not added or changed by this PR and does not count: {p}")
     errors += review_gate(touched, reviews)
     for path in added_files:
+        if is_gated(path) and os.path.islink(path):
+            errors.append(f"symlink at a review-gated path: {path} (edits to its target would skip the review)")
         if is_agent_rule_file(path):
             try:
                 errors += include_errors(path, open(path, encoding="utf-8", errors="ignore").read())

@@ -43,7 +43,7 @@ Marius works from secondary literature and does not read Linear B, Greek, Semiti
        - the subagent gets only the PR number and this exact prompt: "Review PR #<n> as an independent reviewer under CLAUDE.md → Merging (review-gated). You did not write this work. Push your review to the PR branch."
        - the author adds no summary, argument or hint, and does not edit the subagent's review (naming the repository and where it is checked out is allowed);
        - the reviewer does not open the author's conversation or transcript, or anything a tool kept from it (plans, task lists, walkthroughs, knowledge items or other memory), and author and reviewer exchange no messages between the prompt and the report;
-       - the review says at the top that the reviewer did neither;
+       - the review says at the top that the reviewer did neither, and lists anything the tool put into its context unasked (memory, project documents), saying whether it opened any of it and whether any of it bears on the work;
        - the subagent's report is recorded unedited in the PR or in `docs/for-marius.md`.
        - It writes the review to `docs/reviews/<subject>-review.md`.
        - The review ends with exactly one verdict line: `Verdict: APPROVE` or `Verdict: CHANGES REQUESTED`.

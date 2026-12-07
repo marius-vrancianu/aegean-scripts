@@ -141,3 +141,31 @@ def test_includes_in_agent_rule_files_stay_in_the_repo_and_point_to_rule_files()
         assert cg.include_errors("AGENTS.md", text), text
     assert cg.include_errors("docs/GEMINI.md", "@[x](../../x.md)")
     assert cg.is_agent_rule_file("GEMINI.md") and not cg.is_agent_rule_file("data/heldout.txt")
+
+
+def test_unparsed_include_forms_are_errors():
+    for text in ("@[x]( CLAUDE.md)", '@[x](CLAUDE.md "t")', "@ [x](CLAUDE.md)", "@[x] (CLAUDE.md)"):
+        assert cg.include_errors("AGENTS.md", text), text
+    assert cg.include_errors("AGENTS.md", "mail me @ the office [soon]") == []
+    assert cg.include_errors("AGENTS.md", "@[CLAUDE.md](CLAUDE.md)") == []
+
+
+def test_symlink_at_a_gated_path_is_an_error(tmp_path, monkeypatch):
+    import os
+    import subprocess
+
+    def git(*a):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false",
+                        *a], cwd=tmp_path, check=True, capture_output=True)
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/notes.md").write_text("notes\n", encoding="utf-8")
+    (tmp_path / "research-notes.md").write_text("notes\n", encoding="utf-8")
+    git("init", "-q", "-b", "main"); git("add", "."); git("commit", "-q", "-m", "base")
+    git("checkout", "-q", "-b", "pr")
+    os.symlink("docs/notes.md", tmp_path / "GEMINI.md")
+    (tmp_path / "docs/reviews").mkdir()
+    (tmp_path / "docs/reviews/r-review.md").write_text(APPROVE, encoding="utf-8")
+    git("add", "."); git("commit", "-q", "-m", "link")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PR_BODY", "**Review-gated: docs/reviews/r-review.md**")
+    assert cg.main("main") == 1
