@@ -2,7 +2,7 @@
 
 Your inbox. Two lists: decisions that are yours, and work that cannot be done from a session. Agents add and remove items in the PR that raises or settles them (CLAUDE.md → Marius's part). Everything here can be handled in the GitHub web interface or in a chat session; nothing asks you to run code.
 
-Last updated: 2026-12-07.
+Last updated: 2026-12-08.
 
 ## Decisions for you
 
@@ -10,6 +10,7 @@ Last updated: 2026-12-07.
 |---|---|---|---|---|
 | D1 | 2026-11-11 | **Gold set (A8.1): confirm or change the grades** in `docs/reports/A8.1-gold-set.md`, in particular whether the grade C items stay out of scoring. | The grades decide what counts as a right answer for A8.8. | The set stays a draft; A8.2, A8.3 and A8.8 do not start against it. |
 | D2 | 2026-11-11 | **Resampling (A1.14): one source per document, or per-sign draws?** The harness picks one source per document, so a document's disputed signs move together. Per-sign draws need sign-level alignment and create readings no editor proposed. | It is an interpretation of plan §0.7. | The per-document version is used. |
+| D3 | 2026-12-08 | **Antigravity baseline: confirm which external plugins and skills are yours, and which permission mode you chose.** The first session found three connected plugins (`github`, `gdocs`, `gdrive`; each bundles a CLI and one skill, no rules/hooks/MCP servers) and four built-in skills (`env-setup`, `generative_ui`, `migrate-workflows`, `web-app-development`). `~/.gemini/` was absent at start, `/home/antigravity/upload` does not exist, and `aegean-scripts-private` holds only `.git`, `README.md`, `Younger`. Tell the next session (a) whether `gdocs` and `gdrive` are yours (or disconnect them in Customizations → Marketplace), (b) whether agents may use the `github` plugin's bundled `github` skill or any of the four built-in skills, and (c) which permission preset you chose (Turbo / Default / Request review). | Only you confirm outside customizations before they enter `GEMINI.md` (`CLAUDE.md` → Merging). | Agents follow none of these unlisted skills or plugins (`gdocs`, `gdrive`, `github` skill, built-in skills); only the `gh` CLI and `git` remain allowed under the existing `GEMINI.md` entry. |
 
 ## External work
 
@@ -19,22 +20,13 @@ Last updated: 2026-12-07.
 | E2 | 2026-11-11 | **V10: blinded read of the Greek Reporter page** (https://greekreporter.com/2026/01/15/reconstruct-linear-a-crack-language/). Wanted: author; any publication it cites; the method in one sentence; the corpus used; whether it reports any quantitative validation. The page shows a photograph of the held-out sceptre, so please do not paste its text into a session: answer the five points only. | The fetch needs an approval in the session, and the page shows held-out material. | Closing V10; nothing else. |
 | E3 | 2026-11-11 | **Gold set: check the literature rows against their publications** (`data/gold-input/literature-items.tsv`), and identify the *Minos* article behind six attestations (link in the file). | No primary source could be read from a session. | Freezing the gold set (with D1). |
 | E5 | 2026-11-10 | **A1.15 (optional): message to the lineara.xyz maintainer** about the probable errors and the licence question. An agent drafts it when you ask. | Only you write to other people. | A1.3 (licence). |
-| E6 | 2026-12-07 | **Set up Google Antigravity for this repository** (Remote Agents). Steps below the table. | Accounts, sign-ins and connections are yours. | All further work by Gemini. |
-
-**E6 steps** (web only; Antigravity's documentation as of 2026-12-07, not yet tried with this repository):
-1. Open https://antigravity.google.com and sign in with your personal Google account. Remote Agents need Google AI Pro or Ultra; they are not offered on AI Plus or on Workspace accounts.
-2. In the instance switcher (left sidebar, by Settings; top bar on a phone), choose **Remote Conversations**, then **Create Project** next to Projects.
-3. **Add Resource → GitHub → Connect GitHub**, authorise, and select both `marius-vrancianu/aegean-scripts` and `marius-vrancianu/aegean-scripts-private`. Both are yours, so they can share one project (a project's private repositories must all have the same owner). **Next**, name the project (e.g. `aegean-scripts`), **Create**.
-4. In Customizations → Marketplace, connect the **GitHub** plugin, so the agent can open pull requests. Whether it can also enable auto-merge is tested in the first session. Plugins apply to conversations started after you add them.
-5. Permissions (web: Settings → Permissions; app: Settings → General → Permissions; the Remote section): Remote Agents start with "Always proceed (Turbo)", which runs every command and web visit without asking you. Sessions then run unattended, but nothing asks you before an agent opens a web page, so the only barrier against pages that show held-out material is the written rule (in Claude sessions a fetch needed your approval). "Default" asks before sensitive operations; "Request review" asks before every command. Your choice; tell the next session which you chose.
-6. Start the first conversation in the project with: *Read AGENTS.md and GEMINI.md, then do "First session in Antigravity".*
 
 
 ## Agent customizations that are yours (outside the repository)
 
 Agents follow instructions only from this repository's rule files and never write rules, skills, agents, hooks, plugins or MCP configuration elsewhere (`CLAUDE.md`). Anything of that kind that you keep in Antigravity (the persistent `~/.gemini/` of Remote Agents, the private repository, uploads, account skills) has to be listed in `GEMINI.md`, "Marius's customizations outside the repository", for agents to follow it. That list is a rule file, so an entry goes in through a review-gated PR after you confirm it in a session.
 
-The list has one entry: the GitHub connection and GitHub plugin that E6 sets up, as tools for the GitHub actions `CLAUDE.md` allows (anything else the plugin bundles still needs listing). Basis: your choice on 2026-12-07 of Remote Agents linked to GitHub, as PR #68 cites it. To remove it, ask an agent to delete it through a review-gated PR (reverting #68 would also remove checks added with it). The first Antigravity session will report here anything else it finds, for you to confirm or delete.
+The list has one entry: the GitHub connection and GitHub plugin that E6 set up, as tools for the GitHub actions `CLAUDE.md` allows (anything else the plugin bundles still needs listing). Basis: your choice on 2026-12-07 of Remote Agents linked to GitHub, as PR #68 cites it. To remove it, ask an agent to delete it through a review-gated PR (reverting #68 would also remove checks added with it). The first Antigravity session (2026-12-08) recorded everything else it found in **D3** above for you to confirm or delete; confirmed items and corrections to `GEMINI.md` will go in a separate review-gated PR.
 
 ## Settings only you can change
 
@@ -52,6 +44,8 @@ To undo one: open the PR → **Revert** → the revert PR merges under the same 
 | #68 | 2026-12-07 | Follow-ups from the reviews of #67 and #68: `GEMINI.md` lists the GitHub connection and plugin from E6 as yours (its GitHub tools only); the start-of-conversation check lists what each plugin bundles; the author commits everything before launching a reviewer; reviews list injected context by kind, never quoting it; CI check 7 also flags malformed includes and checks Claude Code's `@path` imports (a bare `@name` in an agent rule file must be in backticks); CI check 8 refuses any added or changed symlink or submodule (none are tracked); a pre-registered hypothesis replaced by a link counts as changed | **Possibly**: agents may now use the GitHub plugin's tools before the first session's baseline (anything else it bundles still needs listing). Everything else is stronger. |
 
 ## Settled recently
+
+- **Google Antigravity setup and first-session check (was E6), 2026-12-08.** Remote Agents is live with both repositories mounted (`aegean-scripts` and `aegean-scripts-private`), Python 3.12.16, `pytest` green (342 passed, 7 skipped after fetching data), all fetch scripts and `corpus-v1.0` manifest hash check passing, `H-A5-09` (`M1 × hebrew-strong-verbs`) reproduced bit-for-bit, `AGENTS.md` + inlined `CLAUDE.md` loaded whole, and a fresh subagent confirmed to start without parent history (no automatic cross-conversation knowledge observed, to be re-checked on conversation 2). Full record: `research-notes.md` (2026-12-08). Open follow-up for you: **D3** above (confirm external plugins/skills and permission mode), after which `GEMINI.md` will be updated in a separate review-gated PR.
 
 - **Handoff to Gemini, 2026-12-07.** You moved development to Google Antigravity (Gemini, Remote Agents) and allowed any model to write independent reviews. The rules stay in `CLAUDE.md` (agent-neutral now); `AGENTS.md` and `GEMINI.md` point agents to it, and `GEMINI.md` has the Antigravity notes and a one-time first-session check. Your part: E6 above.
 
