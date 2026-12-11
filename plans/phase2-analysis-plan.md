@@ -531,7 +531,7 @@ To-do:
 
 **Layer.** Stated per claim. Most are L0; claims about a prefix or a vowel are stated at L1 and tested at L0.
 
-- [ ] **A9.1 Compile the claims.**
+- [x] **A9.1 Compile the claims.** **Done 2026-12-11:** frozen catalogue of 8 claims verified from pre-2025 open-access primary sources (`docs/reports/A9.1-claims-catalogue.md`): pure-vowel initiality (Packard 1974), HT vs non-HT initial-vowel deficit (Firth 2016), `o`-series weakness (Packard 1974; Palaima & Sikkenga 1999; Davis 2010), `JA` non-glide behaviour (Packard 1974), `JA-` vs `A-` register concentration (Packard 1974; Thomas 2020), libation-formula slot order (Thomas 2020; Davis 2013/2014), non-admin vs admin word length (Salgarella 2020/2021; Thomas 2020), and `A3xx` site-restriction / `A5xx` hapaxes (Salgarella 2020/2021). Paywalled sources (including V9 Salgarella 2025) listed as excluded. All 8 planned as `Type: exploratory` on the training split (BH-FDR $m = 8$), reserving the 90-document held-out split.
   - *Why.* The audit is only as good as its selection. Choosing claims after seeing which ones fail would be a free choice of the kind the guardrails forbid.
   - *How.* From the literature survey and its sources, list five to ten claims that state or imply a count. Candidates, each to be verified against its source before it is listed: verb-first word order in the libation formula; the alternation of an A- and a JA- prefix by context; pure-vowel signs occurring mostly at the start of words. For each, record the exact source and page, the claim in the author's terms, and its translation into a test: statistic, unit, null. Freeze the list before any is run. Access limits (V9) may exclude some sources; say which.
 - [ ] **A9.2 Register and run.**

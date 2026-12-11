@@ -1124,4 +1124,13 @@ Ran the one-time check in `GEMINI.md` ("First session in Antigravity") on `corpu
 - **Decisions (Marius, 2026-12-11, in session):** confirmed all default Antigravity plugins (`github`, `gdocs`, `gdrive`) and built-in skills (`env-setup`, `generative_ui`, `migrate-workflows`, `web-app-development`) as his (kept as defaults though unlikely to be needed for this project), and confirmed the **Always proceed (Turbo)** permission preset.
 - **Rule-file PR (`rules-gemini-baseline`, PR #71, review-gated):** updates `GEMINI.md` with the six factual corrections from the 2026-12-08 baseline, records the Turbo permission mode, marks the first-session check done (keeping the second-conversation check for cross-conversation persistence), and adds Marius's confirmed baseline list to "Marius's customizations outside the repository". Settles D3 in `docs/for-marius.md`. Independent review launched on a fresh `self` subagent (`Model: "pro"`, `Workspace: "inherit"`).
 
+## 2026-12-11 — A9.1: frozen catalogue of 8 published quantitative claims compiled
+
+- **PR #71** (`rules-gemini-baseline`) merged to `main` at `c62da97` after independent `pro` subagent review (`docs/reviews/rules-gemini-baseline-review.md`, `Verdict: APPROVE`; four non-blocking notes N1–N4).
+- **Direction (Marius, 2026-12-11):** chose **A9.1–A9.2** (audit of published quantitative claims, plan §0.6 Stage 1 #6) as the next task.
+- **A9.1 done (`docs/reports/A9.1-claims-catalogue.md`):** compiled and froze 8 quantitative claims (`C1`–`C8`) verified directly from pre-2025 open-access primary sources (Packard 1974; Palaima & Sikkenga 1999; Davis 2010; Firth 2016 *Minos* 39; Thomas 2020 *Kadmos* 59; Salgarella 2020/2021 Apollo OCD manuscript). Paywalled sources (including V9 Salgarella 2025, Davis 2013/2014, Duhoux 1978/1989/1998, Schoep 2002, Montecchi 2009/2013) are listed explicitly as excluded; no 2025–2026 or held-out material was searched or read. No exploratory queries were run on `corpus-v1.0` while compiling the catalogue.
+- **Held-out budget:** all 8 claims (`H-A9-01` to `H-A9-08`) will be pre-registered as `Type: exploratory` on the 478-document training split (BH-FDR at $q = 0.05$, $m = 8$, with A1.14 resampling intervals), spending 0 of the 90 held-out documents. Claims `C1`, `C3`, and `C4` will be validated first on the 918-word Linear B list (`NeuroDecipher`, Rule 4).
+- **Next:** A9.2 pre-registration PR (`a9.2-register-hypotheses`, review-gated) adding `hypotheses/H-A9-01.md` through `hypotheses/H-A9-08.md`.
+
+
 
