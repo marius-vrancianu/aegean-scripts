@@ -47,15 +47,18 @@ def group_document_instances(ws: list[dict]) -> list[tuple[str, list[dict]]]:
     """
     instances: list[tuple[str, list[dict]]] = []
     cur_key: str | None = None
+    cur_source: str | None = None
     cur_ws: list[dict] = []
     cur_seen: set[tuple[str, str | None, str | None]] = set()
     for w in ws:
         key = w["doc_key"]
-        sig = (w.get("source", ""), w.get("side"), w.get("source_id"))
-        if key != cur_key or sig in cur_seen:
+        src = w.get("source", "")
+        sig = (src, w.get("side"), w.get("source_id"))
+        if key != cur_key or src != cur_source or sig in cur_seen:
             if cur_key is not None:
                 instances.append((cur_key, cur_ws))
             cur_key = key
+            cur_source = src
             cur_ws = [w]
             cur_seen = {sig}
         else:

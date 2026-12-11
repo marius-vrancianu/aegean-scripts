@@ -1,0 +1,541 @@
+{
+  "batch": {
+    "guard_ok": true,
+    "guard_reason": null,
+    "hypothesis": "H-A9-08",
+    "layer": "L0",
+    "linear_b_passed": null,
+    "p_adj": 0.00011427428685702859,
+    "p_for_bh": 9.999000099990002e-05,
+    "p_raw": 9.999000099990002e-05,
+    "statistic": 3.0,
+    "verdict": "supported"
+  },
+  "guard_ok": true,
+  "guard_reason": null,
+  "hypothesis": "H-A9-08",
+  "layer": "L0",
+  "n_perm": 10000,
+  "per_source": {
+    "lineara.xyz": {
+      "primary": {
+        "T": 2.8846153846153846,
+        "deficit": 1.5452,
+        "max_doc_freq": 37,
+        "mean_doc_freq": 7.769230769230769,
+        "n_docs_universe": 472,
+        "n_multi_signs": 26,
+        "n_perm": 10000,
+        "n_sites_universe": 57,
+        "null_mean": 4.4298153846153845,
+        "p": 9.999000099990002e-05,
+        "seed": 2026121108,
+        "single_site_multi_count": 10,
+        "single_site_multi_share": 0.38461538461538464
+      },
+      "secondary": {
+        "a3xx_excluding_A301_A302": {
+          "T": 2.2083333333333335,
+          "deficit": 1.6772416666666663,
+          "max_doc_freq": 32,
+          "mean_doc_freq": 6.25,
+          "n_docs_universe": 472,
+          "n_multi_signs": 24,
+          "n_perm": 10000,
+          "n_sites_universe": 57,
+          "null_mean": 3.885575,
+          "p": 9.999000099990002e-05,
+          "seed": 2026121108,
+          "single_site_multi_count": 10,
+          "single_site_multi_share": 0.4166666666666667
+        },
+        "ab_comparator_all": {
+          "T": 10.929577464788732,
+          "deficit": 2.2006746478873236,
+          "max_doc_freq": 111,
+          "mean_doc_freq": 39.76056338028169,
+          "n_docs_universe": 472,
+          "n_multi_signs": 71,
+          "n_perm": 10000,
+          "n_sites_universe": 57,
+          "null_mean": 13.130252112676056,
+          "p": 9.999000099990002e-05,
+          "seed": 2026121108,
+          "single_site_multi_count": 1,
+          "single_site_multi_share": 0.014084507042253521
+        },
+        "ab_comparator_matched_docfreq": {
+          "T": 6.102564102564102,
+          "deficit": 1.800600000000001,
+          "max_doc_freq": 37,
+          "mean_doc_freq": 16.384615384615383,
+          "n_docs_universe": 472,
+          "n_multi_signs": 39,
+          "n_perm": 10000,
+          "n_sites_universe": 57,
+          "null_mean": 7.903164102564103,
+          "p": 9.999000099990002e-05,
+          "seed": 2026121108,
+          "single_site_multi_count": 1,
+          "single_site_multi_share": 0.02564102564102564
+        },
+        "composite_hapax": {
+          "A500_A699": {
+            "distinct_signs": 114,
+            "hapax_token_count": 61,
+            "hapax_token_share": 0.5350877192982456,
+            "single_doc_count": 69,
+            "single_doc_share": 0.6052631578947368
+          },
+          "A800_A807": {
+            "distinct_signs": 5,
+            "hapax_token_count": 4,
+            "hapax_token_share": 0.8,
+            "single_doc_count": 4,
+            "single_doc_share": 0.8
+          },
+          "SigLA_AAZ": {
+            "distinct_signs": 0,
+            "hapax_token_count": 0,
+            "hapax_token_share": null,
+            "single_doc_count": 0,
+            "single_doc_share": null
+          }
+        },
+        "raw_single_site_a3xx": {
+          "distinct_signs": 51,
+          "single_site_count": 35,
+          "single_site_share": 0.6862745098039216
+        },
+        "raw_single_site_ab": {
+          "distinct_signs": 75,
+          "single_site_count": 5,
+          "single_site_share": 0.06666666666666667
+        }
+      }
+    },
+    "sigla": {
+      "primary": {
+        "T": 2.24,
+        "deficit": 0.7950439999999994,
+        "max_doc_freq": 29,
+        "mean_doc_freq": 6.36,
+        "n_docs_universe": 333,
+        "n_multi_signs": 25,
+        "n_perm": 10000,
+        "n_sites_universe": 20,
+        "null_mean": 3.0350439999999996,
+        "p": 9.999000099990002e-05,
+        "seed": 2026121108,
+        "single_site_multi_count": 12,
+        "single_site_multi_share": 0.48
+      },
+      "secondary": {
+        "a3xx_excluding_A301_A302": {
+          "T": 1.8695652173913044,
+          "deficit": 0.9827260869565217,
+          "max_doc_freq": 29,
+          "mean_doc_freq": 5.695652173913044,
+          "n_docs_universe": 333,
+          "n_multi_signs": 23,
+          "n_perm": 10000,
+          "n_sites_universe": 20,
+          "null_mean": 2.852291304347826,
+          "p": 9.999000099990002e-05,
+          "seed": 2026121108,
+          "single_site_multi_count": 12,
+          "single_site_multi_share": 0.5217391304347826
+        },
+        "ab_comparator_all": {
+          "T": 6.550724637681159,
+          "deficit": 0.11334782608695715,
+          "max_doc_freq": 75,
+          "mean_doc_freq": 30.492753623188406,
+          "n_docs_universe": 333,
+          "n_multi_signs": 69,
+          "n_perm": 10000,
+          "n_sites_universe": 20,
+          "null_mean": 6.664072463768116,
+          "p": 0.4086591340865913,
+          "seed": 2026121108,
+          "single_site_multi_count": 4,
+          "single_site_multi_share": 0.057971014492753624
+        },
+        "ab_comparator_matched_docfreq": {
+          "T": 4.512820512820513,
+          "deficit": 0.3208769230769226,
+          "max_doc_freq": 29,
+          "mean_doc_freq": 14.153846153846153,
+          "n_docs_universe": 333,
+          "n_multi_signs": 39,
+          "n_perm": 10000,
+          "n_sites_universe": 20,
+          "null_mean": 4.833697435897435,
+          "p": 0.1431856814318568,
+          "seed": 2026121108,
+          "single_site_multi_count": 4,
+          "single_site_multi_share": 0.10256410256410256
+        },
+        "composite_hapax": {
+          "A500_A699": {
+            "distinct_signs": 139,
+            "hapax_token_count": 86,
+            "hapax_token_share": 0.6187050359712231,
+            "single_doc_count": 97,
+            "single_doc_share": 0.697841726618705
+          },
+          "A800_A807": {
+            "distinct_signs": 0,
+            "hapax_token_count": 0,
+            "hapax_token_share": null,
+            "single_doc_count": 0,
+            "single_doc_share": null
+          },
+          "SigLA_AAZ": {
+            "distinct_signs": 0,
+            "hapax_token_count": 0,
+            "hapax_token_share": null,
+            "single_doc_count": 0,
+            "single_doc_share": null
+          }
+        },
+        "raw_single_site_a3xx": {
+          "distinct_signs": 57,
+          "single_site_count": 44,
+          "single_site_share": 0.7719298245614035
+        },
+        "raw_single_site_ab": {
+          "distinct_signs": 75,
+          "single_site_count": 10,
+          "single_site_share": 0.13333333333333333
+        }
+      }
+    },
+    "younger": {
+      "primary": {
+        "T": 2.933333333333333,
+        "deficit": 0.7782133333333334,
+        "max_doc_freq": 26,
+        "mean_doc_freq": 5.2,
+        "n_docs_universe": 296,
+        "n_multi_signs": 15,
+        "n_perm": 10000,
+        "n_sites_universe": 49,
+        "null_mean": 3.7115466666666665,
+        "p": 0.0015998400159984002,
+        "seed": 2026121108,
+        "single_site_multi_count": 3,
+        "single_site_multi_share": 0.2
+      },
+      "secondary": {
+        "a3xx_excluding_A301_A302": {
+          "T": 2.1538461538461537,
+          "deficit": 0.8889,
+          "max_doc_freq": 11,
+          "mean_doc_freq": 3.6923076923076925,
+          "n_docs_universe": 296,
+          "n_multi_signs": 13,
+          "n_perm": 10000,
+          "n_sites_universe": 49,
+          "null_mean": 3.0427461538461538,
+          "p": 0.00019998000199980003,
+          "seed": 2026121108,
+          "single_site_multi_count": 3,
+          "single_site_multi_share": 0.23076923076923078
+        },
+        "ab_comparator_all": {
+          "T": 9.5,
+          "deficit": 0.33781029411764685,
+          "max_doc_freq": 76,
+          "mean_doc_freq": 20.823529411764707,
+          "n_docs_universe": 296,
+          "n_multi_signs": 68,
+          "n_perm": 10000,
+          "n_sites_universe": 49,
+          "null_mean": 9.837810294117647,
+          "p": 0.24627537246275372,
+          "seed": 2026121108,
+          "single_site_multi_count": 2,
+          "single_site_multi_share": 0.029411764705882353
+        },
+        "ab_comparator_matched_docfreq": {
+          "T": 6.212765957446808,
+          "deficit": 0.4478191489361709,
+          "max_doc_freq": 26,
+          "mean_doc_freq": 10.829787234042554,
+          "n_docs_universe": 296,
+          "n_multi_signs": 47,
+          "n_perm": 10000,
+          "n_sites_universe": 49,
+          "null_mean": 6.660585106382979,
+          "p": 0.08239176082391761,
+          "seed": 2026121108,
+          "single_site_multi_count": 2,
+          "single_site_multi_share": 0.0425531914893617
+        },
+        "composite_hapax": {
+          "A500_A699": {
+            "distinct_signs": 54,
+            "hapax_token_count": 30,
+            "hapax_token_share": 0.5555555555555556,
+            "single_doc_count": 39,
+            "single_doc_share": 0.7222222222222222
+          },
+          "A800_A807": {
+            "distinct_signs": 0,
+            "hapax_token_count": 0,
+            "hapax_token_share": null,
+            "single_doc_count": 0,
+            "single_doc_share": null
+          },
+          "SigLA_AAZ": {
+            "distinct_signs": 0,
+            "hapax_token_count": 0,
+            "hapax_token_share": null,
+            "single_doc_count": 0,
+            "single_doc_share": null
+          }
+        },
+        "raw_single_site_a3xx": {
+          "distinct_signs": 32,
+          "single_site_count": 20,
+          "single_site_share": 0.625
+        },
+        "raw_single_site_ab": {
+          "distinct_signs": 72,
+          "single_site_count": 6,
+          "single_site_share": 0.08333333333333333
+        }
+      }
+    }
+  },
+  "primary": {
+    "T": 3.0,
+    "deficit": 1.4915640000000003,
+    "max_doc_freq": 37,
+    "mean_doc_freq": 7.8,
+    "n_docs_universe": 478,
+    "n_multi_signs": 25,
+    "n_perm": 10000,
+    "n_sites_universe": 57,
+    "null_mean": 4.491564,
+    "p": 9.999000099990002e-05,
+    "seed": 2026121108,
+    "single_site_multi_count": 9,
+    "single_site_multi_share": 0.36
+  },
+  "provenance": {
+    "corpus": "corpus-v1.0",
+    "git_commit": "c93fb53",
+    "heldout_docs_read": 0,
+    "n_perm": 10000,
+    "n_resample": 1000,
+    "neurodecipher": {
+      "commit": "480bad2487820e3737fecfdd108214efa769e34b",
+      "distinct": 918,
+      "dropped": {
+        "no_greek": 0,
+        "non_linear_b_sign": 0,
+        "too_short": 1
+      },
+      "rows_used": 918,
+      "sha256": "0e8099cd9f02c36fc14599d9bc12836489816c0b1d17f471e723b98c978b10fa",
+      "source": "j-luo93/NeuroDecipher data/linear_b-greek.cog"
+    },
+    "source_order": [
+      "sigla",
+      "lineara.xyz",
+      "younger"
+    ],
+    "split": "train",
+    "training_documents": 478,
+    "training_witnesses": 1316,
+    "witnesses_sha256": "d2d4b41f1451cd0ea98b71506cd0ed865b205944064890fdfabe82d8d37205d3"
+  },
+  "resampling": {
+    "bootstrap": {
+      "T": {
+        "high": 3.375,
+        "low": 2.52625313283208,
+        "max": 3.6875,
+        "median": 2.9,
+        "min": 2.2916666666666665,
+        "n": 1000
+      },
+      "a500_a699_hapax_share": {
+        "high": 0.48248264893001735,
+        "low": 0.2525205324270745,
+        "max": 0.55,
+        "median": 0.375,
+        "min": 0.13636363636363635,
+        "n": 1000
+      },
+      "n_a3xx_multi": {
+        "high": 23.0,
+        "low": 16.0,
+        "max": 25.0,
+        "median": 20.0,
+        "min": 13.0,
+        "n": 1000
+      }
+    },
+    "both": {
+      "T": {
+        "high": 3.3338235294117644,
+        "low": 2.4498611111111113,
+        "max": 3.6,
+        "median": 2.85,
+        "min": 2.2777777777777777,
+        "n": 1000
+      },
+      "a500_a699_hapax_share": {
+        "high": 0.49552752293577973,
+        "low": 0.2754905808477237,
+        "max": 0.5656565656565656,
+        "median": 0.3872983870967742,
+        "min": 0.17708333333333334,
+        "n": 1000
+      },
+      "n_a3xx_multi": {
+        "high": 23.0,
+        "low": 15.0,
+        "max": 25.0,
+        "median": 19.0,
+        "min": 13.0,
+        "n": 1000
+      }
+    },
+    "estimate": {
+      "T": 3.0,
+      "a500_a699_hapax_share": 0.6142857142857143,
+      "n_a3xx_multi": 25.0
+    },
+    "params": {
+      "documents": 478,
+      "documents_by_number_of_sources": {
+        "1": 38,
+        "2": 257,
+        "3": 183
+      },
+      "doubtful_signs_in_primary_reading": 36,
+      "level": 0.95,
+      "n": 1000,
+      "p_doubt": 0.5,
+      "seed": 2026121108,
+      "source_order": [
+        "sigla",
+        "lineara.xyz",
+        "younger"
+      ],
+      "strata": 57,
+      "stratum": "site (document list)"
+    },
+    "reading": {
+      "T": {
+        "high": 3.0454545454545454,
+        "low": 2.6923076923076925,
+        "max": 3.227272727272727,
+        "median": 2.875,
+        "min": 2.5185185185185186,
+        "n": 1000
+      },
+      "a500_a699_hapax_share": {
+        "high": 0.6172049669715447,
+        "low": 0.5454545454545454,
+        "max": 0.6335877862595419,
+        "median": 0.5785123966942148,
+        "min": 0.5258620689655172,
+        "n": 1000
+      },
+      "n_a3xx_multi": {
+        "high": 26.0,
+        "low": 23.0,
+        "max": 27.0,
+        "median": 25.0,
+        "min": 22.0,
+        "n": 1000
+      }
+    }
+  },
+  "secondary": {
+    "a3xx_excluding_A301_A302": {
+      "T": 2.260869565217391,
+      "deficit": 1.6709956521739135,
+      "max_doc_freq": 30,
+      "mean_doc_freq": 6.217391304347826,
+      "n_docs_universe": 478,
+      "n_multi_signs": 23,
+      "n_perm": 10000,
+      "n_sites_universe": 57,
+      "null_mean": 3.9318652173913047,
+      "p": 9.999000099990002e-05,
+      "seed": 2026121108,
+      "single_site_multi_count": 9,
+      "single_site_multi_share": 0.391304347826087
+    },
+    "ab_comparator_all": {
+      "T": 10.88888888888889,
+      "deficit": 2.0448916666666666,
+      "max_doc_freq": 111,
+      "mean_doc_freq": 39.138888888888886,
+      "n_docs_universe": 478,
+      "n_multi_signs": 72,
+      "n_perm": 10000,
+      "n_sites_universe": 57,
+      "null_mean": 12.933780555555556,
+      "p": 0.00019998000199980003,
+      "seed": 2026121108,
+      "single_site_multi_count": 1,
+      "single_site_multi_share": 0.013888888888888888
+    },
+    "ab_comparator_matched_docfreq": {
+      "T": 6.048780487804878,
+      "deficit": 1.8559682926829266,
+      "max_doc_freq": 37,
+      "mean_doc_freq": 16.585365853658537,
+      "n_docs_universe": 478,
+      "n_multi_signs": 41,
+      "n_perm": 10000,
+      "n_sites_universe": 57,
+      "null_mean": 7.904748780487805,
+      "p": 9.999000099990002e-05,
+      "seed": 2026121108,
+      "single_site_multi_count": 1,
+      "single_site_multi_share": 0.024390243902439025
+    },
+    "composite_hapax": {
+      "A500_A699": {
+        "distinct_signs": 140,
+        "hapax_token_count": 86,
+        "hapax_token_share": 0.6142857142857143,
+        "single_doc_count": 97,
+        "single_doc_share": 0.6928571428571428
+      },
+      "A800_A807": {
+        "distinct_signs": 3,
+        "hapax_token_count": 3,
+        "hapax_token_share": 1.0,
+        "single_doc_count": 3,
+        "single_doc_share": 1.0
+      },
+      "SigLA_AAZ": {
+        "distinct_signs": 0,
+        "hapax_token_count": 0,
+        "hapax_token_share": null,
+        "single_doc_count": 0,
+        "single_doc_share": null
+      }
+    },
+    "raw_single_site_a3xx": {
+      "distinct_signs": 57,
+      "single_site_count": 41,
+      "single_site_share": 0.7192982456140351
+    },
+    "raw_single_site_ab": {
+      "distinct_signs": 75,
+      "single_site_count": 4,
+      "single_site_share": 0.05333333333333334
+    }
+  },
+  "seed": 2026121108
+}

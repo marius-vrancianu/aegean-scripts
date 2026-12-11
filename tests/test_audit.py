@@ -339,12 +339,13 @@ def test_h_a9_08_site_restriction_matches_naive():
 def test_group_document_instances_separates_consecutive_bootstrap_copies():
     w_a1 = {"doc_key": "HT 1", "source": "sigla", "side": "a", "source_id": "HT1a"}
     w_b1 = {"doc_key": "HT 1", "source": "sigla", "side": "b", "source_id": "HT1b"}
+    w_alt = {"doc_key": "HT 1", "source": "lineara.xyz", "side": "a", "source_id": "HT1"}
     w_c1 = {"doc_key": "KH 5", "source": "sigla", "side": "a", "source_id": "KH5a"}
-    # Consecutive duplicate of two-sided doc HT 1 as produced by bootstrap_keys
-    ws = [w_a1, w_b1, w_a1, w_b1, w_c1]
+    # Consecutive same-source AND cross-source copies of HT 1 as produced by bootstrap/both
+    ws = [w_a1, w_b1, w_a1, w_b1, w_alt, w_c1]
     inst = group_document_instances(ws)
-    assert len(inst) == 3
-    assert [(k, len(v)) for k, v in inst] == [("HT 1", 2), ("HT 1", 2), ("KH 5", 1)]
+    assert len(inst) == 4
+    assert [(k, len(v)) for k, v in inst] == [("HT 1", 2), ("HT 1", 2), ("HT 1", 1), ("KH 5", 1)]
 
 
 # ---- batch BH-FDR & decision rules & registration check ----------------------
