@@ -1132,5 +1132,27 @@ Ran the one-time check in `GEMINI.md` ("First session in Antigravity") on `corpu
 - **Held-out budget:** all 8 claims (`H-A9-01` to `H-A9-08`) will be pre-registered as `Type: exploratory` on the 478-document training split (BH-FDR at $q = 0.05$, $m = 8$, with A1.14 resampling intervals), spending 0 of the 90 held-out documents. Claims `C1`, `C3`, and `C4` will be validated first on the 918-word Linear B list (`NeuroDecipher`, Rule 4).
 - **Next:** A9.2 pre-registration PR (`a9.2-register-hypotheses`, review-gated) adding `hypotheses/H-A9-01.md` through `hypotheses/H-A9-08.md`.
 
+## 2026-12-11 — H-A9-01 to H-A9-08 registered: A9.2 claims-audit batch (m = 8, exploratory)
+
+- **PR #72** (`a9.1-claims-catalogue`) merged to `main` at `2f877f6`.
+- **Batch registered (review-gated PR `a9.2-register-hypotheses`):** `hypotheses/H-A9-01.md` through `hypotheses/H-A9-08.md` ($m = 8$, all `Type: exploratory` on the 478-document `corpus-v1.0` training split, BH-FDR control at $q = 0.05$, A1.14 resampling across 1,000 draws, 0 of 90 held-out documents spent).
+  - `H-A9-01` (C1): pure-vowel word-initial preference (`V_ALL`, within-word permutation; Linear B validation on `NeuroDecipher`).
+  - `H-A9-02` (C2): Haghia Triada vs non-HT administrative initial-vowel deficit (Firth 2016; document-level permutation).
+  - `H-A9-03` (C3): `o`-series vs `a/i/u`-series per-sign frequency deficit across 60 core V/CV signs (sign-label permutation; Linear B specificity check on `NeuroDecipher`).
+  - `H-A9-04` (C4): `AB057 (JA)` post-`-i` rate contrast (`Linear B - Linear A`, word-label permutation + Linear A internal within-word permutation; Linear B validation on `NeuroDecipher` must recover post-`-i` glide at $p < 0.001$).
+  - `H-A9-05` (C5): `AB057 (JA)` vs `AB008 (A)` initial share in `non_administrative` vs `administrative` documents (document-level register permutation).
+  - `H-A9-06` (C6): canonical slot-order consistency $C$ of five L0 libation-formula stems in `non_administrative` documents (exact enumeration if $\prod k_d! \le 10^6$, else 10,000 permutations).
+  - `H-A9-07` (C7): mean complete multi-sign group length in `non_administrative` vs `administrative` documents (document-level register permutation + deduplicated type check).
+  - `H-A9-08` (C8): mean distinct sites per multi-document `A3xx` simple sign under document site-label permutation (plus `AB` comparator and `A5xx–A6xx` hapax share).
+- **No test has been run yet.** Independent `pro` subagent review launched on this PR before any audit code is executed on Linear A.
 
 
+
+
+## 2026-12-11 — PR #73 revisions after first independent review (`R1`, `R2`, `N1`–`N7`)
+
+- First independent review (`docs/reviews/H-A9-01-08-review.md` @ `d0895cd`, `Verdict: CHANGES REQUESTED`) flagged two required fixes (`R1`, `R2`) and seven non-blocking notes (`N1`–`N7`):
+  - **`R1` (`H-A9-04`):** replaced the biased raw `#(I, AB057)` count in the companion internal null and Linear B validation with the conditional post-`-i` rate $r_{\text{cond}} = \#(I, \text{AB057}) / \#(\text{core}_{60}, \text{AB057})$ over the unambiguous pool of complete multi-sign words containing ≥ 1 eligible core-preceded non-initial `AB057`/`JA` (excluding position-0 and non-core-preceded tokens from numerator and denominator; discarding any zero-denominator draw).
+  - **`R2` (`H-A9-02`, `H-A9-05`):** corrected training/held-out document counts in the power checks to match `docs/heldout-split.md` and `aegean.corpus.load.documents()` (38 `HT` held out; 147 `HT` + 184 `non-HT` = 331 `administrative` and 147 `non_administrative` in the 478-document training split).
+  - **Non-blocking notes applied (`N1`, `N2`, `N3`, `N5`, `N6`, `N7`):** clarified deduplicated-type permutation $p$ (`H-A9-05`, `H-A9-07`), fixed composite range to `A500`–`A699` and noted `A800`–`A807`/`SigLA:AAZ*` (`H-A9-08`), added $|D(s)|$-matched `AB` comparator (`H-A9-08`), updated NeuroDecipher file path (`H-A9-01`, `H-A9-03`, `H-A9-04`), stated fixed $m = 8$ in BH-FDR across all 8 files, and refined disclosure wording (`H-A9-01`, `H-A9-03`, `H-A9-05`, `H-A9-06`).
+- Re-review requested on a fresh independent `pro` subagent before any test is executed.
