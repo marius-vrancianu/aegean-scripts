@@ -1149,3 +1149,10 @@ Ran the one-time check in `GEMINI.md` ("First session in Antigravity") on `corpu
 
 
 
+## 2026-12-11 — PR #73 revisions after first independent review (`R1`, `R2`, `N1`–`N7`)
+
+- First independent review (`docs/reviews/H-A9-01-08-review.md` @ `d0895cd`, `Verdict: CHANGES REQUESTED`) flagged two required fixes (`R1`, `R2`) and seven non-blocking notes (`N1`–`N7`):
+  - **`R1` (`H-A9-04`):** replaced the biased raw `#(I, AB057)` count in the companion internal null and Linear B validation with the conditional post-`-i` rate $r_{\text{cond}} = \#(I, \text{AB057}) / \#(\text{core}_{60}, \text{AB057})$ over the unambiguous pool of complete multi-sign words containing ≥ 1 eligible core-preceded non-initial `AB057`/`JA` (excluding position-0 and non-core-preceded tokens from numerator and denominator; discarding any zero-denominator draw).
+  - **`R2` (`H-A9-02`, `H-A9-05`):** corrected training/held-out document counts in the power checks to match `docs/heldout-split.md` and `aegean.corpus.load.documents()` (38 `HT` held out; 147 `HT` + 184 `non-HT` = 331 `administrative` and 147 `non_administrative` in the 478-document training split).
+  - **Non-blocking notes applied (`N1`, `N2`, `N3`, `N5`, `N6`, `N7`):** clarified deduplicated-type permutation $p$ (`H-A9-05`, `H-A9-07`), fixed composite range to `A500`–`A699` and noted `A800`–`A807`/`SigLA:AAZ*` (`H-A9-08`), added $|D(s)|$-matched `AB` comparator (`H-A9-08`), updated NeuroDecipher file path (`H-A9-01`, `H-A9-03`, `H-A9-04`), stated fixed $m = 8$ in BH-FDR across all 8 files, and refined disclosure wording (`H-A9-01`, `H-A9-03`, `H-A9-05`, `H-A9-06`).
+- Re-review requested on a fresh independent `pro` subagent before any test is executed.
