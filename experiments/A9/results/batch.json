@@ -1,0 +1,132 @@
+{
+  "batch_name": "A9 claims-audit batch 1",
+  "batch_table": [
+    {
+      "guard_ok": true,
+      "guard_reason": null,
+      "hypothesis": "H-A9-01",
+      "layer": "L1-stated / L0-tested",
+      "linear_b_passed": true,
+      "p_adj": 0.00011427428685702859,
+      "p_for_bh": 9.999000099990002e-05,
+      "p_raw": 9.999000099990002e-05,
+      "statistic": 0.3620243457543003,
+      "verdict": "supported"
+    },
+    {
+      "guard_ok": true,
+      "guard_reason": null,
+      "hypothesis": "H-A9-02",
+      "layer": "L1-stated / L0-tested",
+      "linear_b_passed": null,
+      "p_adj": 0.00011427428685702859,
+      "p_for_bh": 9.999000099990002e-05,
+      "p_raw": 9.999000099990002e-05,
+      "statistic": 0.19326289028362598,
+      "verdict": "supported"
+    },
+    {
+      "guard_ok": true,
+      "guard_reason": null,
+      "hypothesis": "H-A9-03",
+      "layer": "L1",
+      "linear_b_passed": true,
+      "p_adj": 0.00011427428685702859,
+      "p_for_bh": 9.999000099990002e-05,
+      "p_raw": 9.999000099990002e-05,
+      "statistic": 62.570135746606326,
+      "verdict": "supported"
+    },
+    {
+      "guard_ok": true,
+      "guard_reason": null,
+      "hypothesis": "H-A9-04",
+      "layer": "L1-stated / L0-tested",
+      "linear_b_passed": true,
+      "p_adj": 0.00011427428685702859,
+      "p_for_bh": 9.999000099990002e-05,
+      "p_raw": 9.999000099990002e-05,
+      "statistic": 0.3729508196721312,
+      "verdict": "supported"
+    },
+    {
+      "guard_ok": true,
+      "guard_reason": null,
+      "hypothesis": "H-A9-05",
+      "layer": "L1-stated / L0-tested",
+      "linear_b_passed": null,
+      "p_adj": 0.0064993500649935,
+      "p_for_bh": 0.0064993500649935,
+      "p_raw": 0.0064993500649935,
+      "statistic": 0.20681818181818185,
+      "verdict": "supported"
+    },
+    {
+      "guard_ok": true,
+      "guard_reason": null,
+      "hypothesis": "H-A9-06",
+      "layer": "L0",
+      "linear_b_passed": null,
+      "p_adj": 0.00011427428685702859,
+      "p_for_bh": 9.999000099990002e-05,
+      "p_raw": 9.999000099990002e-05,
+      "statistic": 1.0,
+      "verdict": "supported"
+    },
+    {
+      "guard_ok": true,
+      "guard_reason": null,
+      "hypothesis": "H-A9-07",
+      "layer": "L0",
+      "linear_b_passed": null,
+      "p_adj": 0.00011427428685702859,
+      "p_for_bh": 9.999000099990002e-05,
+      "p_raw": 9.999000099990002e-05,
+      "statistic": 1.2127324629528564,
+      "verdict": "supported"
+    },
+    {
+      "guard_ok": true,
+      "guard_reason": null,
+      "hypothesis": "H-A9-08",
+      "layer": "L0",
+      "linear_b_passed": null,
+      "p_adj": 0.00011427428685702859,
+      "p_for_bh": 9.999000099990002e-05,
+      "p_raw": 9.999000099990002e-05,
+      "statistic": 3.0,
+      "verdict": "supported"
+    }
+  ],
+  "m": 8,
+  "provenance": {
+    "corpus": "corpus-v1.0",
+    "git_commit": "c93fb53",
+    "heldout_docs_read": 0,
+    "n_perm": 10000,
+    "n_resample": 1000,
+    "neurodecipher": {
+      "commit": "480bad2487820e3737fecfdd108214efa769e34b",
+      "distinct": 918,
+      "dropped": {
+        "no_greek": 0,
+        "non_linear_b_sign": 0,
+        "too_short": 1
+      },
+      "rows_used": 918,
+      "sha256": "0e8099cd9f02c36fc14599d9bc12836489816c0b1d17f471e723b98c978b10fa",
+      "source": "j-luo93/NeuroDecipher data/linear_b-greek.cog"
+    },
+    "source_order": [
+      "sigla",
+      "lineara.xyz",
+      "younger"
+    ],
+    "split": "train",
+    "training_documents": 478,
+    "training_witnesses": 1316,
+    "witnesses_sha256": "d2d4b41f1451cd0ea98b71506cd0ed865b205944064890fdfabe82d8d37205d3"
+  },
+  "q_fdr": 0.05,
+  "task": "A9.2"
+}

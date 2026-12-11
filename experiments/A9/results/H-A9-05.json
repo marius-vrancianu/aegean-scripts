@@ -1,0 +1,311 @@
+{
+  "batch": {
+    "guard_ok": true,
+    "guard_reason": null,
+    "hypothesis": "H-A9-05",
+    "layer": "L1-stated / L0-tested",
+    "linear_b_passed": null,
+    "p_adj": 0.0064993500649935,
+    "p_for_bh": 0.0064993500649935,
+    "p_raw": 0.0064993500649935,
+    "statistic": 0.20681818181818185,
+    "verdict": "supported"
+  },
+  "guard_ok": true,
+  "guard_reason": null,
+  "hypothesis": "H-A9-05",
+  "layer": "L1-stated / L0-tested",
+  "n_perm": 10000,
+  "per_source": {
+    "lineara.xyz": {
+      "dedup": {
+        "T": 0.18084179970972425,
+        "admin_a_types": 51,
+        "admin_ja_types": 14,
+        "discarded_zero_denom": 0,
+        "non_admin_a_types": 32,
+        "non_admin_ja_types": 21,
+        "null_mean": 0.00018868709945166526,
+        "p": 0.0183981601839816,
+        "s_admin": 0.2153846153846154,
+        "s_non_admin": 0.39622641509433965
+      },
+      "primary": {
+        "T": 0.2228702721809827,
+        "admin_a": 67,
+        "admin_ja": 15,
+        "discarded_zero_denom": 0,
+        "n_docs_admin": 330,
+        "n_docs_non_admin": 146,
+        "n_perm": 10000,
+        "non_admin_a": 41,
+        "non_admin_ja": 28,
+        "null_mean": -0.0009073991748966449,
+        "p": 0.0031996800319968005,
+        "s_admin": 0.18292682926829268,
+        "s_non_admin": 0.4057971014492754,
+        "seed": 2026121105
+      }
+    },
+    "sigla": {
+      "dedup": {
+        "T": 0.2375,
+        "admin_a_types": 60,
+        "admin_ja_types": 15,
+        "discarded_zero_denom": 26,
+        "non_admin_a_types": 9,
+        "non_admin_ja_types": 7,
+        "null_mean": -0.015458131933800703,
+        "p": 0.10188981101889812,
+        "s_admin": 0.2,
+        "s_non_admin": 0.4375
+      },
+      "primary": {
+        "T": 0.2535919540229885,
+        "admin_a": 71,
+        "admin_ja": 16,
+        "discarded_zero_denom": 26,
+        "n_docs_admin": 310,
+        "n_docs_non_admin": 23,
+        "n_perm": 10000,
+        "non_admin_a": 9,
+        "non_admin_ja": 7,
+        "null_mean": 0.002906094342790803,
+        "p": 0.09659034096590341,
+        "s_admin": 0.1839080459770115,
+        "s_non_admin": 0.4375,
+        "seed": 2026121105
+      }
+    },
+    "younger": {
+      "dedup": {
+        "T": 0.17319895483389322,
+        "admin_a_types": 37,
+        "admin_ja_types": 10,
+        "discarded_zero_denom": 0,
+        "non_admin_a_types": 35,
+        "non_admin_ja_types": 22,
+        "null_mean": 0.004403108680970327,
+        "p": 0.0400959904009599,
+        "s_admin": 0.2127659574468085,
+        "s_non_admin": 0.38596491228070173
+      },
+      "primary": {
+        "T": 0.2013237727523442,
+        "admin_a": 39,
+        "admin_ja": 10,
+        "discarded_zero_denom": 0,
+        "n_docs_admin": 176,
+        "n_docs_non_admin": 120,
+        "n_perm": 10000,
+        "non_admin_a": 44,
+        "non_admin_ja": 30,
+        "null_mean": 0.0003708330025144527,
+        "p": 0.0173982601739826,
+        "s_admin": 0.20408163265306123,
+        "s_non_admin": 0.40540540540540543,
+        "seed": 2026121105
+      }
+    }
+  },
+  "primary": {
+    "T": 0.20681818181818185,
+    "admin_a": 71,
+    "admin_ja": 17,
+    "discarded_zero_denom": 0,
+    "n_docs_admin": 331,
+    "n_docs_non_admin": 147,
+    "n_perm": 10000,
+    "non_admin_a": 42,
+    "non_admin_ja": 28,
+    "null_mean": -0.0015500201057053842,
+    "p": 0.0064993500649935,
+    "s_admin": 0.19318181818181818,
+    "s_non_admin": 0.4,
+    "seed": 2026121105
+  },
+  "provenance": {
+    "corpus": "corpus-v1.0",
+    "git_commit": "c93fb53",
+    "heldout_docs_read": 0,
+    "n_perm": 10000,
+    "n_resample": 1000,
+    "neurodecipher": {
+      "commit": "480bad2487820e3737fecfdd108214efa769e34b",
+      "distinct": 918,
+      "dropped": {
+        "no_greek": 0,
+        "non_linear_b_sign": 0,
+        "too_short": 1
+      },
+      "rows_used": 918,
+      "sha256": "0e8099cd9f02c36fc14599d9bc12836489816c0b1d17f471e723b98c978b10fa",
+      "source": "j-luo93/NeuroDecipher data/linear_b-greek.cog"
+    },
+    "source_order": [
+      "sigla",
+      "lineara.xyz",
+      "younger"
+    ],
+    "split": "train",
+    "training_documents": 478,
+    "training_witnesses": 1316,
+    "witnesses_sha256": "d2d4b41f1451cd0ea98b71506cd0ed865b205944064890fdfabe82d8d37205d3"
+  },
+  "resampling": {
+    "bootstrap": {
+      "T": {
+        "high": 0.34012629865378985,
+        "low": 0.08378533231474407,
+        "max": 0.43971319871232073,
+        "median": 0.20765514728325646,
+        "min": 0.0004264392324093702,
+        "n": 1000
+      },
+      "s_admin": {
+        "high": 0.2717908902691511,
+        "low": 0.1095890410958904,
+        "max": 0.34285714285714286,
+        "median": 0.19047619047619047,
+        "min": 0.06578947368421052,
+        "n": 1000
+      },
+      "s_non_admin": {
+        "high": 0.5,
+        "low": 0.3064516129032258,
+        "max": 0.5857142857142857,
+        "median": 0.39705882352941174,
+        "min": 0.24285714285714285,
+        "n": 1000
+      }
+    },
+    "both": {
+      "T": {
+        "high": 0.3662474525961368,
+        "low": 0.08940120663650077,
+        "max": 0.4643356643356643,
+        "median": 0.21982800982800982,
+        "min": 0.0016542597187758634,
+        "n": 1000
+      },
+      "s_admin": {
+        "high": 0.2766252955082742,
+        "low": 0.10126226710283033,
+        "max": 0.375,
+        "median": 0.18616051071591427,
+        "min": 0.0684931506849315,
+        "n": 1000
+      },
+      "s_non_admin": {
+        "high": 0.5238095238095238,
+        "low": 0.30642921146953406,
+        "max": 0.6181818181818182,
+        "median": 0.40523434827232296,
+        "min": 0.25806451612903225,
+        "n": 1000
+      }
+    },
+    "estimate": {
+      "T": 0.20681818181818185,
+      "s_admin": 0.19318181818181818,
+      "s_non_admin": 0.4
+    },
+    "params": {
+      "documents": 478,
+      "documents_by_number_of_sources": {
+        "1": 38,
+        "2": 257,
+        "3": 183
+      },
+      "doubtful_signs_in_primary_reading": 36,
+      "level": 0.95,
+      "n": 1000,
+      "p_doubt": 0.5,
+      "seed": 2026121105,
+      "source_order": [
+        "sigla",
+        "lineara.xyz",
+        "younger"
+      ],
+      "strata": 57,
+      "stratum": "site (document list)"
+    },
+    "reading": {
+      "T": {
+        "high": 0.24354375896700142,
+        "low": 0.19347300532177975,
+        "max": 0.26843853820598007,
+        "median": 0.21935889377749845,
+        "min": 0.17839721254355403,
+        "n": 1000
+      },
+      "s_admin": {
+        "high": 0.20238095238095238,
+        "low": 0.17647058823529413,
+        "max": 0.2073170731707317,
+        "median": 0.1875,
+        "min": 0.1724137931034483,
+        "n": 1000
+      },
+      "s_non_admin": {
+        "high": 0.42857142857142855,
+        "low": 0.38571428571428573,
+        "max": 0.44285714285714284,
+        "median": 0.4057971014492754,
+        "min": 0.3698630136986301,
+        "n": 1000
+      }
+    }
+  },
+  "secondary": {
+    "dedup_types": {
+      "T": 0.17836257309941522,
+      "admin_a_types": 60,
+      "admin_ja_types": 16,
+      "discarded_zero_denom": 0,
+      "non_admin_a_types": 33,
+      "non_admin_ja_types": 21,
+      "null_mean": 0.0015423352289802004,
+      "p": 0.020397960203979604,
+      "s_admin": 0.21052631578947367,
+      "s_non_admin": 0.3888888888888889
+    },
+    "overall_rates_by_register": {
+      "administrative": {
+        "a": 71,
+        "a_rate": 0.10410557184750734,
+        "ja": 17,
+        "ja_rate": 0.024926686217008796,
+        "total": 682
+      },
+      "non_administrative": {
+        "a": 42,
+        "a_rate": 0.21105527638190955,
+        "ja": 28,
+        "ja_rate": 0.1407035175879397,
+        "total": 199
+      }
+    },
+    "shared_stem_alternation": {
+      "a_stems": 66,
+      "all_initial_sign_pairs": 2080,
+      "ja_stems": 21,
+      "max_pair_overlap": 2,
+      "mean_pair_overlap": 0.01201923076923077,
+      "pairs_with_overlap_ge_obs": 1,
+      "shared_count": 2,
+      "shared_stems": [
+        [
+          "AB031",
+          "AB031",
+          "AB060"
+        ],
+        [
+          "AB054",
+          "AB039"
+        ]
+      ]
+    }
+  },
+  "seed": 2026121105
+}
