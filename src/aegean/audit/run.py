@@ -12,10 +12,15 @@ H-A9-01.json .. H-A9-08.json, batch.json, and batch-summary.md.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import math
+import multiprocessing
+import os
 import subprocess
+import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -201,11 +206,43 @@ def render_batch_markdown(batch_payload: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+_SHARED_STATE: dict[str, Any] = {}
+
+
+def _run_single_claim(args: tuple[str, int, int]) -> tuple[str, dict[str, Any], float]:
+    hid, n_perm, n_resample = args
+    t0 = time.monotonic()
+    ws = _SHARED_STATE["witnesses"]
+    docs = _SHARED_STATE["docs"]
+    lb_words = _SHARED_STATE["lb_words"]
+    seed = SEEDS[hid]
+    if hid == "H-A9-01":
+        res = run_h_a9_01(ws, docs, lb_words, n_perm=n_perm, n_resample=n_resample, seed=seed)
+    elif hid == "H-A9-02":
+        res = run_h_a9_02(ws, docs, n_perm=n_perm, n_resample=n_resample, seed=seed)
+    elif hid == "H-A9-03":
+        res = run_h_a9_03(ws, docs, lb_words, n_perm=n_perm, n_resample=n_resample, seed=seed)
+    elif hid == "H-A9-04":
+        res = run_h_a9_04(ws, docs, lb_words, n_perm=n_perm, n_resample=n_resample, seed=seed)
+    elif hid == "H-A9-05":
+        res = run_h_a9_05(ws, docs, n_perm=n_perm, n_resample=n_resample, seed=seed)
+    elif hid == "H-A9-06":
+        res = run_h_a9_06(ws, docs, n_perm=n_perm, n_resample=n_resample, seed=seed)
+    elif hid == "H-A9-07":
+        res = run_h_a9_07(ws, docs, n_perm=n_perm, n_resample=n_resample, seed=seed)
+    elif hid == "H-A9-08":
+        res = run_h_a9_08(ws, docs, n_perm=n_perm, n_resample=n_resample, seed=seed)
+    else:
+        raise ValueError(f"unknown hypothesis ID: {hid}")
+    return hid, res, time.monotonic() - t0
+
+
 def run_all(
     *,
     out_dir: Path = DEFAULT_OUT,
     n_perm: int = N_PERM,
     n_resample: int = N_RESAMPLE,
+    workers: int | None = None,
     verify_registration: bool = True,
     repo: Path = REPO,
 ) -> dict[str, Any]:
@@ -217,16 +254,24 @@ def run_all(
     witnesses = load.witnesses()  # training split only; verifies corpus-v1.0 manifest hash
     lb_words, lb_meta = linear_b_ab_words()
 
-    results: dict[str, dict[str, Any]] = {
-        "H-A9-01": run_h_a9_01(witnesses, docs, lb_words, n_perm=n_perm, n_resample=n_resample, seed=SEEDS["H-A9-01"]),
-        "H-A9-02": run_h_a9_02(witnesses, docs, n_perm=n_perm, n_resample=n_resample, seed=SEEDS["H-A9-02"]),
-        "H-A9-03": run_h_a9_03(witnesses, docs, lb_words, n_perm=n_perm, n_resample=n_resample, seed=SEEDS["H-A9-03"]),
-        "H-A9-04": run_h_a9_04(witnesses, docs, lb_words, n_perm=n_perm, n_resample=n_resample, seed=SEEDS["H-A9-04"]),
-        "H-A9-05": run_h_a9_05(witnesses, docs, n_perm=n_perm, n_resample=n_resample, seed=SEEDS["H-A9-05"]),
-        "H-A9-06": run_h_a9_06(witnesses, docs, n_perm=n_perm, n_resample=n_resample, seed=SEEDS["H-A9-06"]),
-        "H-A9-07": run_h_a9_07(witnesses, docs, n_perm=n_perm, n_resample=n_resample, seed=SEEDS["H-A9-07"]),
-        "H-A9-08": run_h_a9_08(witnesses, docs, n_perm=n_perm, n_resample=n_resample, seed=SEEDS["H-A9-08"]),
-    }
+    n_workers = max(1, workers if workers is not None else min(os.cpu_count() or 1, 4))
+    _SHARED_STATE["witnesses"] = witnesses
+    _SHARED_STATE["docs"] = docs
+    _SHARED_STATE["lb_words"] = lb_words
+
+    tasks = [(hid, n_perm, n_resample) for hid in BATCH_IDS]
+    results: dict[str, dict[str, Any]] = {}
+    if n_workers == 1 or "fork" not in multiprocessing.get_all_start_methods():
+        for task in tasks:
+            hid, res, dt = _run_single_claim(task)
+            results[hid] = res
+            print(f"[audit] {hid} done in {dt:.1f}s", file=sys.stderr, flush=True)
+    else:
+        ctx = multiprocessing.get_context("fork")
+        with concurrent.futures.ProcessPoolExecutor(max_workers=n_workers, mp_context=ctx) as ex:
+            for hid, res, dt in ex.map(_run_single_claim, tasks):
+                results[hid] = res
+                print(f"[audit] {hid} done in {dt:.1f}s", file=sys.stderr, flush=True)
 
     batch_table = evaluate_batch(results, q=Q_FDR)
     verdict_by_id = {row["hypothesis"]: row for row in batch_table}
@@ -273,8 +318,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Output directory for JSON/MD results.")
     parser.add_argument("--n-perm", type=int, default=N_PERM, help="Monte Carlo permutation replicates (default 10000).")
     parser.add_argument("--n-resample", type=int, default=N_RESAMPLE, help="A1.14 resampling draws (default 1000).")
+    parser.add_argument("--workers", type=int, default=None, help="Parallel worker processes (default min(cpus, 4)).")
     args = parser.parse_args(argv)
-    payload = run_all(out_dir=args.out, n_perm=args.n_perm, n_resample=args.n_resample)
+    payload = run_all(out_dir=args.out, n_perm=args.n_perm, n_resample=args.n_resample, workers=args.workers)
     print(render_batch_markdown(payload))
     return 0
 
