@@ -13,7 +13,8 @@ Protocols and decision rule: `hypotheses/H-A5-01.md` (Part 1), and its revision 
 | `interface` | `Method`, `Lexicon`, `Match`. A method is a pure function of (sign-group, lexicon). |
 | `m1` | Method M1: the Finding 001 root matcher, ported from `experiments/finding-001/original/nulltest.py`. Every licence is a field of `M1Rules`. |
 | `m2` | Method M2: Dolgopolsky sound-class skeleton matching, normalised edit distance ≤ 1/4, no claim-specific licences. |
-| `lexicons` | Real lexicons converted to the forms a method compares against: Hebrew verb skeletons (Strong's); English verb skeletons (WordNet + CMUdict) and Turkish verb skeletons (Zemberek + FrequencyWords), unrelated-language lexicons; each also in Dolgopolsky classes (`*-dolgo`) for M2. |
+| `m2cv` | Method M2CV: Dolgopolsky consonants (10 classes) + 5 vowels (`a, e, i, o, u`), normalised edit distance ≤ 1/4, exact SymSpell deletion index, no claim-specific licences. |
+| `lexicons` | Real lexicons converted to the forms a method compares against: Hebrew verb skeletons (Strong's); English (WordNet + CMUdict), Turkish (Zemberek + FrequencyWords), and Japanese (JMdict common) unrelated-language verb lexicons; each in M1, Dolgopolsky (`*-dolgo`), and CV (`*-cv`) representations. |
 | `nulls` | Matched pseudo-lexicons (the decision null), Finding 001 pseudo-lexicons (kept for continuity), random sign strings. |
 | `inputs` | Linear A sign-groups through `aegean.corpus.load` (training split); Linear B words of known Greek meaning (NeuroDecipher data). |
 | `tier1` | The runner, the report and the command line. |
@@ -101,12 +102,18 @@ Live tables: `experiments/A5.17/results/batch.md` (protocol H-A5-01, closed), `b
 | H-A5-12 | H-A5-09 | M2 × Hebrew verbs (re-run) | 0.896 | 0.621 | A |
 | H-A5-13 | H-A5-09 | M2 × English verbs (re-run) | 0.598 | 0.499 | A |
 | H-A5-14 | H-A5-09 | M2 × Turkish verbs (re-run) | 0.682 | 0.471 | A |
+| H-A5-15 | H-A5-09 | M1 × Japanese verbs (unrelated) | 0.475 | 0.420 | A |
+| H-A5-16 | H-A5-09 | M2 × Japanese verbs (unrelated) | 0.378 | 0.334 | A |
+| H-A5-17 | H-A5-09 | M2CV × Hebrew verbs | 0.607 | 0.383 | A |
+| H-A5-18 | H-A5-09 | M2CV × English verbs (unrelated) | **0.058** | 0.281 | A |
+| H-A5-19 | H-A5-09 | M2CV × Turkish verbs (unrelated) | 0.827 | 0.650 | A |
+| H-A5-20 | H-A5-09 | M2CV × Japanese verbs (unrelated) | 0.493 | 0.376 | A |
 
-Cited outcomes (H-A5-03, Part 1, point 4: the less favourable of a pair's runs): M1 and M2, Hebrew A, English A, Turkish A.
+Cited outcomes (H-A5-09, Part 1, point 4: the least favourable of a pair's runs): all 12 unique `(method, lexicon)` pairs across M1, M2, and M2CV × Hebrew, English, Turkish, and Japanese are **Outcome A**. Full synthesis: `findings/004-a5-tier1-false-positive-benchmark.md`.
 
-- **False positives by protocol run (Test 2, raw p2 ≤ α, unrelated languages):** none under any protocol. **Test 1 alone** fired once (English, H-A5-01's null) and came close once more (Turkish under H-A5-09: p1 = 0.052, ≤ α in 42% of resampling draws).
-- **Test 1 alone can give false positives.** English passed it under the first null (p = 0.009); the length-stratified null removed that.
-- **On Greek words, two unrelated lexicons beat length-matched noise** (English +0.033, Turkish +0.032, both p ≈ 0.015 uncorrected; Hebrew +0.017, p = 0.093). This is a descriptive row, not a tested claim, but it means Test 1 alone is not safe under either null. Under M2 it is gone for Turkish (−0.003) and smaller for English (+0.019, p = 0.139); the change is not tested and M2 differs from M1 in several ways, so the cause is open. Never quote a Tier 1 result from Test 1 alone.
+- **False positives by protocol run (Test 2, raw p2 ≤ α, unrelated languages):** **0 across all 14 unrelated-language runs** under any protocol (`min p2 = 0.281`). **Test 1 alone** fired once (English, H-A5-01's null: `p1 = 0.009`) and hovered on the boundary twice under H-A5-09 (`M1 × Turkish`: `p1 = 0.052`, ≤ α in 42.1% of resampling draws; `M2CV × English`: `p1 = 0.058`, `0.044` on SigLA alone, ≤ α in 8.2% of resampling draws).
+- **Naive unigram nulls fail catastrophically (Finding 001 null, descriptive):** 4 of 9 unrelated-language pairs pass at `p ≤ 0.014` (`M1 × English` `p = 0.001`, `M1 × Turkish` `p = 0.014`, `M2CV × Turkish` `+0.066`, `p = 0.001`, and `M2CV × Japanese` `+0.079`, `p = 0.001`), exposing the open-syllable `(C)V` phonotactics trap. `H-A5-09`'s position-aware bigram null eliminates those spurious CV excesses (`Japanese`: `p1 = 0.493`; `Turkish`: `p1 = 0.827`) with low overlap (`0.191–0.212`).
+- **Rule 4 positive validation (`experiments/A5.17/results/m2cv-validation.json`):** on Linear B ↔ Greek (`linear_b-greek.cog`, 502 Greek forms, K = 1,000 `posbigram` nulls), `M2CV` recovers Greek at Linear A's scale (n = 399) with real `0.298` vs null `0.086` (`+0.212`, `p = 0.0010`); `M2` recovers Greek at `+0.062` (`0.793` vs `0.731`, `p = 0.0010`). Never quote a Tier 1 result from Test 1 alone.
 
 ## Limits
 
