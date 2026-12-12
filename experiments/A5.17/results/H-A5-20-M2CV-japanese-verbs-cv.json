@@ -1,0 +1,620 @@
+{
+ "batch": {
+  "outcome": "A: no better than a random lexicon",
+  "p_adjusted": 0.9097569097569098,
+  "q": 0.05,
+  "size": 12
+ },
+ "batch_protocol": "H-A5-09",
+ "control": {
+  "excess": -0.0017786259541984761,
+  "false_positive_rate": 0.03776553980370775,
+  "n": 917,
+  "n_null": 1000,
+  "null_high": 0.04689203925845147,
+  "null_low": 0.028353326063249727,
+  "null_max": 0.05343511450381679,
+  "null_min": 0.021810250817884406,
+  "null_sd": 0.0047781422713609085,
+  "p": 0.6773226773226774,
+  "p_lower": 0.4225774225774226,
+  "real": 0.03598691384950927
+ },
+ "control_by_length": {
+  "2": {
+   "excess": -0.005379629629629623,
+   "false_positive_rate": 0.15352777777777776,
+   "n": 108,
+   "n_null": 1000,
+   "null_high": 0.19444444444444445,
+   "null_low": 0.1111111111111111,
+   "null_max": 0.2222222222222222,
+   "null_min": 0.09259259259259259,
+   "null_sd": 0.02134606453995143,
+   "p": 0.6633366633366633,
+   "p_lower": 0.5014985014985015,
+   "real": 0.14814814814814814
+  },
+  "3": {
+   "excess": -0.001589090909090908,
+   "false_positive_rate": 0.03431636363636364,
+   "n": 275,
+   "n_null": 1000,
+   "null_high": 0.05454545454545454,
+   "null_low": 0.01818181818181818,
+   "null_max": 0.06545454545454546,
+   "null_min": 0.01090909090909091,
+   "null_sd": 0.009605100578894757,
+   "p": 0.6103896103896104,
+   "p_lower": 0.5364635364635365,
+   "real": 0.03272727272727273
+  },
+  "4": {
+   "excess": -0.0016545454545454572,
+   "false_positive_rate": 0.0258969696969697,
+   "n": 330,
+   "n_null": 1000,
+   "null_high": 0.03939393939393939,
+   "null_low": 0.012121212121212121,
+   "null_max": 0.051515151515151514,
+   "null_min": 0.006060606060606061,
+   "null_sd": 0.006958592707036136,
+   "p": 0.6673326673326674,
+   "p_lower": 0.5154845154845155,
+   "real": 0.024242424242424242
+  },
+  "5+": {
+   "excess": -0.0003284313725490196,
+   "false_positive_rate": 0.0003284313725490196,
+   "n": 204,
+   "n_null": 1000,
+   "null_high": 0.004901960784313725,
+   "null_low": 0.0,
+   "null_max": 0.00980392156862745,
+   "null_min": 0.0,
+   "null_sd": 0.0013742075902480973,
+   "p": 1.0,
+   "p_lower": 0.9410589410589411,
+   "real": 0.0
+  }
+ },
+ "control_source": {
+  "commit": "480bad2487820e3737fecfdd108214efa769e34b",
+  "distinct": 918,
+  "dropped": {
+   "no_greek": 0,
+   "non_linear_b_sign": 0,
+   "too_short": 1
+  },
+  "rows_used": 918,
+  "sha256": "0e8099cd9f02c36fc14599d9bc12836489816c0b1d17f471e723b98c978b10fa",
+  "source": "j-luo93/NeuroDecipher data/linear_b-greek.cog"
+ },
+ "degrees_of_freedom": {
+  "affix_menus": {
+   "prefixes": 0,
+   "suffixes": 0
+  },
+  "doubled_signs": {
+   "collapse": false
+  },
+  "edit_distance": {
+   "max_normalised": 0.25
+  },
+  "languages_pooled": {
+   "count": 1,
+   "note": "set by the lexicon passed in, not by the method"
+  },
+  "sign_value_mergers": {
+   "classes": "Dolgopolsky (10 consonant classes) + 5 vowels (a, e, i, o, u)",
+   "merged": "voicing; place within consonant class; t/d; affricates with velars; v with w; r with l (also Linear B r); vowel length/quality projected to 5 vowels"
+  },
+  "unwritten_radicals": {
+   "note": "none, except through the edit distance"
+  },
+  "vowel_signs": {
+   "note": "retained as vowel classes (a, e, i, o, u); a2 is Ha, a3 is ai, au is au",
+   "readings_per_sign": 1
+  }
+ },
+ "finding_001_null": {
+  "control": {
+   "excess": 0.018770992366412217,
+   "false_positive_rate": 0.017215921483097054,
+   "n": 917,
+   "n_null": 1000,
+   "null_high": 0.028353326063249727,
+   "null_low": 0.008724100327153763,
+   "null_max": 0.03925845147219193,
+   "null_min": 0.003271537622682661,
+   "null_sd": 0.005193899022779837,
+   "p": 0.001998001998001998,
+   "p_lower": 0.999000999000999,
+   "real": 0.03598691384950927
+  },
+  "linear_a": {
+   "excess": 0.07896019900497513,
+   "false_positive_rate": 0.045417910447761195,
+   "n": 402,
+   "n_null": 1000,
+   "null_high": 0.07220149253731338,
+   "null_low": 0.022388059701492536,
+   "null_max": 0.09203980099502487,
+   "null_min": 0.012437810945273632,
+   "null_sd": 0.013539529536122545,
+   "p": 0.000999000999000999,
+   "p_lower": 1.0,
+   "real": 0.12437810945273632
+  }
+ },
+ "inputs": {
+  "lineara.xyz": {
+   "distinct": 548,
+   "documents": 261,
+   "eligible": 387,
+   "occurrences": 759
+  },
+  "primary": {
+   "distinct": 545,
+   "documents": 257,
+   "eligible": 402,
+   "occurrences": 743
+  },
+  "sigla": {
+   "distinct": 431,
+   "documents": 169,
+   "eligible": 315,
+   "occurrences": 596
+  },
+  "younger": {
+   "distinct": 229,
+   "documents": 119,
+   "eligible": 187,
+   "occurrences": 266
+  }
+ },
+ "layer": "L1",
+ "lexicon": {
+  "classes": "Dolgopolsky consonants (10 classes, uppercase) + 5 vowels (a, e, i, o, u, lowercase); length 3-8",
+  "conversion": "native verbs (v1/v5*/vk, excl. exp/vs); first common Hiragana reading; sorted by ascending JMdict ID; Hiragana to M2CV classes (Dolgopolsky consonants + 5 vowels, っ dropped, ふ->Pu, ち/つ->Ki/Ku, yōon palatal glide J except sibilants/affricates); length 3-8; first 502 distinct forms",
+  "forms": 502,
+  "forms_after_expansion": 502,
+  "last_verb_taken": [
+   "のりこむ",
+   1354910
+  ],
+  "licence": "CC BY-SA 4.0",
+  "name": "japanese-verbs-cv",
+  "release": "3.6.2+20261208010459",
+  "sha256": "6f8cf9c5a04edc5f9f15d2a9f858cdd7fd2d7634c40820549dce8565ce579569",
+  "skipped": {
+   "duplicate": 40,
+   "length": 117
+  },
+  "source": "EDRDG JMdict common subset (scriptin/jmdict-simplified 3.6.2+20261208010459)",
+  "verbs_ranked": 1674
+ },
+ "lexicon_size": {
+  "0.5": {
+   "forms": 251,
+   "max": 0.04228855721393035,
+   "mean": 0.024129353233830846,
+   "min": 0.004975124378109453
+  },
+  "1": {
+   "forms": 502,
+   "max": 0.06965174129353234,
+   "mean": 0.04564676616915423,
+   "min": 0.022388059701492536
+  },
+  "2": {
+   "forms": 1004,
+   "max": 0.11442786069651742,
+   "mean": 0.08246268656716418,
+   "min": 0.05970149253731343
+  },
+  "4": {
+   "forms": 2008,
+   "max": 0.15422885572139303,
+   "mean": 0.13482587064676615,
+   "min": 0.11442786069651742
+  }
+ },
+ "linear_a": {
+  "lineara.xyz": {
+   "excess": 0.0008578811369509137,
+   "false_positive_rate": 0.1205891472868217,
+   "n": 387,
+   "n_null": 1000,
+   "null_high": 0.1421188630490956,
+   "null_low": 0.10077519379844961,
+   "null_max": 0.1524547803617571,
+   "null_min": 0.08785529715762273,
+   "null_sd": 0.010731146072564078,
+   "p": 0.5204795204795205,
+   "p_lower": 0.5734265734265734,
+   "real": 0.12144702842377261
+  },
+  "primary": {
+   "excess": 0.0015746268656716411,
+   "false_positive_rate": 0.12280348258706468,
+   "n": 402,
+   "n_null": 1000,
+   "null_high": 0.14427860696517414,
+   "null_low": 0.10199004975124377,
+   "null_max": 0.15671641791044777,
+   "null_min": 0.08955223880597014,
+   "null_sd": 0.010371581631736097,
+   "p": 0.4925074925074925,
+   "p_lower": 0.6123876123876124,
+   "real": 0.12437810945273632
+  },
+  "sigla": {
+   "excess": 0.005615873015873019,
+   "false_positive_rate": 0.13406666666666667,
+   "n": 315,
+   "n_null": 1000,
+   "null_high": 0.15873015873015872,
+   "null_low": 0.1111111111111111,
+   "null_max": 0.17142857142857143,
+   "null_min": 0.09206349206349207,
+   "null_sd": 0.011840695569099658,
+   "p": 0.3676323676323676,
+   "p_lower": 0.7212787212787213,
+   "real": 0.13968253968253969
+  },
+  "younger": {
+   "excess": 0.0076524064171123035,
+   "false_positive_rate": 0.10464705882352941,
+   "n": 187,
+   "n_null": 1000,
+   "null_high": 0.13368983957219252,
+   "null_low": 0.08021390374331551,
+   "null_max": 0.15508021390374332,
+   "null_min": 0.058823529411764705,
+   "null_sd": 0.014960905965685372,
+   "p": 0.34865134865134867,
+   "p_lower": 0.7712287712287712,
+   "real": 0.11229946524064172
+  }
+ },
+ "linear_a_by_length": {
+  "2": {
+   "excess": 0.0010285714285713787,
+   "false_positive_rate": 0.2846857142857143,
+   "n": 105,
+   "n_null": 1000,
+   "null_high": 0.3333333333333333,
+   "null_low": 0.23809523809523808,
+   "null_max": 0.3523809523809524,
+   "null_min": 0.20952380952380953,
+   "null_sd": 0.025422438107235754,
+   "p": 0.5654345654345654,
+   "p_lower": 0.5804195804195804,
+   "real": 0.2857142857142857
+  },
+  "3": {
+   "excess": 0.010265895953757223,
+   "false_positive_rate": 0.0995606936416185,
+   "n": 173,
+   "n_null": 1000,
+   "null_high": 0.1329479768786127,
+   "null_low": 0.06936416184971098,
+   "null_max": 0.14450867052023122,
+   "null_min": 0.057803468208092484,
+   "null_sd": 0.016635056947704844,
+   "p": 0.31868131868131866,
+   "p_lower": 0.7882117882117882,
+   "real": 0.10982658959537572
+  },
+  "4": {
+   "excess": -0.01476190476190476,
+   "false_positive_rate": 0.026666666666666665,
+   "n": 84,
+   "n_null": 1000,
+   "null_high": 0.05952380952380952,
+   "null_low": 0.0,
+   "null_max": 0.07142857142857142,
+   "null_min": 0.0,
+   "null_sd": 0.01354055434308509,
+   "p": 0.9660339660339661,
+   "p_lower": 0.27972027972027974,
+   "real": 0.011904761904761904
+  },
+  "5+": {
+   "excess": -0.000275,
+   "false_positive_rate": 0.000275,
+   "n": 40,
+   "n_null": 1000,
+   "null_high": 0.0,
+   "null_low": 0.0,
+   "null_max": 0.025,
+   "null_min": 0.0,
+   "null_sd": 0.0026088658802593096,
+   "p": 1.0,
+   "p_lower": 0.989010989010989,
+   "real": 0.0
+  }
+ },
+ "method": "M2CV",
+ "null_lexicons": {
+  "finding_001": {
+   "forms": 502,
+   "forms_after_expansion_mean": 502.0,
+   "n": 1000,
+   "seed": 20261118
+  },
+  "matched": {
+   "forms_after_expansion": 502,
+   "forms_mean": 502.0,
+   "kind": "posbigram",
+   "n": 1000,
+   "seed": 20261114
+  }
+ },
+ "outcome": "A: no better than a random lexicon",
+ "outcome_before_batch": "A: no better than a random lexicon",
+ "p_pair": 0.4925074925074925,
+ "params": {
+  "alpha": 0.05,
+  "n_resample": 1000,
+  "p_doubt": 0.5,
+  "seed_resample": 20261115,
+  "seed_size": 20261117,
+  "seed_strings": 20261116,
+  "source_order": [
+   "sigla",
+   "lineara.xyz",
+   "younger"
+  ],
+  "split": "train"
+ },
+ "permissiveness": null,
+ "protocol": "H-A5-20",
+ "provenance": {
+  "commit": "be5e277",
+  "corpus": "corpus-v1.0"
+ },
+ "random_sign_strings": {
+  "max": 0.12935323383084577,
+  "mean": 0.10620179652491846,
+  "min": 0.08771929824561403,
+  "real_sign_groups": 0.12437810945273632,
+  "reps": 20
+ },
+ "resampling": {
+  "bootstrap": {
+   "difference": {
+    "high": 0.014721839235860226,
+    "low": -0.008215646501375814,
+    "max": 0.017965324548833178,
+    "median": 0.002460953712777228,
+    "min": -0.016422422200996788,
+    "n": 1000
+   },
+   "excess": {
+    "high": 0.012182500733998824,
+    "low": -0.010827726363912722,
+    "max": 0.015339552238805954,
+    "median": -8.02395879982154e-05,
+    "min": -0.018914675767918096,
+    "n": 1000
+   },
+   "false_positive_rate": {
+    "high": 0.14226855477107403,
+    "low": 0.10725255859375,
+    "max": 0.16052509652509653,
+    "median": 0.1257554610140817,
+    "min": 0.09314885496183206,
+    "n": 1000
+   },
+   "n": {
+    "high": 312.0,
+    "low": 245.0,
+    "max": 329,
+    "median": 281.0,
+    "min": 227,
+    "n": 1000
+   },
+   "p1_at_most_alpha": {
+    "high": 0.0,
+    "low": 0.0,
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 1000
+   },
+   "p2_at_most_alpha": {
+    "high": 0.0,
+    "low": 0.0,
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 1000
+   },
+   "real": {
+    "high": 0.14400738255033554,
+    "low": 0.10489097051597052,
+    "max": 0.1568627450980392,
+    "median": 0.12547528517110265,
+    "min": 0.08865248226950355,
+    "n": 1000
+   }
+  },
+  "both": {
+   "difference": {
+    "high": 0.018277919771115723,
+    "low": -0.009420130052654263,
+    "max": 0.029800444153418953,
+    "median": 0.0036453986186211276,
+    "min": -0.018362983094036653,
+    "n": 1000
+   },
+   "excess": {
+    "high": 0.01577406576667223,
+    "low": -0.011911731826386617,
+    "max": 0.027297959183673476,
+    "median": 0.0011258402267599957,
+    "min": -0.020824626865671644,
+    "n": 1000
+   },
+   "false_positive_rate": {
+    "high": 0.14349484290218262,
+    "low": 0.10530810274560275,
+    "max": 0.15601886792452832,
+    "median": 0.1260794929221581,
+    "min": 0.088515625,
+    "n": 1000
+   },
+   "n": {
+    "high": 308.0,
+    "low": 239.0,
+    "max": 326,
+    "median": 274.0,
+    "min": 215,
+    "n": 1000
+   },
+   "p1_at_most_alpha": {
+    "high": 0.0,
+    "low": 0.0,
+    "max": 1.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 1000
+   },
+   "p2_at_most_alpha": {
+    "high": 0.0,
+    "low": 0.0,
+    "max": 1.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 1000
+   },
+   "real": {
+    "high": 0.14981741573033708,
+    "low": 0.1039426523297491,
+    "max": 0.16666666666666666,
+    "median": 0.12727272727272726,
+    "min": 0.08267716535433071,
+    "n": 1000
+   }
+  },
+  "estimate": {
+   "difference": 0.004042022167829895,
+   "excess": 0.0015746268656716411,
+   "false_positive_rate": 0.12280348258706468,
+   "n": 402,
+   "p1_at_most_alpha": 0.0,
+   "p2_at_most_alpha": 0.0,
+   "real": 0.12437810945273632
+  },
+  "params": {
+   "documents": 478,
+   "documents_by_number_of_sources": {
+    "1": 38,
+    "2": 257,
+    "3": 183
+   },
+   "doubtful_signs_in_primary_reading": 36,
+   "level": 0.95,
+   "n": 1000,
+   "p_doubt": 0.5,
+   "seed": 20261115,
+   "source_order": [
+    "sigla",
+    "lineara.xyz",
+    "younger"
+   ],
+   "strata": 57,
+   "stratum": "site_of"
+  },
+  "reading": {
+   "difference": {
+    "high": 0.00846412138706465,
+    "low": -0.0013726175975430348,
+    "max": 0.010319427442267826,
+    "median": 0.0038867170263886114,
+    "min": -0.0033947889003554596,
+    "n": 1000
+   },
+   "excess": {
+    "high": 0.005984323569554488,
+    "low": -0.0038200139251523078,
+    "max": 0.00784398976982098,
+    "median": 0.001419197193658954,
+    "min": -0.005863157894736848,
+    "n": 1000
+   },
+   "false_positive_rate": {
+    "high": 0.12999765885899814,
+    "low": 0.11690187580719077,
+    "max": 0.13270212765957448,
+    "median": 0.12345751370415431,
+    "min": 0.11052219321148826,
+    "n": 1000
+   },
+   "n": {
+    "high": 393.0,
+    "low": 373.0,
+    "max": 398,
+    "median": 384.0,
+    "min": 367,
+    "n": 1000
+   },
+   "p1_at_most_alpha": {
+    "high": 0.0,
+    "low": 0.0,
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 1000
+   },
+   "p2_at_most_alpha": {
+    "high": 0.0,
+    "low": 0.0,
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 1000
+   },
+   "real": {
+    "high": 0.13421052631578947,
+    "low": 0.11548556430446194,
+    "max": 0.13802083333333334,
+    "median": 0.125,
+    "min": 0.11197916666666667,
+    "n": 1000
+   }
+  },
+  "share_of_draws": {
+   "p1_at_most_alpha": 0.0,
+   "p2_at_most_alpha": 0.001
+  }
+ },
+ "rules": {
+  "max_distance": 0.25,
+  "min_group": 2,
+  "min_skeleton": 3
+ },
+ "test1": {
+  "excess": 0.0015746268656716411,
+  "p": 0.4925074925074925
+ },
+ "test2": {
+  "control_false_positive_rate_standardised": 0.0603125131472761,
+  "control_real_standardised": 0.057845117845117845,
+  "difference": 0.004042022167829895,
+  "excess_control": -0.002467395302158254,
+  "excess_linear_a": 0.0015746268656716411,
+  "length_bins_used": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "n_null": 1000,
+  "null_high": 0.024496062428459257,
+  "null_low": -0.02255764473157898,
+  "p": 0.3756243756243756
+ }
+}

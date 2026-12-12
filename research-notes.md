@@ -1187,3 +1187,18 @@ Ran the one-time check in `GEMINI.md` ("First session in Antigravity") on `corpu
   - `H-A5-19`: `M2CV × turkish-verbs-cv`
   - `H-A5-20`: `M2CV × japanese-verbs-cv`
 - **Zero Linear A hit rates computed.** Independent `pro` subagent review requested before any test is executed.
+
+
+## 2026-12-12 — A5.17 completed: `H-A5-15` to `H-A5-20` run and Finding 004 (`corpus-v1.0 @ be5e277`)
+
+- **Pre-registration approved & merged:** PR #78 (`a5.17-register-h-a5-15-20`) passed independent `pro` review (`docs/reviews/H-A5-15-20-review.md`, `Verdict: APPROVE`) and merged at `be5e277`.
+- **Execution (`python -m aegean.benchmark.tier1`, sequentially in registration order `H-A5-15` → `H-A5-20` on `corpus-v1.0 @ be5e277`, training split, Layer L1, 0 of 90 held-out documents spent):**
+  - `H-A5-15` (`M1 × japanese-verbs`): LA `0.671` vs `0.669` (`+0.003`, `p1 = 0.4745`), Test 2 `+0.004` (`p2 = 0.4196`), **Outcome A**.
+  - `H-A5-16` (`M2 × japanese-verbs-dolgo`): LA `0.638` vs `0.631` (`+0.006`, `p1 = 0.3776`), Test 2 `+0.007` (`p2 = 0.3337`), **Outcome A**.
+  - `H-A5-17` (`M2CV × hebrew-strong-verbs-cv`): LA `0.100` vs `0.101` (`−0.002`, `p1 = 0.6074`), Test 2 `+0.003` (`p2 = 0.3826`), **Outcome A**.
+  - `H-A5-18` (`M2CV × english-verbs-cv`): LA `0.109` vs `0.092` (`+0.018`, `p1 = 0.0579`; SigLA alone `p1 = 0.0440`, 8.2% resampling `p1 ≤ α`), Test 2 `+0.008` (`p2 = 0.2807`, 0.0% resampling `p2 ≤ α`), **Outcome A**.
+  - `H-A5-19` (`M2CV × turkish-verbs-cv`): LA `0.177` vs `0.187` (`−0.010`, `p1 = 0.8272`), Test 2 `−0.006` (`p2 = 0.6503`), **Outcome A** — whereas the descriptive Finding 001 unigram null gives `+0.066`, **`p = 0.0010`** on Linear A (and `+0.021`, `p = 0.0040` on Linear B).
+  - `H-A5-20` (`M2CV × japanese-verbs-cv`): LA `0.124` vs `0.123` (`+0.002`, `p1 = 0.4925`), Test 2 `+0.004` (`p2 = 0.3756`), **Outcome A** — whereas the descriptive Finding 001 unigram null gives `+0.079`, **`p = 0.0010`** on Linear A (and `+0.019`, `p = 0.0020` on Linear B), exposing the open-syllable `(C)V` phonotactics trap.
+- **Reviewer notes `N1`–`N5` addressed:** reachable CV-length filtering (`3–9` for Hebrew `n = 374`, `3–10` for English/Turkish/Japanese `n = 388`) leaves every `p1` identical (`0.6074, 0.0579, 0.8272, 0.4925`); excluding length-3 zero-edit queries (`4–9`/`4–10`) yields `0.6074, 0.1059, 0.8292, 0.4655`.
+- **Full A5.17 synthesis (`findings/004-a5-tier1-false-positive-benchmark.md`):** 20 registered runs (`H-A5-01`–`H-A5-20`), 3 protocols, 3 methods (`M1`, `M2`, `M2CV`), 4 languages; 4/9 unrelated pairs false-positive under naive unigram nulls; Test 1 alone unsafe; **0/14 Test 2 false positives** across all unrelated-language runs (`min p2 = 0.2807`); all 12 unique `(method, lexicon)` pairs cited as Outcome A; Rule 4 positive validation passed on Linear B ↔ Greek (`M2CV`: `+0.212`, `p = 0.0010` at n = 399; `M2`: `+0.062`, `p = 0.0010` at n = 382). Checked off **`[x] A5.17`** in `plans/phase2-analysis-plan.md` and updated `docs/benchmark.md`.
+- **Next:** open review-gated PR (`a5.17-run-and-finding-004`) and launch independent `pro` subagent reviewer (`docs/reviews/finding-004-a5-review.md`) per `CLAUDE.md` → Finding reviews.
