@@ -1,0 +1,358 @@
+{
+ "null_validation": [
+  {
+   "method": "M1",
+   "lexicon": "japanese-verbs",
+   "forms": 502,
+   "forms_after_expansion": 945,
+   "lengths": {
+    "2": 66,
+    "3": 332,
+    "4": 547
+   },
+   "overlap": 0.5871,
+   "overlap_by_length": {
+    "2": 1.0,
+    "3": 0.7317,
+    "4": 0.4494
+   },
+   "position_tv": 0.0628,
+   "bigram_tv": 0.0901,
+   "draw_1000_sec": 15.4
+  },
+  {
+   "method": "M2",
+   "lexicon": "japanese-verbs-dolgo",
+   "forms": 502,
+   "forms_after_expansion": 502,
+   "lengths": {
+    "2": 49,
+    "3": 196,
+    "4": 257
+   },
+   "overlap": 0.5665,
+   "overlap_by_length": {
+    "2": 1.0,
+    "3": 0.6836,
+    "4": 0.3946
+   },
+   "position_tv": 0.0592,
+   "bigram_tv": 0.0811,
+   "draw_1000_sec": 11.86
+  },
+  {
+   "method": "M2CV",
+   "lexicon": "hebrew-strong-verbs-cv",
+   "forms": 594,
+   "forms_after_expansion": 594,
+   "lengths": {
+    "3": 55,
+    "4": 126,
+    "5": 398,
+    "6": 10,
+    "7": 5
+   },
+   "overlap": 0.5043,
+   "overlap_by_length": {
+    "3": 0.7167,
+    "4": 0.3632,
+    "5": 0.5327,
+    "6": 0.156,
+    "7": 0.158
+   },
+   "position_tv": 0.0595,
+   "bigram_tv": 0.0737,
+   "draw_1000_sec": 16.76
+  },
+  {
+   "method": "M2CV",
+   "lexicon": "english-verbs-cv",
+   "forms": 502,
+   "forms_after_expansion": 502,
+   "lengths": {
+    "3": 91,
+    "4": 121,
+    "5": 113,
+    "6": 94,
+    "7": 50,
+    "8": 33
+   },
+   "overlap": 0.2116,
+   "overlap_by_length": {
+    "3": 0.4868,
+    "4": 0.3134,
+    "5": 0.1215,
+    "6": 0.0583,
+    "7": 0.0648,
+    "8": 0.047
+   },
+   "position_tv": 0.1146,
+   "bigram_tv": 0.0798,
+   "draw_1000_sec": 13.84
+  },
+  {
+   "method": "M2CV",
+   "lexicon": "turkish-verbs-cv",
+   "forms": 502,
+   "forms_after_expansion": 502,
+   "lengths": {
+    "3": 96,
+    "4": 84,
+    "5": 151,
+    "6": 90,
+    "7": 63,
+    "8": 18
+   },
+   "overlap": 0.201,
+   "overlap_by_length": {
+    "3": 0.6381,
+    "4": 0.2118,
+    "5": 0.0996,
+    "6": 0.0501,
+    "7": 0.0298,
+    "8": 0.0222
+   },
+   "position_tv": 0.1062,
+   "bigram_tv": 0.0805,
+   "draw_1000_sec": 13.82
+  },
+  {
+   "method": "M2CV",
+   "lexicon": "japanese-verbs-cv",
+   "forms": 502,
+   "forms_after_expansion": 502,
+   "lengths": {
+    "3": 8,
+    "4": 53,
+    "5": 55,
+    "6": 172,
+    "7": 72,
+    "8": 142
+   },
+   "overlap": 0.1911,
+   "overlap_by_length": {
+    "3": 1.0,
+    "4": 0.5945,
+    "5": 0.3438,
+    "6": 0.1523,
+    "7": 0.089,
+    "8": 0.0345
+   },
+   "position_tv": 0.0731,
+   "bigram_tv": 0.0617,
+   "draw_1000_sec": 16.51
+  }
+ ],
+ "calibration_random_strings": {
+  "n_strings": 1000,
+  "lengths": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "seed": 20261212,
+  "n_null": 20,
+  "rows": [
+   {
+    "max_distance": 0.0,
+    "lexicons": {
+     "hebrew-strong-verbs-cv": {
+      "real_rate": 0.001,
+      "null_mean": 0.0008
+     },
+     "english-verbs-cv": {
+      "real_rate": 0.002,
+      "null_mean": 0.0019
+     },
+     "turkish-verbs-cv": {
+      "real_rate": 0.003,
+      "null_mean": 0.004
+     },
+     "japanese-verbs-cv": {
+      "real_rate": 0.004,
+      "null_mean": 0.0037
+     }
+    },
+    "sec": 1.31
+   },
+   {
+    "max_distance": 0.2,
+    "lexicons": {
+     "hebrew-strong-verbs-cv": {
+      "real_rate": 0.014,
+      "null_mean": 0.0158
+     },
+     "english-verbs-cv": {
+      "real_rate": 0.013,
+      "null_mean": 0.0104
+     },
+     "turkish-verbs-cv": {
+      "real_rate": 0.019,
+      "null_mean": 0.0229
+     },
+     "japanese-verbs-cv": {
+      "real_rate": 0.02,
+      "null_mean": 0.0193
+     }
+    },
+    "sec": 2.55
+   },
+   {
+    "max_distance": 0.25,
+    "lexicons": {
+     "hebrew-strong-verbs-cv": {
+      "real_rate": 0.041,
+      "null_mean": 0.0422
+     },
+     "english-verbs-cv": {
+      "real_rate": 0.0581,
+      "null_mean": 0.055
+     },
+     "turkish-verbs-cv": {
+      "real_rate": 0.0811,
+      "null_mean": 0.0777
+     },
+     "japanese-verbs-cv": {
+      "real_rate": 0.0661,
+      "null_mean": 0.0656
+     }
+    },
+    "sec": 3.21
+   },
+   {
+    "max_distance": 0.3333,
+    "lexicons": {
+     "hebrew-strong-verbs-cv": {
+      "real_rate": 0.0721,
+      "null_mean": 0.074
+     },
+     "english-verbs-cv": {
+      "real_rate": 0.1061,
+      "null_mean": 0.0978
+     },
+     "turkish-verbs-cv": {
+      "real_rate": 0.1371,
+      "null_mean": 0.135
+     },
+     "japanese-verbs-cv": {
+      "real_rate": 0.1261,
+      "null_mean": 0.1263
+     }
+    },
+    "sec": 42.24
+   }
+  ]
+ },
+ "rule4_positive_validation": [
+  {
+   "method": "M2CV",
+   "lexicon": "greek-cog-cv",
+   "lexicon_forms": 502,
+   "lexicon_pool": 1005,
+   "n_null": 1000,
+   "seed_null": 20261213,
+   "sec": 62.61,
+   "linear_b_400": {
+    "real": 0.2982,
+    "false_positive_rate": 0.0862,
+    "null_sd": 0.0122,
+    "null_low": 0.0627,
+    "null_high": 0.1103,
+    "null_min": 0.0476,
+    "null_max": 0.1203,
+    "excess": 0.2121,
+    "p": 0.001,
+    "p_lower": 1.0,
+    "n_null": 1000,
+    "n": 399
+   },
+   "linear_b_all": {
+    "real": 0.2988,
+    "false_positive_rate": 0.0857,
+    "null_sd": 0.0085,
+    "null_low": 0.0687,
+    "null_high": 0.1025,
+    "null_min": 0.06,
+    "null_max": 0.1101,
+    "excess": 0.2131,
+    "p": 0.001,
+    "p_lower": 1.0,
+    "n_null": 1000,
+    "n": 917
+   }
+  },
+  {
+   "method": "M2",
+   "lexicon": "greek-cog-dolgo",
+   "lexicon_forms": 497,
+   "lexicon_pool": 497,
+   "n_null": 1000,
+   "seed_null": 20261213,
+   "sec": 15.2,
+   "linear_b_400": {
+    "real": 0.7932,
+    "false_positive_rate": 0.7309,
+    "null_sd": 0.012,
+    "null_low": 0.7068,
+    "null_high": 0.7539,
+    "null_min": 0.6911,
+    "null_max": 0.767,
+    "excess": 0.0623,
+    "p": 0.001,
+    "p_lower": 1.0,
+    "n_null": 1000,
+    "n": 382
+   },
+   "linear_b_all": {
+    "real": 0.7787,
+    "false_positive_rate": 0.7339,
+    "null_sd": 0.0092,
+    "null_low": 0.7162,
+    "null_high": 0.7503,
+    "null_min": 0.6969,
+    "null_max": 0.7582,
+    "excess": 0.0448,
+    "p": 0.001,
+    "p_lower": 1.0,
+    "n_null": 1000,
+    "n": 881
+   }
+  }
+ ],
+ "eligibility_m2cv": {
+  "linear_a_primary_distinct": 545,
+  "linear_a_primary_eligible": 402,
+  "linear_a_skeleton_lengths": {
+   "3": 22,
+   "4": 83,
+   "5": 47,
+   "6": 125,
+   "7": 40,
+   "8": 47,
+   "9": 10,
+   "10": 14,
+   "11": 10,
+   "12": 1,
+   "13": 3
+  },
+  "linear_b_control_distinct": 918,
+  "linear_b_control_eligible": 917,
+  "linear_b_skeleton_lengths": {
+   "3": 22,
+   "4": 89,
+   "5": 110,
+   "6": 190,
+   "7": 157,
+   "8": 171,
+   "9": 75,
+   "10": 58,
+   "11": 23,
+   "12": 14,
+   "13": 4,
+   "14": 3,
+   "15": 1
+  }
+ },
+ "total_sec": 251.61
+}

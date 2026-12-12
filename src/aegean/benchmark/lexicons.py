@@ -393,3 +393,337 @@ def turkish_verbs_dolgo(dictionary: Path = ZEMBEREK_DICT, frequencies: Path = TR
 
 REGISTRY.update({"hebrew-strong-verbs-dolgo": hebrew_strong_verbs_dolgo, "english-verbs-dolgo": english_verbs_dolgo,
                  "turkish-verbs-dolgo": turkish_verbs_dolgo})
+
+
+# ---- Japanese verbs (an East Asian open-syllable unrelated-language lexicon; A5.17) --------------
+
+JMDICT_RELEASE = "3.6.2+20261208010459"
+JMDICT_FILE = f"jmdict-eng-common-{JMDICT_RELEASE}.json.zip"
+JMDICT_SHA256 = "6f8cf9c5a04edc5f9f15d2a9f858cdd7fd2d7634c40820549dce8565ce579569"
+JMDICT_ZIP = REPO / f"data/raw/jmdict/{JMDICT_RELEASE}/{JMDICT_FILE}"
+
+_HIRA_ONLY = re.compile(r"^[ぁ-ゖ]+$")
+
+# Hiragana -> (consonant_M1, consonant_Dolgo, vowel) for standard modern Japanese pronunciation.
+# Notes:
+# - ふ [ɸu] -> P in both M1 and Dolgo (bilabial fricative, matching Dolgopolsky P = p, b, f, ɸ, β).
+# - ち [tɕi], つ [tsɯ], ぢ, づ -> affricates: S in M1 (matching ENGLISH_CLASS/TURKISH_CLASS), K in Dolgo.
+# - ざ/じ/ず/ぜ/ぞ -> S in both M1 and Dolgo; だ/で/ど -> D in M1, T in Dolgo.
+# - っ (sokuon, geminate marker) -> ("", "", ""); ん (moraic nasal) -> ("N", "N", "").
+# - Yōon digraphs (き/ぎ/し/じ/ち/ぢ/に/ひ/び/ぴ/み/り + ゃ/ゅ/ょ) are handled before single kana.
+_HIRA_MAP: dict[str, tuple[str, str, str]] = {
+    "あ": ("", "", "a"), "い": ("", "", "i"), "う": ("", "", "u"), "え": ("", "", "e"), "お": ("", "", "o"),
+    "か": ("K", "K", "a"), "き": ("K", "K", "i"), "く": ("K", "K", "u"), "け": ("K", "K", "e"), "こ": ("K", "K", "o"),
+    "が": ("K", "K", "a"), "ぎ": ("K", "K", "i"), "ぐ": ("K", "K", "u"), "げ": ("K", "K", "e"), "ご": ("K", "K", "o"),
+    "さ": ("S", "S", "a"), "し": ("S", "S", "i"), "す": ("S", "S", "u"), "せ": ("S", "S", "e"), "そ": ("S", "S", "o"),
+    "ざ": ("S", "S", "a"), "じ": ("S", "S", "i"), "ず": ("S", "S", "u"), "ぜ": ("S", "S", "e"), "ぞ": ("S", "S", "o"),
+    "た": ("T", "T", "a"), "ち": ("S", "K", "i"), "つ": ("S", "K", "u"), "て": ("T", "T", "e"), "と": ("T", "T", "o"),
+    "だ": ("D", "T", "a"), "ぢ": ("S", "K", "i"), "づ": ("S", "K", "u"), "で": ("D", "T", "e"), "ど": ("D", "T", "o"),
+    "な": ("N", "N", "a"), "に": ("N", "N", "i"), "ぬ": ("N", "N", "u"), "ね": ("N", "N", "e"), "の": ("N", "N", "o"),
+    "は": ("H", "H", "a"), "ひ": ("H", "H", "i"), "ふ": ("P", "P", "u"), "へ": ("H", "H", "e"), "ほ": ("H", "H", "o"),
+    "ば": ("P", "P", "a"), "び": ("P", "P", "i"), "ぶ": ("P", "P", "u"), "べ": ("P", "P", "e"), "ぼ": ("P", "P", "o"),
+    "ぱ": ("P", "P", "a"), "ぴ": ("P", "P", "i"), "ぷ": ("P", "P", "u"), "ぺ": ("P", "P", "e"), "ぽ": ("P", "P", "o"),
+    "ま": ("M", "M", "a"), "み": ("M", "M", "i"), "む": ("M", "M", "u"), "め": ("M", "M", "e"), "も": ("M", "M", "o"),
+    "や": ("J", "J", "a"), "ゆ": ("J", "J", "u"), "よ": ("J", "J", "o"),
+    "ら": ("R", "R", "a"), "り": ("R", "R", "i"), "る": ("R", "R", "u"), "れ": ("R", "R", "e"), "ろ": ("R", "R", "o"),
+    "わ": ("W", "W", "a"), "を": ("", "", "o"),
+    "ん": ("N", "N", ""), "っ": ("", "", ""),
+}
+_YOON_VOWEL = {"ゃ": "a", "ゅ": "u", "ょ": "o"}
+# Sibilant/affricate bases (し/じ/ち/ぢ) merge palatalization into a single alveolo-palatal consonant;
+# all other palatalized bases (き/ぎ/に/ひ/び/ぴ/み/り) yield C + J + V (like Linear B RA2 -> RJa).
+_YOON_NO_GLIDE = {"し", "じ", "ち", "ぢ"}
+
+
+def japanese_form(kana: str, *, mode: str = "m1") -> str:
+    """Convert a Hiragana string to M1 consonants ('m1'), Dolgopolsky consonants ('dolgo'), or CV classes ('cv')."""
+    if mode not in ("m1", "dolgo", "cv"):
+        raise ValueError(f"unknown mode: {mode!r}")
+    out: list[str] = []
+    i = 0
+    n = len(kana)
+    while i < n:
+        ch = kana[i]
+        if ch not in _HIRA_MAP:
+            raise ValueError(f"unmapped Hiragana character {ch!r} in {kana!r}")
+        c_m1, c_dolgo, vow = _HIRA_MAP[ch]
+        cons = c_m1 if mode == "m1" else c_dolgo
+        if i + 1 < n and kana[i + 1] in _YOON_VOWEL:
+            yv = _YOON_VOWEL[kana[i + 1]]
+            glide = "" if ch in _YOON_NO_GLIDE else "J"
+            out.append(cons + glide + (yv if mode == "cv" else ""))
+            i += 2
+        else:
+            out.append(cons + (vow if mode == "cv" else ""))
+            i += 1
+    return "".join(out)
+
+
+def jmdict_native_verbs(jmdict_data: dict) -> list[tuple[int, str]]:
+    """Deterministic list of (entry_id, common_hiragana_reading) for single-word native Japanese verbs.
+
+    Keeps entries whose senses carry a native verb part-of-speech tag (`v1`, `v5*`, or `vk`), excluding
+    expressions (`exp`) and Sino-Japanese/loan `suru` verbal nouns (`vs`), sorted by ascending JMdict entry ID.
+    """
+    out: list[tuple[int, str]] = []
+    for w in sorted(jmdict_data["words"], key=lambda x: int(x["id"])):
+        pos = {p for s in w["sense"] for p in s.get("partOfSpeech", [])}
+        if not any(p == "v1" or p.startswith("v5") or p == "vk" for p in pos):
+            continue
+        if "exp" in pos or "vs" in pos:
+            continue
+        cands = [k["text"] for k in w["kana"] if k.get("common") and _HIRA_ONLY.match(k["text"])]
+        if cands:
+            out.append((int(w["id"]), cands[0]))
+    return out
+
+
+def japanese_verb_forms(jmdict_data: dict, *, mode: str = "m1", size: int = ENGLISH_SIZE,
+                        min_len: int = 2, max_len: int = 4) -> tuple[frozenset[str], dict]:
+    """First `size` distinct Japanese verb forms (by ascending JMdict entry ID) in length range [min_len, max_len]."""
+    verbs = jmdict_native_verbs(jmdict_data)
+    forms: list[str] = []
+    seen: set[str] = set()
+    skipped = {"length": 0, "duplicate": 0}
+    last = None
+    for entry_id, reading in verbs:
+        if len(forms) == size:
+            break
+        form = japanese_form(reading, mode=mode)
+        if not min_len <= len(form) <= max_len:
+            skipped["length"] += 1
+            continue
+        if form in seen:
+            skipped["duplicate"] += 1
+            continue
+        seen.add(form)
+        forms.append(form)
+        last = (reading, entry_id)
+    if len(forms) < size:
+        raise ValueError(f"only {len(forms)} distinct forms, {size} wanted")
+    return frozenset(forms), {"verbs_ranked": len(verbs), "last_verb_taken": last, "skipped": skipped}
+
+
+def _load_jmdict(path: Path = JMDICT_ZIP, verify_hash: bool = True) -> tuple[dict, str]:
+    import json
+    import zipfile
+    if not path.exists():
+        raise FileNotFoundError(f"{path} is not fetched; run python data/raw/jmdict/fetch.py")
+    data = path.read_bytes()
+    got = hashlib.sha256(data).hexdigest()
+    if verify_hash and got != JMDICT_SHA256:
+        raise RuntimeError(f"HASH MISMATCH for {path}: {got}, expected {JMDICT_SHA256}")
+    with zipfile.ZipFile(path) as z:
+        payload = json.loads(z.read(z.namelist()[0]).decode("utf-8"))
+    return payload, got
+
+
+def japanese_verbs(path: Path = JMDICT_ZIP, verify_hash: bool = True) -> Lexicon:
+    payload, got = _load_jmdict(path, verify_hash)
+    forms, info = japanese_verb_forms(payload, mode="m1", size=ENGLISH_SIZE, min_len=2, max_len=4)
+    return Lexicon("japanese-verbs", forms, "real", {
+        "source": f"EDRDG JMdict common subset (scriptin/jmdict-simplified {JMDICT_RELEASE})",
+        "release": JMDICT_RELEASE, "sha256": got, "licence": "CC BY-SA 4.0",
+        "conversion": "native verbs (v1/v5*/vk, excl. exp/vs); first common Hiragana reading; sorted by ascending "
+                      "JMdict ID; consonants to M1 classes (っ dropped, ふ->P, ち/つ->S, だ/で/ど->D); length 2-4; "
+                      "first 502 distinct skeletons",
+        **info,
+    })
+
+
+def japanese_verbs_dolgo(path: Path = JMDICT_ZIP, verify_hash: bool = True) -> Lexicon:
+    payload, got = _load_jmdict(path, verify_hash)
+    forms, info = japanese_verb_forms(payload, mode="dolgo", size=ENGLISH_SIZE, min_len=2, max_len=4)
+    return Lexicon("japanese-verbs-dolgo", forms, "real", {
+        "source": f"EDRDG JMdict common subset (scriptin/jmdict-simplified {JMDICT_RELEASE})",
+        "release": JMDICT_RELEASE, "sha256": got, "licence": "CC BY-SA 4.0",
+        "classes": DOLGO_NOTE,
+        "conversion": "native verbs (v1/v5*/vk, excl. exp/vs); first common Hiragana reading; sorted by ascending "
+                      "JMdict ID; consonants to Dolgopolsky classes (っ dropped, ふ->P, ち/つ->K, だ/で/ど->T); "
+                      "length 2-4; first 502 distinct skeletons",
+        **info,
+    })
+
+
+REGISTRY.update({"japanese-verbs": japanese_verbs, "japanese-verbs-dolgo": japanese_verbs_dolgo})
+
+
+# ---- Consonant+Vowel (CV) lexicons, for method M2CV ----------------------------------------------
+# Same four languages and selection rules, retaining vowels in a 5-vowel system (a, e, i, o, u) alongside
+# Dolgopolsky's ten consonant classes (uppercase: P, T, S, K, M, N, R, W, J, H). Form lengths 3-8.
+
+CV_MIN_LEN = 3
+CV_MAX_LEN = 8
+CV_NOTE = "Dolgopolsky consonants (10 classes, uppercase) + 5 vowels (a, e, i, o, u, lowercase); length 3-8"
+
+HEBREW_VOWELS = {
+    "\u05b7": "a", "\u05b8": "a", "\u05b2": "a",  # patah, qamats, hataf patah
+    "\u05b5": "e", "\u05b6": "e", "\u05b1": "e",  # tsere, segol, hataf segol
+    "\u05b4": "i",                                # hiriq
+    "\u05b9": "o", "\u05ba": "o", "\u05b3": "o", "\u05c7": "o",  # holam, hataf qamats, qamats qatan
+    "\u05bb": "u",                                # qubuts
+}
+_HEBREW_IGNORED = {"\u05b0", "\u05bc", "\u05c1", "\u05c2"}  # sheva, dagesh, shin/sin dots
+
+ENGLISH_CV = {
+    **ENGLISH_DOLGO,
+    "ER": "eR",
+    "AA": "a", "AE": "a", "AH": "a",
+    "EH": "e",
+    "IH": "i", "IY": "i",
+    "AO": "o",
+    "UH": "u", "UW": "u",
+    "AW": "au", "AY": "ai", "EY": "ei", "OW": "ou", "OY": "oi",
+}
+
+TURKISH_CV = {
+    **TURKISH_DOLGO,
+    "a": "a", "â": "a",
+    "e": "e",
+    "i": "i", "ı": "i", "î": "i",
+    "o": "o", "ö": "o",
+    "u": "u", "ü": "u", "û": "u",
+}
+
+
+def hebrew_cv_form(word: str) -> str:
+    """Convert a vocalized Hebrew/Aramaic word (with niqqud) to M2CV classes.
+
+    Handles shuruq (ו + dagesh not followed by a vowel -> 'u') and holam male (ו + holam -> 'o').
+    Sheva, non-shuruq dagesh, shin/sin dots, and cantillation marks are dropped.
+    """
+    out: list[str] = []
+    i = 0
+    n = len(word)
+    while i < n:
+        c = word[i]
+        if c == "ו" and i + 1 < n:
+            nxt = word[i + 1]
+            if nxt == "\u05bc" and (i + 2 >= n or word[i + 2] not in HEBREW_VOWELS):
+                out.append("u")
+                i += 2
+                continue
+            if nxt in ("\u05b9", "\u05ba"):
+                out.append("o")
+                i += 2
+                continue
+        if c in HEBREW_DOLGO:
+            out.append(HEBREW_DOLGO[c])
+        elif c in HEBREW_VOWELS:
+            out.append(HEBREW_VOWELS[c])
+        # cantillation marks and _HEBREW_IGNORED are skipped
+        i += 1
+    return "".join(out)
+
+
+def hebrew_verb_cv_forms(xml: str, min_len: int = CV_MIN_LEN, max_len: int = CV_MAX_LEN) -> frozenset[str]:
+    """Vocalized CV forms of verb lemmas (Hebrew and Biblical Aramaic) in HebrewStrong.xml."""
+    out: set[str] = set()
+    for m in _VERB.finditer(xml):
+        f = hebrew_cv_form(m.group(2))
+        if min_len <= len(f) <= max_len:
+            out.add(f)
+    return frozenset(out)
+
+
+def hebrew_strong_verbs_cv(path: Path = HEBREW_XML, verify_hash: bool = True) -> Lexicon:
+    base = hebrew_strong_verbs(path, verify_hash=verify_hash)
+    forms = hebrew_verb_cv_forms(path.read_text(encoding="utf-8"))
+    meta = {k: v for k, v in base.meta.items() if k != "conversion"}
+    return Lexicon("hebrew-strong-verbs-cv", forms, "real", {
+        **meta, "classes": CV_NOTE,
+        "conversion": "verb lemmas (heb, arc); consonants to Dolgopolsky classes and niqqud vowels to 5-vowel "
+                      "classes (shuruq->u, holam male->o, sheva/dagesh/cantillation dropped); length 3-8",
+    })
+
+
+def english_verbs_cv(cmudict: Path = CMUDICT, wordnet_zip: Path = WORDNET_ZIP, verify_hash: bool = True) -> Lexicon:
+    import zipfile
+    base = english_verbs(cmudict, wordnet_zip, verify_hash=verify_hash)
+    with zipfile.ZipFile(wordnet_zip) as z:
+        index_verb = z.read("wordnet/index.verb").decode("utf-8")
+    forms, info = english_verb_skeletons(index_verb, cmudict.read_text(encoding="utf-8"),
+                                         size=ENGLISH_SIZE, classes=ENGLISH_CV,
+                                         min_len=CV_MIN_LEN, max_len=CV_MAX_LEN)
+    meta = {k: v for k, v in base.meta.items() if k not in ("conversion", "last_verb_taken", "skipped")}
+    return Lexicon("english-verbs-cv", forms, "real", {
+        **meta, **info, "classes": CV_NOTE,
+        "conversion": "single-word verbs by SemCor tagged-sense count; first CMUdict pronunciation; phones to "
+                      "M2CV classes (ENGLISH_CV: Dolgopolsky consonants + 5 vowels, diphthongs as two vowels, "
+                      "ER->eR); length 3-8; first 502 distinct forms",
+    })
+
+
+def turkish_cv_form(verb: str) -> str:
+    """CV form of a Turkish verb stem (infinitive without -mak/-mek)."""
+    stem = verb[:-3]
+    out = []
+    for c in stem:
+        if c not in TURKISH_CV:
+            raise ValueError(f"no CV class for {c!r} in {verb!r}")
+        out.append(TURKISH_CV[c])
+    return "".join(out)
+
+
+def turkish_verb_cv_forms(dictionary: str, frequencies: str, size: int = ENGLISH_SIZE,
+                          min_len: int = CV_MIN_LEN, max_len: int = CV_MAX_LEN) -> tuple[frozenset[str], dict]:
+    entries = zemberek_verbs(dictionary)
+    counts = word_counts(frequencies)
+    compounds = sorted(v for v in entries if turkish_compound(v, entries))
+    ranked = sorted((v for v in entries if v not in set(compounds)), key=lambda v: (-counts.get(v, 0), v))
+    forms: list[str] = []
+    seen: set[str] = set()
+    skipped = {"length": 0, "duplicate": 0}
+    last = None
+    for v in ranked:
+        if len(forms) == size:
+            break
+        f = turkish_cv_form(v)
+        if not min_len <= len(f) <= max_len:
+            skipped["length"] += 1
+            continue
+        if f in seen:
+            skipped["duplicate"] += 1
+            continue
+        seen.add(f)
+        forms.append(f)
+        last = (v, counts.get(v, 0))
+    if len(forms) < size:
+        raise ValueError(f"only {len(forms)} distinct CV forms, {size} wanted")
+    return frozenset(forms), {"verbs": len(entries), "compounds_excluded": len(compounds),
+                              "verbs_ranked": len(ranked), "last_verb_taken": last, "skipped": skipped}
+
+
+def turkish_verbs_cv(dictionary: Path = ZEMBEREK_DICT, frequencies: Path = TR_FREQ, verify_hash: bool = True) -> Lexicon:
+    base = turkish_verbs(dictionary, frequencies, verify_hash=verify_hash)
+    forms, info = turkish_verb_cv_forms(dictionary.read_text(encoding="utf-8"), frequencies.read_text(encoding="utf-8"))
+    meta = {k: v for k, v in base.meta.items() if k not in ("conversion", "last_verb_taken", "skipped")}
+    return Lexicon("turkish-verbs-cv", forms, "real", {
+        **meta, **info, "classes": CV_NOTE,
+        "conversion": "infinitive verbs; light-verb compounds excluded; ranked by infinitive count; stem to M2CV "
+                      "classes (TURKISH_CV: Dolgopolsky consonants + 5 vowels, ğ dropped); length 3-8; first 502 "
+                      "distinct forms",
+    })
+
+
+def japanese_verbs_cv(path: Path = JMDICT_ZIP, verify_hash: bool = True) -> Lexicon:
+    payload, got = _load_jmdict(path, verify_hash)
+    forms, info = japanese_verb_forms(payload, mode="cv", size=ENGLISH_SIZE, min_len=CV_MIN_LEN, max_len=CV_MAX_LEN)
+    return Lexicon("japanese-verbs-cv", forms, "real", {
+        "source": f"EDRDG JMdict common subset (scriptin/jmdict-simplified {JMDICT_RELEASE})",
+        "release": JMDICT_RELEASE, "sha256": got, "licence": "CC BY-SA 4.0",
+        "classes": CV_NOTE,
+        "conversion": "native verbs (v1/v5*/vk, excl. exp/vs); first common Hiragana reading; sorted by ascending "
+                      "JMdict ID; Hiragana to M2CV classes (Dolgopolsky consonants + 5 vowels, っ dropped, ふ->Pu, "
+                      "ち/つ->Ki/Ku, yōon palatal glide J except sibilants/affricates); length 3-8; first 502 "
+                      "distinct forms",
+        **info,
+    })
+
+
+REGISTRY.update({
+    "hebrew-strong-verbs-cv": hebrew_strong_verbs_cv,
+    "english-verbs-cv": english_verbs_cv,
+    "turkish-verbs-cv": turkish_verbs_cv,
+    "japanese-verbs-cv": japanese_verbs_cv,
+})

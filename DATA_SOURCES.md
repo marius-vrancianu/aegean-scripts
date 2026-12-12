@@ -140,5 +140,10 @@ Recorded so nobody re-does the check. Neither source adds independent readings.
 - **Licence:** GPL-3.0. LingPy is **not** a dependency and nothing from it is committed. Its class table was read and the ten classes are restated in `src/aegean/benchmark/m2.py` with the sounds they cover (a short factual list of class memberships).
 - **Used:** to define M2's classes and the `*-dolgo` lexicon conversions.
 
+## JMdict — Japanese dictionary (Japanese verbs, A5.17)
+- **Source:** `jmdict-eng-common-3.6.2+20261208010459.json.zip` from https://github.com/scriptin/jmdict-simplified (release `3.6.2+20261208010459`), sha256 `6f8cf9c5…` (1,463,087 bytes). Packages the Electronic Dictionary Research and Development Group (EDRDG) JMdict common-words subset in JSON.
+- **Licence:** **CC BY-SA 4.0** (EDRDG JMdict licence; verified in the release metadata and EDRDG licence notice, 2026-12-12). Fetched, not committed (`data/raw/jmdict/fetch.py`).
+- **Used:** single-word native Japanese verb entries (part-of-speech tags `v1`, `v5*`, `vk`, excluding `exp` expressions and `vs` Sino-Japanese noun+suru compounds; pure Hiragana common kana readings, sorted deterministically by ascending JMdict entry ID), for the `japanese-verbs`, `japanese-verbs-dolgo` and `japanese-verbs-cv` unrelated-language lexicons (`aegean.benchmark.lexicons`).
+
 ## Kanta, Nakassis, Palaima & Perna 2025 (Knossos sceptre overview) — HELD OUT
 - doi:10.26248/ariadne.vi.1841, CC BY-NC-SA 4.0. Descriptive only, no sign-by-sign text. **Held-out material: do not read or ingest** (see `CLAUDE.md`).
