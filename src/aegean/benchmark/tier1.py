@@ -62,6 +62,7 @@ from aegean.benchmark import batch, inputs, lexicons, nulls
 from aegean.benchmark.interface import DOF_ITEMS, Lexicon, Method, SignGroup
 from aegean.benchmark.m1 import M1, M1Rules
 from aegean.benchmark.m2 import M2
+from aegean.benchmark.m2cv import M2CV
 from aegean.corpus import load, resample
 
 REPO = Path(__file__).resolve().parents[3]
@@ -84,7 +85,7 @@ SIZE_FACTORS = (0.5, 1.0, 2.0, 4.0)
 N_SIZE = 20
 LENGTH_BINS = (2, 3, 4, 5)  # 5 means 5 or more
 
-METHODS = {"M1": M1, "M2": M2}
+METHODS = {"M1": M1, "M2": M2, "M2CV": M2CV}
 
 
 # ---- core ------------------------------------------------------------------------------------
@@ -498,7 +499,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"REFUSED: {e}", file=sys.stderr)
         return 2
     if args.rules and args.method != "M1":
-        print("REFUSED: --rules is defined for M1 only; M2's rules are fixed in M2Rules", file=sys.stderr)
+        print(f"REFUSED: --rules is defined for M1 only; {args.method}'s rules are fixed", file=sys.stderr)
         return 2
     method = METHODS[args.method](M1Rules.from_json(args.rules)) if args.rules else METHODS[args.method]()
     real = lexicons.REGISTRY[args.lexicon]() if args.lexicon else lexicons.from_file(args.lexicon_file)
