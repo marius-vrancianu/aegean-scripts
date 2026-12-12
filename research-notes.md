@@ -1170,3 +1170,20 @@ Ran the one-time check in `GEMINI.md` ("First session in Antigravity") on `corpu
   - `H-A9-04`: Linear A `AB057` sits on chance (`25.0%` vs `27.0%` null, $p = 0.634$) despite 100% power to detect a Linear B-strength glide at $n = 55$ words.
   - `H-A9-08`: pooled `AB` signs also site-cluster ($p = 0.0001$) because site permutation mixes registers, but inside `sigla` and `younger`, `AB` loses site-clustering ($p = 0.143$ / $0.082$ matched) while `A3xx` stays strongly site-restricted ($p = 0.0001$ / $0.0016$); `A500–A699` composite hapax share is `61.4%` (`53.5%–61.9%` across sources, 100% of `reading` draws > 50%).
 - **Next:** open review-gated PR (`a9.2-claims-audit-run`) and launch independent `pro` subagent reviewer (`docs/reviews/finding-003-a9-review.md`) per `CLAUDE.md` → Finding reviews.
+
+
+## 2026-12-12 — A5.17 pre-registration: `H-A5-15` to `H-A5-20` (Japanese verbs + method `M2CV`)
+
+- **Code & validation merged in PR #77 (`f875e94`):**
+  - Pinned EDRDG JMdict common subset (`scriptin/jmdict-simplified` `3.6.2+20261208010459`, CC BY-SA 4.0, SHA-256 `6f8cf9c5…`, fetched not committed) as a fourth unrelated-language verb lexicon (`japanese-verbs`, `japanese-verbs-dolgo`, `japanese-verbs-cv`; 502 forms each), stress-testing open-syllable `(C)V` + 5-vowel phonotactics.
+  - Added method `M2CV` (`src/aegean/benchmark/m2cv.py`, registered in `tier1.METHODS`): 10 Dolgopolsky consonant classes + 5 vowels (`a, e, i, o, u`), normalised Levenshtein distance ≤ 0.25 (`1/4`), exact length-gated depth-2 SymSpell indexing + linear/banded early-exit verification; named `M2CV` (under plan §A5.3's `M2` sound-class edit-distance family) to keep `M3`–`M5` reserved for Tier 2 neural/probabilistic methods.
+  - **Rule 4 positive known-script validation** (`experiments/A5.17/results/m2cv-validation.json`, Linear B ↔ Greek from `linear_b-greek.cog`, 502 Greek CV forms vs 1,000 `posbigram` pseudo-lexicons): `M2CV` recovers Greek decisively at Linear A's scale (400 words, 399 eligible: real `0.298` vs null `0.086`, excess `+0.212`, `p = 0.0010`) and full Linear B (917 eligible: `0.299` vs `0.086`, `+0.213`, `p = 0.0010`). Consonant-only `M2` also recovers Greek (`+0.062` at n = 382, `+0.045` at n = 881, both `p = 0.0010`) on a much higher false-positive floor (`0.731–0.734`).
+  - `M2CV` `posbigram` null overlaps are `0.191–0.212` (English/Turkish/Japanese) and `0.504` (Hebrew), much lower than `M1`/`M2`'s `0.53–0.79`.
+- **Pre-registered batch (review-gated PR `a5.17-register-h-a5-15-20`, protocol `H-A5-09` pairs 7–12 of 12, running A5 count 20):**
+  - `H-A5-15`: `M1 × japanese-verbs`
+  - `H-A5-16`: `M2 × japanese-verbs-dolgo`
+  - `H-A5-17`: `M2CV × hebrew-strong-verbs-cv`
+  - `H-A5-18`: `M2CV × english-verbs-cv`
+  - `H-A5-19`: `M2CV × turkish-verbs-cv`
+  - `H-A5-20`: `M2CV × japanese-verbs-cv`
+- **Zero Linear A hit rates computed.** Independent `pro` subagent review requested before any test is executed.
