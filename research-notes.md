@@ -1212,3 +1212,12 @@ Ran the one-time check in `GEMINI.md` ("First session in Antigravity") on `corpu
   - Flagged one source discrepancy for `D1`: Linear B `da-i-pi-ta` (`KN B(5) 799`) is a personal name (Olivier / Del Freo 2023 p. 26), whereas Uchitel (2016 p. 18) lists it among toponyms; kept Grade B `person` with the discrepancy noted (and coarse A8.8 classes merge person and place into `name-like`).
   - Rebuilt `data/processed/gold/` (`gold_set_sha256` updated in `MANIFEST.json`) and `docs/reports/A8.1-gold-set.md`. Only Marius's confirmation of grades (**D1**) remains before freezing A8.1.
 - **E1 (DAMOS) checked:** Checked `https://damos.hf.uio.no/` and **Aurora, Nedić, Nesøen & Haug (2025)** (*DHNB*, EpiDoc XML export): no public bulk download archive exists yet; the web interface still exports word-search CSVs only. Updated `DATA_SOURCES.md` and `docs/for-marius.md` (`E1`), and drafted a request email to Federico Aurora (`federico.aurora@ub.uio.no`) for Marius.
+
+
+## 2026-12-13 — A8.1 frozen (`D1` settled); A8.2–A8.8 paused on E1 (DAMOS)
+
+- **D1 settled:** Marius confirmed the 16 Grade A/B scorable items (keeping `DA-I-PI-TA` as Grade B `person`, noting Uchitel 2016's toponym discrepancy) and excluded the 5 Grade C items (`KA-PA`, `KA-TA-RE`, `DI-KI-TE`, `I-DA`, `KU-NI-SU`).
+- **A8.1 frozen (`[x] A8.1`):** Updated `src/aegean/roles/gold.py` (including updating the five `HT 31` rows' `source_check` to `verified (witnesses read; primary PDF Duhoux 2000-2001 pp. 34, 42-44, 57)` so the frozen TSV carries no stale search-excerpt labels), rebuilt `data/processed/gold/` and `docs/reports/A8.1-gold-set.md`, and added frozen-status assertions to `tests/test_gold.py`.
+  - Frozen `gold_set_sha256`: `aa6b66d6e947b050307bd0f9bfcf7d5e732e6863e50eefe2f936af9d11d0bfa1` (on `corpus-v1.0` training witnesses `d2d4b41f…`, Layer L0, 0 of 90 held-out documents spent).
+  - Scorable counts (16 Grade A/B): 5 `vessel_designation`, 4 `place`, 4 `person`, 2 `total_marker`, 1 `deficit_marker`.
+- **A8.2–A8.8 paused:** Marius elected to pause A8.2–A8.8 until E1 (DAMOS bulk Linear B tablet corpus from Federico Aurora, `federico.aurora@ub.uio.no`) is obtained so Rule 4 Knossos↔Pylos validation can run properly.

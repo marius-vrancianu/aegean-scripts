@@ -8,7 +8,6 @@ Last updated: 2026-12-13.
 
 | # | Since | Question | Why it is yours | Until decided |
 |---|---|---|---|---|
-| D1 | 2026-11-11 | **Gold set (A8.1): confirm or change the grades** in `docs/reports/A8.1-gold-set.md` (literature check E3 is now complete), in particular confirming that the 16 Grade A/B items stay in scoring (`DA-I-PI-TA` as Grade B `person`, noting Uchitel 2016's toponym discrepancy) and the 5 Grade C items stay out. | The grades decide what counts as a right answer for A8.8. | The set stays a draft; A8.2, A8.3 and A8.8 do not start against it. |
 | D2 | 2026-11-11 | **Resampling (A1.14): one source per document, or per-sign draws?** The harness picks one source per document, so a document's disputed signs move together. Per-sign draws need sign-level alignment and create readings no editor proposed. | It is an interpretation of plan §0.7. | The per-document version is used. |
 
 ## External work
@@ -43,6 +42,8 @@ To undo one: open the PR → **Revert** → the revert PR merges under the same 
 | #71 | 2026-12-11 | `GEMINI.md` updated from the first-session baseline (PR #70) and your confirmation of D3: verified plugin paths (`/opt/antigravity/plugins/`, CLIs in `/opt/antigravity/bin/`), mount paths, default `Cwd` warning, `gh pr create --head`, subagent task-log readability, `Model: "pro"` / `Workspace: "inherit"`, Turbo permission preset, and your confirmed list of default Antigravity plugins/skills/subagents | **Possibly**: widens the allowed external list in `GEMINI.md` to include `gdocs`, `gdrive`, the bundled `github` skill, and four built-in platform skills (your confirmation, 2026-12-11; agents still do not use `gdocs`/`gdrive` unless asked and none overrides `CLAUDE.md`). Everything else is factual correction or stronger. |
 
 ## Settled recently
+
+- **Gold set frozen (was D1), 2026-12-13.** You confirmed the 16 Grade A/B scorable items (keeping `DA-I-PI-TA` as Grade B `person`, noting Uchitel 2016's toponym discrepancy) and excluded the 5 Grade C items. A8.1 is now frozen (`gold_set_sha256`: `aa6b66d6e947b050307bd0f9bfcf7d5e732e6863e50eefe2f936af9d11d0bfa1`, `data/processed/gold/MANIFEST.json`, `docs/reports/A8.1-gold-set.md`). A8.2–A8.8 are paused pending E1 (DAMOS).
 
 - **Gold set literature check (was E3), 2026-12-13.** Verified all 16 literature rows in `data/gold-input/literature-items.tsv` and the five HT 31 vessel labels directly against primary peer-reviewed PDFs: **Uchitel (2016)** *Minos* 39: 17–26 (identified as the *Minos* article behind the six attestations), **Steele & Meissner (2017)**, **Del Freo (2023)**, **Duhoux (2007)**, and **Duhoux (2000–2001)** *Minos* 35–36: 31–62. Rebuilt `data/processed/gold/` and `docs/reports/A8.1-gold-set.md`; only your grade confirmation (**D1**) remains before freezing A8.1.
 

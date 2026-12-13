@@ -94,3 +94,5 @@ def test_committed_gold_files_are_consistent():
     assert hashlib.sha256(tsv).hexdigest() == m["gold_set_sha256"]
     assert hashlib.sha256(gold.INPUT.read_bytes()).hexdigest() == m["literature_input_sha256"]
     assert m["split"] == "train" and tsv.count(b"\n") - 1 == m["counts"]["items"]
+    assert not m["partial_build"] and m["status"].startswith("FROZEN")
+    assert m["counts"]["scorable"] == 16
