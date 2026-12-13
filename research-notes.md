@@ -1221,3 +1221,19 @@ Ran the one-time check in `GEMINI.md` ("First session in Antigravity") on `corpu
   - Frozen `gold_set_sha256`: `aa6b66d6e947b050307bd0f9bfcf7d5e732e6863e50eefe2f936af9d11d0bfa1` (on `corpus-v1.0` training witnesses `d2d4b41f…`, Layer L0, 0 of 90 held-out documents spent).
   - Scorable counts (16 Grade A/B): 5 `vessel_designation`, 4 `place`, 4 `person`, 2 `total_marker`, 1 `deficit_marker`.
 - **A8.2–A8.8 paused:** Marius elected to pause A8.2–A8.8 until E1 (DAMOS bulk Linear B tablet corpus from Federico Aurora, `federico.aurora@ub.uio.no`) is obtained so Rule 4 Knossos↔Pylos validation can run properly.
+
+
+## 2026-12-13 — A1.10 completed: Linear B control corpus (`mwenge/linearb.xyz` + `InsiderPhD/words.csv`, E1 settled)
+
+- **Decision:** Marius asked whether bulk-downloadable alternatives to waiting for a direct DAMOS email existed, and approved adopting `mwenge/linearb.xyz` (which repackages DAMOS transcriptions & metadata under CC BY-NC-SA 4.0 alongside `linear-b.kinezika.com`'s lexicon) plus `InsiderPhD/Linear-B-Dataset`'s `words.csv` as an independent role-label cross-check.
+- **Pinned fetchers (raw files fetched, never committed):**
+  - `data/raw/linearb.xyz/fetch.py` (commit `84e0b00ec00292e7afd4f88315dd715b11666efb`): `LinearBInscriptions.js` (`0967d756…`, 10.5 MB) and `lexicon.js` (`0a9c7182…`, 1.5 MB). Intentionally excludes `annotations.js` (an unrelated Linear A leftover file).
+  - `data/raw/linearb-words/fetch.py` (commit `50099082190f2b0b98ad5e15fc35cfed51161587`): `word-sets/words.csv` (`46fd41a0…`, 579 KB).
+- **Parser, builder, and loader (`src/aegean/corpus/linearb.py`):**
+  - Parses all **5,889** documents (`5,524` tablets, `183` sealings/nodules, `182` vases): Knossos `4,223` non-vase (`99.98%` of live DAMOS `4,224`) + `4` vases, Pylos `986` (`98.2%` of live DAMOS `1,004`), Thebes `363` + `64` vases, Mycenae `87` + `14` vases.
+  - Parses `45,434` items across `14,987` lines (`17,299` words, `6,422` logograms including `333` ligatures, `1,016` isolated uppercase syllabogram abbreviations, `2,355` exact measure subunits `L/M/N/P/Q/T/S/V/Z`, `8,951` exact integer numerals), tracking damage brackets, erasures (`⟦⟧`), partial brackets (`⌞⌟`), and filtering out all Latin editorial notes (`vacat`, `deest`, `supra`, `sigillum`, `mut.`, `inf.`, `sup.`).
+  - **Data-quality catch:** Caught and fixed **60** upstream Unicode Aegean-numeral encoding bugs in `LinearBInscriptions.js` (e.g., `72` encoded as `𐄖𐄊` = `74` on Knossos 100-sheep tablet `KN Dd 1366` where `72 + 27 + 1 = 100`). Numerals are parsed from DAMOS's primary `transliteratedWords` field and flagged with `unicode_numeral_mismatch`.
+  - **Combined lexicon (`5,341` entries):** Covers `3,143 / 3,151` (`99.7%`) of intact Knossos+Pylos multi-sign word types, keeping `lexicon.js` and `words.csv` fields separate so downstream A8.8 hypotheses can pre-register transparent role rules and handle homographs (e.g. `pu-ro`).
+  - **Output hashes (`data/processed/linearb/MANIFEST.json`, gitignored JSONL outputs):** `tablets.jsonl` = `5c020198e0d1d1a2d008d716f0e3945eadd223e9b355c4741c7d09652742cf94`; `lexicon.jsonl` = `7c93bbd21b12c4a603a41a88fb7b3a8827c41d2ee68347222875ae9e0ef057c1`.
+  - **Hand-checked fixtures (`tests/test_linearb.py`):** `PY Ta 641` (LiBER/DMG2), `PY An 1`, `KN Fp(1) 1 + 31` (CoMIK/LiBER/Duev 2019), `KN Dd 1366 + 5360`, `PY Aa 60`, `KN K(1) 877`.
+- **Unblocked:** A8.2–A8.8 (starting with A8.2 commodity association, A8.3 abbreviation test, A8.4 fraction-by-commodity, A8.5 roster order, leading into A8.6–A8.8 role classifier).

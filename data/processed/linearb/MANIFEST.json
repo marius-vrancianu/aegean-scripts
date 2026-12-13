@@ -1,0 +1,212 @@
+{
+  "task": "A1.10",
+  "source_commit_linearb_xyz": "84e0b00ec00292e7afd4f88315dd715b11666efb",
+  "source_commit_linearb_words": "50099082190f2b0b98ad5e15fc35cfed51161587",
+  "inputs_sha256": {
+    "LinearBInscriptions.js": "0967d75699b814888f47e7abff3e0b40e5e3aaa2cc67983bfcc371925fa5c1cf",
+    "lexicon.js": "0a9c71829dfb5c45ed0b68fbe9ef5c1e6c5e7569ec229c22b521461d063ebf6c",
+    "words.csv": "46fd41a0ec20c76e8905f8bc106cfaaa47208075ea46b29252987b66a01891ce"
+  },
+  "outputs": {
+    "tablets_jsonl_sha256": "5c020198e0d1d1a2d008d716f0e3945eadd223e9b355c4741c7d09652742cf94",
+    "lexicon_jsonl_sha256": "7c93bbd21b12c4a603a41a88fb7b3a8827c41d2ee68347222875ae9e0ef057c1"
+  },
+  "counts": {
+    "documents": 5889,
+    "lines_total": 14987,
+    "items_total": 45434,
+    "by_support": {
+      "tablet": 5524,
+      "sealing": 183,
+      "vase": 182
+    },
+    "by_site": {
+      "Knossos": 4227,
+      "Pylos": 986,
+      "Thebes": 427,
+      "Mycenae": 101,
+      "Tiryns": 67,
+      "Khania": 52,
+      "Midea": 6,
+      "Hagios Vasileios": 5,
+      "Mallia": 4,
+      "Dimini": 2,
+      "Iklaina": 1,
+      "Medeon": 1,
+      "Sissi": 1,
+      "Sidon": 1,
+      "Gla": 1,
+      "Kreusis": 1,
+      "Mamelouko": 1,
+      "Prinias": 1,
+      "Armeni": 1,
+      "Eleusis": 1,
+      "Orchomenos": 1,
+      "Volos": 1
+    },
+    "by_site_detail": {
+      "Knossos": {
+        "tablet": 4157,
+        "sealing": 66,
+        "vase": 4,
+        "with_scribe": 2684
+      },
+      "Pylos": {
+        "tablet": 943,
+        "sealing": 43,
+        "vase": 0,
+        "with_scribe": 0
+      },
+      "Thebes": {
+        "tablet": 304,
+        "sealing": 59,
+        "vase": 64,
+        "with_scribe": 0
+      },
+      "Mycenae": {
+        "tablet": 77,
+        "sealing": 10,
+        "vase": 14,
+        "with_scribe": 0
+      },
+      "Tiryns": {
+        "tablet": 27,
+        "sealing": 0,
+        "vase": 40,
+        "with_scribe": 0
+      },
+      "Khania": {
+        "tablet": 7,
+        "sealing": 0,
+        "vase": 45,
+        "with_scribe": 0
+      },
+      "Midea": {
+        "tablet": 0,
+        "sealing": 4,
+        "vase": 2,
+        "with_scribe": 0
+      },
+      "Hagios Vasileios": {
+        "tablet": 5,
+        "sealing": 0,
+        "vase": 0,
+        "with_scribe": 0
+      },
+      "Mallia": {
+        "tablet": 0,
+        "sealing": 0,
+        "vase": 4,
+        "with_scribe": 0
+      },
+      "Dimini": {
+        "tablet": 1,
+        "sealing": 0,
+        "vase": 1,
+        "with_scribe": 0
+      },
+      "Iklaina": {
+        "tablet": 1,
+        "sealing": 0,
+        "vase": 0,
+        "with_scribe": 0
+      },
+      "Medeon": {
+        "tablet": 1,
+        "sealing": 0,
+        "vase": 0,
+        "with_scribe": 0
+      },
+      "Sissi": {
+        "tablet": 0,
+        "sealing": 1,
+        "vase": 0,
+        "with_scribe": 0
+      },
+      "Sidon": {
+        "tablet": 0,
+        "sealing": 0,
+        "vase": 1,
+        "with_scribe": 0
+      },
+      "Gla": {
+        "tablet": 0,
+        "sealing": 0,
+        "vase": 1,
+        "with_scribe": 0
+      },
+      "Kreusis": {
+        "tablet": 0,
+        "sealing": 0,
+        "vase": 1,
+        "with_scribe": 0
+      },
+      "Mamelouko": {
+        "tablet": 0,
+        "sealing": 0,
+        "vase": 1,
+        "with_scribe": 0
+      },
+      "Prinias": {
+        "tablet": 0,
+        "sealing": 0,
+        "vase": 1,
+        "with_scribe": 0
+      },
+      "Armeni": {
+        "tablet": 0,
+        "sealing": 0,
+        "vase": 1,
+        "with_scribe": 0
+      },
+      "Eleusis": {
+        "tablet": 0,
+        "sealing": 0,
+        "vase": 1,
+        "with_scribe": 0
+      },
+      "Orchomenos": {
+        "tablet": 0,
+        "sealing": 0,
+        "vase": 1,
+        "with_scribe": 0
+      },
+      "Volos": {
+        "tablet": 1,
+        "sealing": 0,
+        "vase": 0,
+        "with_scribe": 0
+      }
+    },
+    "by_item_kind": {
+      "word": 17299,
+      "numeral": 8951,
+      "logogram": 6422,
+      "vacat": 4274,
+      "marker": 3867,
+      "measure": 2355,
+      "divider": 1250,
+      "abbrev": 1016
+    },
+    "ligatures": 333,
+    "by_measure_unit": {
+      "V": 651,
+      "T": 606,
+      "M": 472,
+      "Z": 269,
+      "S": 147,
+      "N": 122,
+      "P": 66,
+      "L": 16,
+      "Q": 6
+    },
+    "unicode_numeral_mismatches": 60,
+    "knossos_intact_word_types": 1455,
+    "knossos_intact_word_tokens": 2852,
+    "pylos_intact_word_types": 1887,
+    "pylos_intact_word_tokens": 5427,
+    "lexicon_entries": 5341,
+    "kn_py_lexicon_type_coverage": "3143/3151 (99.7%)"
+  },
+  "licence": "Transcriptions and metadata derived from DAMOS (Database of Mycenaean at Oslo, https://damos.hf.uio.no, CC BY-NC-SA 4.0) via mwenge/linearb.xyz (pinned commit 84e0b00ec002); CC BY-NC-SA 4.0 terms apply to derived corpus files. Lexicon inputs from linear-b.kinezika.com and InsiderPhD/Linear-B-Dataset (no licence stated; fetched, never committed)."
+}
