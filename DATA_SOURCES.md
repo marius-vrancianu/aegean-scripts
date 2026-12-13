@@ -90,10 +90,10 @@ Recorded so nobody re-does the check. Neither source adds independent readings.
 ## DAMOS — Database of Mycenaean at Oslo (Linear B control corpus)
 - **Source:** https://damos.hf.uio.no
 - **Licence:** content **CC BY-NC-SA 4.0**, software GPL-3.0 (damos.hf.uio.no/about/database, checked 2026-11-04). Anything derived from DAMOS texts must carry NC-SA terms, which constrains the repo's eventual licence choice.
-- **Access:** no bulk download yet. Aurora 2024 (*Ariadne* Suppl. 5, p. 157): "Downloading possibilities are currently limited to downloading word search results", as CSV. A full release (TXT and EpiDoc XML) is stated as "the ultimate goal".
-- **Options for A2.4 / A3 / A4:**
+- **Access:** checked again 2026-12-13 (`https://damos.hf.uio.no/`, Aurora et al. 2025 DHNB *"Exporting Mycenaean: From a Relational Database to EpiDoc XML files"*): no public bulk download archive exists yet; the online interface still limits user exports to word-search CSV files, while EpiDoc XML export has been developed internally.
+- **Options for A2.4 / A3 / A4 / A8:**
   - (a) word-search CSV exports (e.g. *to-so*, the Linear B "total" word) plus the online texts of the matching tablets, used within NC-SA terms;
-  - (b) ask the editor (Federico Aurora, UiO) for a data extract.
+  - (b) ask the editor (Federico Aurora, UiO, `federico.aurora@ub.uio.no`) for an EpiDoc XML or CSV/SQL data extract (open item E1 in `docs/for-marius.md`).
 
   Not yet used.
 
