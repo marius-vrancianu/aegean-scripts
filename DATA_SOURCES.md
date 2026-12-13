@@ -87,15 +87,21 @@ Recorded so nobody re-does the check. Neither source adds independent readings.
 - **Possible metadata use (CC BY 4.0 parts only), for A1.6:** `gorila_volume` (1,478 records), `source_provenance`, and the `rila_s1` status field (142 records). These are pointers to check against the publications, not facts.
 - **Held-out:** the repository contains three records of the held-out documents, sourced to the 2024/2025 *Ariadne* publication, plus wiki pages about them. **Do not browse or clone it unblinded.** Any use must go through a separate agent that drops those records first.
 
-## DAMOS — Database of Mycenaean at Oslo (Linear B control corpus)
-- **Source:** https://damos.hf.uio.no
-- **Licence:** content **CC BY-NC-SA 4.0**, software GPL-3.0 (damos.hf.uio.no/about/database, checked 2026-11-04). Anything derived from DAMOS texts must carry NC-SA terms, which constrains the repo's eventual licence choice.
-- **Access:** checked again 2026-12-13 (`https://damos.hf.uio.no/`, Aurora et al. 2025 DHNB *"Exporting Mycenaean: From a Relational Database to EpiDoc XML files"*): no public bulk download archive exists yet; the online interface still limits user exports to word-search CSV files, while EpiDoc XML export has been developed internally.
-- **Options for A2.4 / A3 / A4 / A8:**
-  - (a) word-search CSV exports (e.g. *to-so*, the Linear B "total" word) plus the online texts of the matching tablets, used within NC-SA terms;
-  - (b) ask the editor (Federico Aurora, UiO, `federico.aurora@ub.uio.no`) for an EpiDoc XML or CSV/SQL data extract (open item E1 in `docs/for-marius.md`).
-
-  Not yet used.
+## DAMOS / linearb.xyz — Linear B control corpus (A1.10)
+- **Primary upstream authority (DAMOS):** https://damos.hf.uio.no (Database of Mycenaean at Oslo, Federico Aurora, UiO). Content **CC BY-NC-SA 4.0**, software GPL-3.0 (checked 2026-11-04). Checked again 2026-12-13: no public bulk archive on `damos.hf.uio.no` yet (online UI exports word-search CSVs only; EpiDoc XML export developed internally per Aurora et al. 2025 DHNB). Anything derived from DAMOS texts carries CC BY-NC-SA 4.0 terms.
+- **Active A1.10 source (`mwenge/linearb.xyz`):** https://github.com/mwenge/linearb.xyz (Rob Hogan; credits `Transcriptions and metadata © Damos` and `Lexicon from linear-b.kinezika.com`). Marius chose on 2026-12-13 to use this pinned DAMOS snapshot in place of waiting for a direct DAMOS email export (E1 settled).
+  - **Pinned version:** commit `84e0b00ec00292e7afd4f88315dd715b11666efb` (2026-02-19).
+  - **Files fetched (`data/raw/linearb.xyz/fetch.py`, never committed):**
+    - `LinearBInscriptions.js`, SHA-256 `0967d75699b814888f47e7abff3e0b40e5e3aaa2cc67983bfcc371925fa5c1cf` (10,498,827 bytes): **5,889 documents** (4,223 Knossos non-vase / 4,224 live DAMOS = 99.98%, plus 4 vases; 986 Pylos / 1,004 live DAMOS = 98.2%; 363 Thebes + 64 vases; 87 Mycenae + 14 vases; plus Tiryns, Khania, Midea, Hagios Vasileios, etc.).
+    - `lexicon.js`, SHA-256 `0a9c71829dfb5c45ed0b68fbe9ef5c1e6c5e7569ec229c22b521461d063ebf6c` (1,504,063 bytes): 5,499 entries from `linear-b.kinezika.com/lexicon.html`.
+  - **Excluded file:** `annotations.js` in `mwenge/linearb.xyz` is a leftover Linear A file copied from `lineara.xyz` and is **never fetched**.
+  - **Licence:** no LICENSE file in the GitHub repo; underlying transcriptions are DAMOS **CC BY-NC-SA 4.0**, lexicon has no stated licence. Raw files and built JSONL outputs (`data/processed/linearb/{tablets,lexicon}.jsonl`) are gitignored; `MANIFEST.json` and `docs/reports/A1.10-linearb-control.md` are committed with CC BY-NC-SA 4.0 attribution.
+  - **Known issues (found 2026-12-13):**
+    - **60 upstream Unicode numeral bugs:** DAMOS's ASCII `transliteratedWords`/`parsedInscription` is primary, and `words` (Unicode Aegean numbers) mis-encodes 60 numerals (e.g. `72` → `𐄖𐄊` = 74 on `KN Dd 1366` where `72 + 27 + 1 = 100`). `aegean.corpus.linearb` parses numerals from `transliteratedWords` and flags discrepancies (`unicode_numeral_mismatch`).
+    - **Pylos scribal hands are blank** (2,684 Knossos docs have `scribe`; 0 Pylos). Does not block Knossos ↔ Pylos cross-site validation.
+    - **Homographs in `lexicon.js`:** stores one primary gloss per key (e.g. `pu-ro` listed as `personal name` rather than *Pylos*). Preserved alongside `words.csv` so downstream hypotheses handle disagreements explicitly.
+- **Companion word-role cross-check (`InsiderPhD/Linear-B-Dataset`):** https://github.com/InsiderPhD/Linear-B-Dataset (`word-sets/words.csv` only), pinned commit `50099082190f2b0b98ad5e15fc35cfed51161587` (2018-02-17), SHA-256 `46fd41a0ec20c76e8905f8bc106cfaaa47208075ea46b29252987b66a01891ce` (578,672 bytes). 2,330 words scraped from the now-offline `minoan.deaditerranean.com` glossary (citing Ventris & Chadwick 1973, McArthur 1993, Duhoux 2008). No licence stated → fetched via `data/raw/linearb-words/fetch.py`, never committed.
+- **Built by:** `python -m aegean.corpus.linearb` → `data/processed/linearb/MANIFEST.json`, `docs/reports/A1.10-linearb-control.md`. Hand-checked fixtures verified against LiBER / CoMIK / published editions in `tests/test_linearb.py`.
 
 ## NeuroDecipher data (Luo, Cao & Barzilay 2019)
 - **Source:** https://github.com/j-luo93/NeuroDecipher, `data/`. Pinned at commit `480bad2487820e3737fecfdd108214efa769e34b` (2021-09-20, `master` on 2026-11-14).
