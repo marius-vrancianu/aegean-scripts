@@ -268,7 +268,7 @@ def build(witnesses_path: Path = load.WITNESSES, allow_partial: bool = False) ->
         "task": "A8.1", "layer": "L0", "split": "train",
         "status": "DRAFT, not frozen: " + ("; ".join(filter(None, [
             f"partial build (missing: {', '.join(missing) or 'none'}; witnesses file is not the release file)" if partial else "",
-            "literature sources not yet checked against the publications"]))),
+            "literature verified against primary publications (E3 done); awaiting Marius's grade confirmation (D1)"]))),
         "partial_build": partial, "sources_present": present, "sources_missing": missing,
         "witnesses_sha256": wsha, "literature_input_sha256": hashlib.sha256(INPUT.read_bytes()).hexdigest(),
         "parameters": {"vessel_signs": "A400-A418", "min_overlap": MIN_OVERLAP, "max_size_ratio": MAX_SIZE_RATIO,
@@ -313,10 +313,9 @@ def render(gold: list[dict], cands: list[dict], m: dict) -> str:
           "What is known is the object (a vessel). What the word says about it (its type, its contents, its "
           "material, an owner) is not known, so the role is `vessel_designation`, not a translation.", ""]
     if "HT 31" in docs:
-        L += ["The reading agrees with the published edition as far as a search excerpt shows it (Duhoux 2000-2001, "
-              "*Minos* 35-36, 31-62: vessel signs with qa-\\*56, su-pu, ka-ro-\\*56 and su-\\*56-ra written above "
-              "them). Confidence that the five items are labels of vessels: high. The article itself was not read. "
-              "`*56` is a sign with no agreed sound value; some editions write it PA3.", ""]
+        L += ["Verified directly against Duhoux 2000-2001 (*Minos* 35-36, 31-62, pp. 34, 42-44, 57: vessel signs with "
+              "pa-ta-qe, qa-\\*56, su-\\*56-ra, su-pu and ka-ro-\\*56 written above them). Confidence that the five "
+              "items are labels of vessels: high. `*56` is a sign with no agreed sound value; some editions write it PA3.", ""]
     rejected = [x for x in cands if x["verdict"] != "label" and x.get("group_l1")]
     if rejected:
         L += ["**Looked like labels, not accepted** (in `vessel-candidates.tsv` with measurements):", ""]
@@ -333,9 +332,9 @@ def render(gold: list[dict], cands: list[dict], m: dict) -> str:
               for k, v in sorted(adj.items())]
         L.append("")
     L += ["## Literature items", "",
-          "Meaning taken from publications; this module only locates them in the training split. "
-          "**No primary source was read for this table** (see \"Source check\"). Grades are Claude's proposal "
-          "(`data/gold-input/README.md`).", "",
+          "Meaning taken from peer-reviewed publications (verified 2026-12-13 against Uchitel 2016 *Minos* 39: 17-26, "
+          "Steele & Meissner 2017, Del Freo 2023, and Duhoux 2007); this module locates them in the training split. "
+          "Grades await Marius's confirmation (`docs/for-marius.md` D1; `data/gold-input/README.md`).", "",
           "| ID | Sign-group | Role | Referent | Grade | Training documents (any source) | Source check |",
           "|---|---|---|---|---|---|---|"]
     for g in gold:
@@ -357,9 +356,7 @@ def render(gold: list[dict], cands: list[dict], m: dict) -> str:
           "- **Grade C items are not for scoring.** They are listed so that nobody adds them later unnoticed.", "",
           "## Before freezing", ""]
     steps = (["Rebuild on the full witnesses file (adds Younger's readings)."] if m["partial_build"] else []) + [
-        "Check every literature row against its publication, and identify the *Minos* article "
-        "(author and title were not shown in the excerpt).",
-        "Marius confirms or changes the grades.",
+        "Marius confirms or changes the grades (`docs/for-marius.md` D1).",
         "Then record `gold_set_sha256` from the manifest in the first A8 hypothesis file."]
     L += [f"{n}. {t}" for n, t in enumerate(steps, 1)] + [""]
     return "\n".join(L)

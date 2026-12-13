@@ -2,22 +2,21 @@
 
 Your inbox. Two lists: decisions that are yours, and work that cannot be done from a session. Agents add and remove items in the PR that raises or settles them (CLAUDE.md → Marius's part). Everything here can be handled in the GitHub web interface or in a chat session; nothing asks you to run code.
 
-Last updated: 2026-12-11.
+Last updated: 2026-12-13.
 
 ## Decisions for you
 
 | # | Since | Question | Why it is yours | Until decided |
 |---|---|---|---|---|
-| D1 | 2026-11-11 | **Gold set (A8.1): confirm or change the grades** in `docs/reports/A8.1-gold-set.md`, in particular whether the grade C items stay out of scoring. | The grades decide what counts as a right answer for A8.8. | The set stays a draft; A8.2, A8.3 and A8.8 do not start against it. |
+| D1 | 2026-11-11 | **Gold set (A8.1): confirm or change the grades** in `docs/reports/A8.1-gold-set.md` (literature check E3 is now complete), in particular confirming that the 16 Grade A/B items stay in scoring (`DA-I-PI-TA` as Grade B `person`, noting Uchitel 2016's toponym discrepancy) and the 5 Grade C items stay out. | The grades decide what counts as a right answer for A8.8. | The set stays a draft; A8.2, A8.3 and A8.8 do not start against it. |
 | D2 | 2026-11-11 | **Resampling (A1.14): one source per document, or per-sign draws?** The harness picks one source per document, so a document's disputed signs move together. Per-sign draws need sign-level alignment and create readings no editor proposed. | It is an interpretation of plan §0.7. | The per-document version is used. |
 
 ## External work
 
 | # | Since | What | Why a session cannot do it | Blocks |
 |---|---|---|---|---|
-| E1 | 2026-11-10 | **A1.10: Linear B control corpus (DAMOS).** Check whether a bulk export exists or request one. | Yours by assignment; involves contacting the maintainers. | Stage 2 of plan §0.6 (A3.4, A8.6–A8.8, A4, A9.3). |
+| E1 | 2026-11-10 | **A1.10: Linear B control corpus (DAMOS).** Checked 2026-12-13: still no public bulk archive on `damos.hf.uio.no` (Aurora et al. 2025 developed an EpiDoc XML export internally; online interface still limits downloads to word-search CSVs). Request an EpiDoc XML or CSV/SQL extract for Knossos and Pylos from Federico Aurora (`federico.aurora@ub.uio.no`). | Yours by assignment; involves contacting the maintainers. | Full Knossos↔Pylos validation of A8.2–A8.8 (and A3.4, A4, A9.3). |
 | E2 | 2026-11-11 | **V10: blinded read of the Greek Reporter page** (https://greekreporter.com/2026/01/15/reconstruct-linear-a-crack-language/). Wanted: author; any publication it cites; the method in one sentence; the corpus used; whether it reports any quantitative validation. The page shows a photograph of the held-out sceptre, so please do not paste its text into a session: answer the five points only. | The fetch needs an approval in the session, and the page shows held-out material. | Closing V10; nothing else. |
-| E3 | 2026-11-11 | **Gold set: check the literature rows against their publications** (`data/gold-input/literature-items.tsv`), and identify the *Minos* article behind six attestations (link in the file). | No primary source could be read from a session. | Freezing the gold set (with D1). |
 | E5 | 2026-11-10 | **A1.15 (optional): message to the lineara.xyz maintainer** about the probable errors and the licence question. An agent drafts it when you ask. | Only you write to other people. | A1.3 (licence). |
 
 
@@ -44,6 +43,8 @@ To undo one: open the PR → **Revert** → the revert PR merges under the same 
 | #71 | 2026-12-11 | `GEMINI.md` updated from the first-session baseline (PR #70) and your confirmation of D3: verified plugin paths (`/opt/antigravity/plugins/`, CLIs in `/opt/antigravity/bin/`), mount paths, default `Cwd` warning, `gh pr create --head`, subagent task-log readability, `Model: "pro"` / `Workspace: "inherit"`, Turbo permission preset, and your confirmed list of default Antigravity plugins/skills/subagents | **Possibly**: widens the allowed external list in `GEMINI.md` to include `gdocs`, `gdrive`, the bundled `github` skill, and four built-in platform skills (your confirmation, 2026-12-11; agents still do not use `gdocs`/`gdrive` unless asked and none overrides `CLAUDE.md`). Everything else is factual correction or stronger. |
 
 ## Settled recently
+
+- **Gold set literature check (was E3), 2026-12-13.** Verified all 16 literature rows in `data/gold-input/literature-items.tsv` and the five HT 31 vessel labels directly against primary peer-reviewed PDFs: **Uchitel (2016)** *Minos* 39: 17–26 (identified as the *Minos* article behind the six attestations), **Steele & Meissner (2017)**, **Del Freo (2023)**, **Duhoux (2007)**, and **Duhoux (2000–2001)** *Minos* 35–36: 31–62. Rebuilt `data/processed/gold/` and `docs/reports/A8.1-gold-set.md`; only your grade confirmation (**D1**) remains before freezing A8.1.
 
 - **Antigravity baseline customizations and permission mode (was D3), 2026-12-11.** You confirmed all default plugins (`github`, `gdocs`, `gdrive`) and built-in skills (`env-setup`, `generative_ui`, `migrate-workflows`, `web-app-development`) as yours and confirmed the **Always proceed (Turbo)** permission preset. Recorded in `GEMINI.md` (PR #71, review-gated).
 

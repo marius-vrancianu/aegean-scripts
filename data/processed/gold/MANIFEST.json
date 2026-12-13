@@ -2,7 +2,7 @@
   "task": "A8.1",
   "layer": "L0",
   "split": "train",
-  "status": "DRAFT, not frozen: literature sources not yet checked against the publications",
+  "status": "DRAFT, not frozen: literature verified against primary publications (E3 done); awaiting Marius's grade confirmation (D1)",
   "partial_build": false,
   "sources_present": [
     "lineara.xyz",
@@ -11,7 +11,7 @@
   ],
   "sources_missing": [],
   "witnesses_sha256": "d2d4b41f1451cd0ea98b71506cd0ed865b205944064890fdfabe82d8d37205d3",
-  "literature_input_sha256": "7afa02eecd72d5ef7b64d0e42e9e7b91e2b432babbfb1a17a37023ccf71ebffd",
+  "literature_input_sha256": "0f69bdda8b360339a9e34477ac1eb04737da14ca9b55dc8334e6ecce066b6cea",
   "parameters": {
     "vessel_signs": "A400-A418",
     "min_overlap": 0.5,
@@ -42,6 +42,6 @@
     "scorable": 16,
     "vessel_candidate_rows": 52
   },
-  "gold_set_sha256": "9daab9a1f39bf58d51330041cad6730234bbf25afdf852e2fa2838e7035857c1",
+  "gold_set_sha256": "822033fc66074903b838d41dbc5e9bde97fe8aa954763d26394e78d9830c5c03",
   "licence": "Derived in part from SigLA (© Ester Salgarella & Simon Castellan, https://sigla.phis.me, CC BY-NC-SA 4.0); the same terms apply. Other inputs: lineara.xyz and Younger 2024 (no licence stated). Holds document identifiers and short sign sequences, not full texts."
 }
