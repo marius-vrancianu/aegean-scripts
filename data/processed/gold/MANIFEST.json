@@ -2,7 +2,7 @@
   "task": "A8.1",
   "layer": "L0",
   "split": "train",
-  "status": "DRAFT, not frozen: literature verified against primary publications (E3 done); awaiting Marius's grade confirmation (D1)",
+  "status": "FROZEN (2026-12-13; literature verified against primary PDFs, grades confirmed by Marius — D1 settled)",
   "partial_build": false,
   "sources_present": [
     "lineara.xyz",
@@ -42,6 +42,6 @@
     "scorable": 16,
     "vessel_candidate_rows": 52
   },
-  "gold_set_sha256": "822033fc66074903b838d41dbc5e9bde97fe8aa954763d26394e78d9830c5c03",
+  "gold_set_sha256": "aa6b66d6e947b050307bd0f9bfcf7d5e732e6863e50eefe2f936af9d11d0bfa1",
   "licence": "Derived in part from SigLA (© Ester Salgarella & Simon Castellan, https://sigla.phis.me, CC BY-NC-SA 4.0); the same terms apply. Other inputs: lineara.xyz and Younger 2024 (no licence stated). Holds document identifiers and short sign sequences, not full texts."
 }

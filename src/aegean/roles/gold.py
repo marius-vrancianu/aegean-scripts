@@ -189,7 +189,7 @@ def labelled_pictures(ws: list[dict]) -> tuple[list[dict], list[dict]]:
             "referent": f"the vessel drawn as sign {logo}", "grade": "A" if len(srcs) == 2 else "B",
             "basis": "sign-group written over a vessel logogram (" + "; ".join(sorted(srcs)) + ")",
             "sources": f"witnesses; {DUHOUX}" if doc == "HT 31" else "witnesses",
-            "source_check": "witnesses read; publication seen as search excerpt only" if doc == "HT 31" else "witnesses read",
+            "source_check": "verified (witnesses read; primary PDF Duhoux 2000-2001 pp. 34, 42-44, 57)" if doc == "HT 31" else "witnesses read",
             **{f"train_docs_{s}": doc if s in srcs else "" for s in SOURCES}, "n_train_docs": 1,
             "note": "The object is known; the word's exact sense (vessel type, content, material, owner) is not.",
         })
@@ -266,9 +266,11 @@ def build(witnesses_path: Path = load.WITNESSES, allow_partial: bool = False) ->
     gold_tsv = _tsv(gold, COLUMNS)
     manifest = {
         "task": "A8.1", "layer": "L0", "split": "train",
-        "status": "DRAFT, not frozen: " + ("; ".join(filter(None, [
-            f"partial build (missing: {', '.join(missing) or 'none'}; witnesses file is not the release file)" if partial else "",
-            "literature verified against primary publications (E3 done); awaiting Marius's grade confirmation (D1)"]))),
+        "status": (
+            f"DRAFT (partial build — missing: {', '.join(missing) or 'none'}; witnesses file is not the release file)"
+            if partial else
+            "FROZEN (2026-12-13; literature verified against primary PDFs, grades confirmed by Marius — D1 settled)"
+        ),
         "partial_build": partial, "sources_present": present, "sources_missing": missing,
         "witnesses_sha256": wsha, "literature_input_sha256": hashlib.sha256(INPUT.read_bytes()).hexdigest(),
         "parameters": {"vessel_signs": "A400-A418", "min_overlap": MIN_OVERLAP, "max_size_ratio": MAX_SIZE_RATIO,
@@ -334,7 +336,7 @@ def render(gold: list[dict], cands: list[dict], m: dict) -> str:
     L += ["## Literature items", "",
           "Meaning taken from peer-reviewed publications (verified 2026-12-13 against Uchitel 2016 *Minos* 39: 17-26, "
           "Steele & Meissner 2017, Del Freo 2023, and Duhoux 2007); this module locates them in the training split. "
-          "Grades await Marius's confirmation (`docs/for-marius.md` D1; `data/gold-input/README.md`).", "",
+          "Grades confirmed by Marius on 2026-12-13 (`docs/for-marius.md` D1 settled; `data/gold-input/README.md`).", "",
           "| ID | Sign-group | Role | Referent | Grade | Training documents (any source) | Source check |",
           "|---|---|---|---|---|---|---|"]
     for g in gold:
@@ -353,12 +355,17 @@ def render(gold: list[dict], cands: list[dict], m: dict) -> str:
           "outside the training split.",
           "- **Layout evidence comes from SigLA alone**; lineara.xyz contributes only its item boundaries. A label "
           "on a document that SigLA does not have can at best reach grade B.",
-          "- **Grade C items are not for scoring.** They are listed so that nobody adds them later unnoticed.", "",
-          "## Before freezing", ""]
-    steps = (["Rebuild on the full witnesses file (adds Younger's readings)."] if m["partial_build"] else []) + [
-        "Marius confirms or changes the grades (`docs/for-marius.md` D1).",
-        "Then record `gold_set_sha256` from the manifest in the first A8 hypothesis file."]
-    L += [f"{n}. {t}" for n, t in enumerate(steps, 1)] + [""]
+          "- **Grade C items are not for scoring.** They are listed so that nobody adds them later unnoticed.", ""]
+    if m["partial_build"]:
+        L += ["## Before freezing", "",
+              "1. Rebuild on the full witnesses file (adds Younger's readings).", ""]
+    else:
+        L += ["## Freeze record", "",
+              "- **Frozen:** 2026-12-13, after primary-source verification (`docs/for-marius.md` E3 settled) and "
+              "Marius's confirmation of grades (`docs/for-marius.md` D1 settled: 16 Grade A/B items in scoring, "
+              "keeping `DA-I-PI-TA` as Grade B `person`, and 5 Grade C items excluded).",
+              f"- **`gold_set_sha256`:** `{m['gold_set_sha256']}` (cite this hash in the first A8 hypothesis file).",
+              ""]
     return "\n".join(L)
 
 
